@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kknk1234-creator.github.io/friend-interior/sitemap.xml
