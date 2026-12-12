@@ -2478,16 +2478,12 @@
   var awardSec = document.getElementById('award');
   if (chip && awardSec) {
     chip.addEventListener('click', function () {
-      // 먼 구간은 부드러운 스크롤이 중간에 멈추는 브라우저가 있어 목적지로 바로 이동
-      var y = Math.max(0, awardSec.getBoundingClientRect().top + window.pageYOffset - 62);
-      if (Math.abs(y - window.pageYOffset) > 2500) {
-        var root = document.documentElement;
-        var prev = root.style.scrollBehavior;
-        root.style.scrollBehavior = 'auto';
-        window.scrollTo(0, y);
-        root.style.scrollBehavior = prev;
+      // 네이티브 앵커 이동으로 넘긴다. 위쪽 사진이 지연 로딩되며 문서가 길어져도
+      // 브라우저의 스크롤 앵커링이 목적지 위치를 유지한다.
+      if (location.hash === '#award') {
+        awardSec.scrollIntoView({ block: 'start' });
       } else {
-        window.scrollTo({ top: y, behavior: 'smooth' });
+        location.hash = 'award';
       }
     });
   }
