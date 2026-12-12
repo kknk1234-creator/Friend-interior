@@ -629,6 +629,9 @@
   .pv-m { display: block; margin-top: 2px; font-size: 10px; color: var(--muted); }
   .pv-m b { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; color: var(--text-2); }
   .pv-hit { display: block; margin-top: 5px; font-size: 9.6px; font-weight: 700; color: rgba(216, 182, 127, 0.88); letter-spacing: 0.01em; }
+  button.pv { width: 100%; text-align: left; -webkit-appearance: none; appearance: none; border: 0; border-bottom: 1px solid var(--line-2); }
+  button.pv:hover { background: rgba(216, 182, 127, 0.045); }
+  button.pv:focus-visible { outline: 1px solid rgba(216, 182, 127, 0.6); outline-offset: 2px; }
 
   .price-cta { font-size: 13.5px; line-height: 1.35; padding: 11px 12px; }
 
@@ -864,6 +867,129 @@
   .bar-in { max-width: 430px; margin: 0 auto; display: flex; gap: 8px; }
   .bar .btn { flex: 1; min-height: 46px; font-size: 14px; }
   .bar .btn-sms { flex: 0 0 92px; }
+
+  /* ---------- 제품 상세 · 주문 신청 모달 ---------- */
+  .pdt {
+    position: fixed; inset: 0; z-index: 78; display: none;
+    background: rgba(4, 9, 16, 0.78);
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    align-items: flex-end; justify-content: center;
+  }
+  .pdt.open { display: flex; }
+  .pdt-card {
+    display: flex; flex-direction: column;
+    width: 100%; max-width: 460px; max-height: 90vh;
+    background: #101E30; border: 1px solid var(--line); border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -24px 60px -24px rgba(0, 0, 0, 0.85);
+  }
+  .pdt-head { position: relative; flex: 0 0 auto; padding: 18px 20px 13px; border-bottom: 1px solid var(--line-2); }
+  .pdt-x {
+    position: absolute; top: 13px; right: 13px;
+    width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-2);
+    display: grid; place-items: center; font-size: 14px; color: var(--text-2);
+  }
+  .pdt-br { display: block; font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+  .pdt-nm { margin-top: 3px; padding-right: 36px; font-family: 'Hahmlet', serif; font-size: 19px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.36; }
+  .pdt-ty { display: inline-block; margin-top: 8px; padding: 3px 8px 2px; border: 1px solid rgba(216, 182, 127, 0.28); border-radius: 2px; font-size: 10.5px; color: var(--gold); letter-spacing: 0.01em; }
+  .pdt-body { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 14px 20px 16px; }
+  .pdt-d { font-size: 12.8px; color: var(--text-2); line-height: 1.65; }
+  .pdt-f { list-style: none; margin-top: 10px; }
+  .pdt-f li { position: relative; padding-left: 10px; font-size: 12px; color: var(--text-2); line-height: 1.6; }
+  .pdt-f li + li { margin-top: 4px; }
+  .pdt-f li::before { content: ""; position: absolute; left: 0; top: 0.66em; width: 3px; height: 3px; border-radius: 50%; background: var(--gold); opacity: 0.75; }
+  .pdt-sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-2); }
+  .pdt-lbl { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  .pdt-opts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 7px; }
+  .pdt-opt {
+    display: block; text-align: left; padding: 10px 11px 11px; min-height: 76px;
+    border: 1px solid var(--line-2); border-radius: 4px; background: rgba(255, 255, 255, 0.022);
+    transition: border-color .15s, background .15s;
+  }
+  .pdt-opt.on { border-color: rgba(216, 182, 127, 0.55); background: rgba(216, 182, 127, 0.09); box-shadow: inset 0 0 0 1px rgba(216, 182, 127, 0.18); }
+  .pdt-ok { display: block; font-size: 10px; color: var(--muted); letter-spacing: 0.02em; }
+  .pdt-opt.on .pdt-ok { color: var(--gold); }
+  .pdt-ov { display: block; margin-top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 15.5px; font-weight: 700; color: var(--text-2); letter-spacing: -0.02em; line-height: 1.25; }
+  .pdt-ov small { margin-left: 1px; font-size: 9.5px; font-weight: 500; }
+  .pdt-opt.on .pdt-ov { color: var(--gold); }
+  .pdt-od { display: block; margin-top: 3px; font-size: 9.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  .pdt-qty { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+  .pdt-step { display: flex; align-items: center; border: 1px solid var(--line-2); border-radius: 4px; overflow: hidden; }
+  .pdt-step button { width: 36px; height: 34px; display: grid; place-items: center; font-size: 17px; line-height: 1; color: var(--text-2); background: rgba(255, 255, 255, 0.03); }
+  .pdt-step button:active { background: rgba(216, 182, 127, 0.14); }
+  .pdt-step b { min-width: 42px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; }
+  .pdt-total { display: flex; align-items: baseline; justify-content: space-between; margin-top: 11px; padding: 10px 12px; border: 1px solid rgba(216, 182, 127, 0.28); border-radius: 4px; background: rgba(216, 182, 127, 0.08); }
+  .pdt-total span { font-size: 11.5px; color: var(--gold); }
+  .pdt-total b { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: var(--gold); letter-spacing: -0.02em; }
+  .pdt-open-form {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; min-height: 48px; margin-top: 14px; padding: 0 15px;
+    border-radius: var(--radius); background: linear-gradient(180deg, #E4C692, #C79F63); color: #0A1422;
+    font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em;
+  }
+  .pdt-open-form .pdt-arrow { font-size: 14px; line-height: 1; transition: transform .18s ease; }
+  .pdt-open-form[aria-expanded="true"] .pdt-arrow { transform: rotate(180deg); }
+  .pdt-form { margin-top: 12px; padding: 13px 13px 15px; border: 1px solid var(--line-2); border-radius: 4px; background: rgba(255, 255, 255, 0.02); }
+  .pdt-form[hidden], .pdt-done[hidden], .pdt-err[hidden] { display: none; }
+  .pdt-row { display: block; }
+  .pdt-row + .pdt-row { margin-top: 10px; }
+  .pdt-row > span { display: block; margin-bottom: 4px; font-size: 11px; color: var(--muted); letter-spacing: 0.01em; }
+  .pdt-row > span i { font-style: normal; color: var(--gold); }
+  .pdt-row input, .pdt-row textarea {
+    display: block; width: 100%; padding: 10px 11px;
+    border: 1px solid var(--line-2); border-radius: 4px; background: rgba(255, 255, 255, 0.03);
+    font: inherit; font-size: 16px; color: var(--text); line-height: 1.4;
+    -webkit-appearance: none; appearance: none;
+  }
+  .pdt-row textarea { min-height: 58px; resize: vertical; font-size: 15px; }
+  .pdt-row input::placeholder, .pdt-row textarea::placeholder { color: rgba(129, 145, 166, 0.8); font-size: 14px; }
+  .pdt-row input:focus, .pdt-row textarea:focus { outline: none; border-color: rgba(216, 182, 127, 0.55); background: rgba(216, 182, 127, 0.05); }
+  .pdt-err { margin-top: 9px; font-size: 11.5px; color: #F0A08A; }
+  .pdt-submit {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 46px; margin-top: 12px; border-radius: var(--radius);
+    border: 1px solid rgba(216, 182, 127, 0.62); background: rgba(216, 182, 127, 0.2);
+    color: var(--gold); font-size: 14px; font-weight: 700;
+  }
+  .pdt-done { margin-top: 14px; }
+  .pdt-ticket {
+    margin-top: 7px; padding: 12px 13px; border: 1px dashed rgba(216, 182, 127, 0.28); border-radius: 4px;
+    background: rgba(255, 255, 255, 0.035); font-size: 12.2px; line-height: 1.75; color: var(--text-2);
+    white-space: pre-wrap; word-break: break-word;
+    -webkit-user-select: text; user-select: text;
+  }
+  .pdt-sms {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 48px; margin-top: 11px; padding: 6px 10px; border-radius: var(--radius);
+    background: linear-gradient(180deg, #E4C692, #C79F63); color: #0A1422;
+    font-size: 13px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em;
+  }
+  .pdt-hint { margin-top: 8px; font-size: 10.8px; color: var(--gold); line-height: 1.6; }
+  .pdt-copy, .pdt-tel2 {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    width: 100%; min-height: 44px; margin-top: 8px; padding: 6px 10px; border-radius: 4px;
+    border: 1px solid var(--line); background: rgba(255, 255, 255, 0.025);
+    font-size: 13px; font-weight: 600; color: var(--text-2); line-height: 1.3;
+  }
+  .pdt-copy.done { border-color: rgba(216, 182, 127, 0.5); color: var(--gold); }
+  .pdt-pay { margin-top: 11px; font-size: 10.5px; color: var(--muted); line-height: 1.65; }
+  .pdt-edit { margin-top: 9px; font-size: 11px; color: var(--gold); text-decoration: underline; }
+  .pdt-actions {
+    flex: 0 0 auto; display: flex; gap: 8px;
+    padding: 11px 20px calc(11px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line); background: #101E30;
+  }
+  .pdt-actions .pdt-close {
+    flex: 0 0 74px; min-height: 48px; border: 1px solid var(--line); border-radius: var(--radius);
+    font-size: 13.5px; font-weight: 600; color: var(--text-2); background: rgba(255, 255, 255, 0.025);
+  }
+  .pdt-actions .btn { flex: 1; min-height: 48px; padding: 6px 8px; font-size: 12.8px; line-height: 1.3; }
+  @media (min-width: 520px) {
+    .pdt { align-items: center; padding: 20px; }
+    .pdt-card { max-height: 84vh; border-radius: 12px; border-bottom: 1px solid var(--line); }
+    .pdt-head { padding-top: 20px; }
+    .pdt-actions { padding-bottom: 11px; }
+  }
 
   /* lightbox */
   .lb {
@@ -1255,7 +1381,7 @@
         <span class="pn">8종</span>
       </div>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="vigo" data-c="toilet" aria-label="비고 VC1500 치마형 투피스 — 설치 포함 300,000원, 자재만 170,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="vigo-vc1500" data-b="vigo" data-c="toilet" aria-label="비고 VC1500 치마형 투피스 — 설치 포함 300,000원, 자재만 170,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">VIGO 비고</span>
           <span class="pv-nm">VC1500 치마형 투피스</span>
@@ -1265,11 +1391,11 @@
           <span class="pv-k">설치 포함</span>
           <span class="pv-v">300,000<small>원</small></span>
           <span class="pv-m">자재만 <b>170,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="vigo" data-c="toilet" aria-label="비고 VC-7200 사각 치마형 투피스 — 설치 포함 300,000원, 자재만 170,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="vigo-vc7200" data-b="vigo" data-c="toilet" aria-label="비고 VC-7200 사각 치마형 투피스 — 설치 포함 300,000원, 자재만 170,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">VIGO 비고</span>
           <span class="pv-nm">VC-7200 사각 치마형 투피스</span>
@@ -1279,11 +1405,11 @@
           <span class="pv-k">설치 포함</span>
           <span class="pv-v">300,000<small>원</small></span>
           <span class="pv-m">자재만 <b>170,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="hanssem" data-c="toilet" aria-label="한샘 WB-3000 치마형 투피스 — 설치 포함 330,000원, 자재만 195,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="hsb-wb3000" data-b="hanssem" data-c="toilet" aria-label="한샘 WB-3000 치마형 투피스 — 설치 포함 330,000원, 자재만 195,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">한샘</span>
           <span class="pv-nm">WB-3000 치마형 투피스</span>
@@ -1293,11 +1419,11 @@
           <span class="pv-k">설치 포함</span>
           <span class="pv-v">330,000<small>원</small></span>
           <span class="pv-m">자재만 <b>195,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="hanssem" data-c="toilet" aria-label="한샘 HSB-600 원피스 치마형 — 설치 포함 390,000원, 자재만 255,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="hsb-hsb600" data-b="hanssem" data-c="toilet" aria-label="한샘 HSB-600 원피스 치마형 — 설치 포함 390,000원, 자재만 255,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">한샘</span>
           <span class="pv-nm">HSB-600 원피스 치마형</span>
@@ -1307,11 +1433,11 @@
           <span class="pv-k">설치 포함</span>
           <span class="pv-v">390,000<small>원</small></span>
           <span class="pv-m">자재만 <b>255,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="daelim" data-c="toilet" aria-label="대림바스 CC-724 치마형 투피스 — 설치 포함 430,000원, 자재만 295,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="dl-cc724" data-b="daelim" data-c="toilet" aria-label="대림바스 CC-724 치마형 투피스 — 설치 포함 430,000원, 자재만 295,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">대림바스</span>
           <span class="pv-nm">CC-724 치마형 투피스</span>
@@ -1321,11 +1447,11 @@
           <span class="pv-k">설치 포함</span>
           <span class="pv-v">430,000<small>원</small></span>
           <span class="pv-m">자재만 <b>295,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="daelim" data-c="toilet" aria-label="대림바스 CC-735 림리스 치마형 투피스 — 설치 포함 450,000원, 자재만 315,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="dl-cc735" data-b="daelim" data-c="toilet" aria-label="대림바스 CC-735 림리스 치마형 투피스 — 설치 포함 450,000원, 자재만 315,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">대림바스</span>
           <span class="pv-nm">CC-735 림리스 치마형 투피스</span>
@@ -1335,11 +1461,11 @@
           <span class="pv-k">설치 포함</span>
           <span class="pv-v">450,000<small>원</small></span>
           <span class="pv-m">자재만 <b>315,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="daelim" data-c="toilet" aria-label="대림바스 CC-282 원피스 치마형 — 설치 포함 490,000원, 자재만 355,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="dl-cc282" data-b="daelim" data-c="toilet" aria-label="대림바스 CC-282 원피스 치마형 — 설치 포함 490,000원, 자재만 355,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">대림바스</span>
           <span class="pv-nm">CC-282 원피스 치마형</span>
@@ -1349,11 +1475,11 @@
           <span class="pv-k">설치 포함</span>
           <span class="pv-v">490,000<small>원</small></span>
           <span class="pv-m">자재만 <b>355,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="as" data-c="toilet" aria-label="아메리칸스탠다드 웨이브R/S 투피스 — 설치 포함 440,000원, 자재만 305,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="as-wave" data-b="as" data-c="toilet" aria-label="아메리칸스탠다드 웨이브R/S 투피스 — 설치 포함 440,000원, 자재만 305,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">아메리칸스탠다드</span>
           <span class="pv-nm">웨이브R/S 투피스</span>
@@ -1363,9 +1489,9 @@
           <span class="pv-k">설치 포함</span>
           <span class="pv-v">440,000<small>원</small></span>
           <span class="pv-m">자재만 <b>305,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
     </div>
 
     <div class="pgrp" data-g="basin">
@@ -1375,7 +1501,7 @@
         <span class="pn">3종</span>
       </div>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="hanssem" data-c="basin" aria-label="한샘 PB-166 반다리 일체형 — 설치 포함 270,000원, 자재만 145,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="hsb-pb166" data-b="hanssem" data-c="basin" aria-label="한샘 PB-166 반다리 일체형 — 설치 포함 270,000원, 자재만 145,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">한샘</span>
           <span class="pv-nm">PB-166 반다리 일체형</span>
@@ -1385,11 +1511,11 @@
           <span class="pv-k">설치 포함</span>
           <span class="pv-v">270,000<small>원</small></span>
           <span class="pv-m">자재만 <b>145,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="daelim" data-c="basin" aria-label="대림바스 CL-359 아르노S 반다리 일체형 — 설치 포함 290,000원, 자재만 165,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="dl-cl359" data-b="daelim" data-c="basin" aria-label="대림바스 CL-359 아르노S 반다리 일체형 — 설치 포함 290,000원, 자재만 165,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">대림바스</span>
           <span class="pv-nm">CL-359 / 아르노S 반다리 일체형</span>
@@ -1399,11 +1525,11 @@
           <span class="pv-k">설치 포함</span>
           <span class="pv-v">290,000<small>원</small></span>
           <span class="pv-m">자재만 <b>165,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="as" data-c="basin" aria-label="아메리칸스탠다드 플랫 내추럴S 반다리 일체형 — 설치 포함 320,000원, 자재만 190,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="as-flat" data-b="as" data-c="basin" aria-label="아메리칸스탠다드 플랫 내추럴S 반다리 일체형 — 설치 포함 320,000원, 자재만 190,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">아메리칸스탠다드</span>
           <span class="pv-nm">플랫 내추럴S 반다리 일체형</span>
@@ -1413,9 +1539,9 @@
           <span class="pv-k">설치 포함</span>
           <span class="pv-v">320,000<small>원</small></span>
           <span class="pv-m">자재만 <b>190,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
     </div>
 
     <div class="pgrp" data-g="faucet">
@@ -1426,7 +1552,7 @@
       </div>
       <p class="pgrp-sub">세면수전 · 샤워·욕조수전 · 해바라기. 도기나 다른 수전과 함께 교체하시면 공임을 할인해 드립니다.</p>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="daelim" data-c="faucet" aria-label="대림바스 6A10 크롬 원홀 세면수전 — 교체 포함 95,000원, 자재만 46,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="dl-6a10" data-b="daelim" data-c="faucet" aria-label="대림바스 6A10 크롬 원홀 세면수전 — 교체 포함 95,000원, 자재만 46,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">대림바스</span>
           <span class="pv-nm">6A10 크롬 원홀 세면수전</span>
@@ -1436,11 +1562,11 @@
           <span class="pv-k">교체 포함</span>
           <span class="pv-v">95,000<small>원</small></span>
           <span class="pv-m">자재만 <b>46,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="daelim" data-c="faucet" aria-label="대림바스 DL-L2310SN 무광니켈 원홀 세면수전 — 교체 포함 100,000원, 자재만 48,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="dl-l2310" data-b="daelim" data-c="faucet" aria-label="대림바스 DL-L2310SN 무광니켈 원홀 세면수전 — 교체 포함 100,000원, 자재만 48,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">대림바스</span>
           <span class="pv-nm">DL-L2310SN 무광니켈 원홀 세면수전</span>
@@ -1450,11 +1576,11 @@
           <span class="pv-k">교체 포함</span>
           <span class="pv-v">100,000<small>원</small></span>
           <span class="pv-m">자재만 <b>48,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="as" data-c="faucet" aria-label="아메리칸스탠다드 리비어 FA1614 사틴무광 세면수전 — 교체 포함 125,000원, 자재만 75,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="as-fa1614" data-b="as" data-c="faucet" aria-label="아메리칸스탠다드 리비어 FA1614 사틴무광 세면수전 — 교체 포함 125,000원, 자재만 75,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">아메리칸스탠다드</span>
           <span class="pv-nm">리비어 FA1614 사틴무광 세면수전</span>
@@ -1464,11 +1590,11 @@
           <span class="pv-k">교체 포함</span>
           <span class="pv-v">125,000<small>원</small></span>
           <span class="pv-m">자재만 <b>75,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="daelim" data-c="faucet" aria-label="대림바스 DL-YB6A13 크롬 샤워·욕조수전 — 교체 포함 120,000원, 자재만 70,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="dl-yb6a13" data-b="daelim" data-c="faucet" aria-label="대림바스 DL-YB6A13 크롬 샤워·욕조수전 — 교체 포함 120,000원, 자재만 70,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">대림바스</span>
           <span class="pv-nm">DL-YB6A13 크롬 샤워·욕조수전</span>
@@ -1478,11 +1604,11 @@
           <span class="pv-k">교체 포함</span>
           <span class="pv-v">120,000<small>원</small></span>
           <span class="pv-m">자재만 <b>70,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="daelim" data-c="faucet" aria-label="대림바스 네라 니켈 무광 샤워·욕조수전 — 교체 포함 155,000원, 자재만 104,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="dl-nera" data-b="daelim" data-c="faucet" aria-label="대림바스 네라 니켈 무광 샤워·욕조수전 — 교체 포함 155,000원, 자재만 104,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">대림바스</span>
           <span class="pv-nm">네라 니켈 무광 샤워·욕조수전</span>
@@ -1492,11 +1618,11 @@
           <span class="pv-k">교체 포함</span>
           <span class="pv-v">155,000<small>원</small></span>
           <span class="pv-m">자재만 <b>104,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="as" data-c="faucet" aria-label="아메리칸스탠다드 스텔라 FB2615 무광 샤워·욕조수전 — 교체 포함 225,000원, 자재만 173,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="as-fb2615" data-b="as" data-c="faucet" aria-label="아메리칸스탠다드 스텔라 FB2615 무광 샤워·욕조수전 — 교체 포함 225,000원, 자재만 173,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">아메리칸스탠다드</span>
           <span class="pv-nm">스텔라 FB2615 무광 샤워·욕조수전</span>
@@ -1506,11 +1632,11 @@
           <span class="pv-k">교체 포함</span>
           <span class="pv-v">225,000<small>원</small></span>
           <span class="pv-m">자재만 <b>173,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="hanssem" data-c="faucet" aria-label="한샘 첼로 선반형 해바라기 샤워수전 — 교체 포함 270,000원, 자재만 204,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="hsb-cello" data-b="hanssem" data-c="faucet" aria-label="한샘 첼로 선반형 해바라기 샤워수전 — 교체 포함 270,000원, 자재만 204,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">한샘</span>
           <span class="pv-nm">첼로 선반형 해바라기 샤워수전</span>
@@ -1520,11 +1646,11 @@
           <span class="pv-k">교체 포함</span>
           <span class="pv-v">270,000<small>원</small></span>
           <span class="pv-m">자재만 <b>204,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
 
-      <a class="pv" href="tel:010-3980-7566" data-b="" data-c="faucet" aria-label="무광 스텐 스프레이건 청소건 세트 — 교체 포함 55,000원, 자재만 25,000원, 도기·수전 동시 설치 시 30,000원, 전화 상담">
+      <button type="button" class="pv" data-pid="common-gun" data-b="" data-c="faucet" aria-label="무광 스텐 스프레이건 청소건 세트 — 교체 포함 55,000원, 자재만 25,000원, 도기·수전 동시 설치 시 30,000원, 상세 보기">
         <span class="pv-l">
           <span class="pv-br">공용</span>
           <span class="pv-nm">무광 스텐 스프레이건(청소건) 세트</span>
@@ -1534,14 +1660,14 @@
           <span class="pv-k">교체 포함</span>
           <span class="pv-v">55,000<small>원</small></span>
           <span class="pv-m">자재만 <b>25,000</b>원</span>
-          <span class="pv-hit">전화 주문 ›</span>
+          <span class="pv-hit">상세보기 ›</span>
         </span>
-      </a>
+      </button>
     </div>
 
     <a class="btn btn-call price-cta" href="tel:010-3980-7566" style="margin-top:18px;">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-      품목을 누르면 바로 전화 연결 · 목록에 없는 모델도 문의
+      품목을 누르면 상세 안내와 주문 신청이 열립니다 · 목록에 없는 모델도 문의
     </a>
 
     <ul class="pnotes">
@@ -2626,6 +2752,438 @@
   </div>
 </nav>
 
+<script type="application/json" id="pdtData">
+{
+"vigo-vc1500": {
+"br": "VIGO 비고",
+"nm": "VC1500 치마형 투피스",
+"ty": "치마형 투피스 · 양변기",
+"k1": "설치 포함",
+"v1": 300000,
+"v2": 170000,
+"unit": "대",
+"inc": "철거 · 폐기 · 부속 · 실리콘 마감 포함",
+"desc": "치마형은 변기통 아래 배관을 가려 주고, 투피스는 물탱크와 변기통이 분리된 기본 구조입니다.",
+"feat": [
+"치마형 — 변기통 아래가 막혀 배관이 드러나지 않고 그 부분을 닦기 쉽습니다",
+"설치 포함가에 철거·기존 양변기 수거·폐기·볼탑·플렉시블·앵글밸브·실리콘 마감·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원 (기존 도기 수거는 포함되지 않습니다)",
+"기존 비데는 탈거·분해 세척 후 재사용할 수 있습니다",
+"1대 시공 1~2시간 — 배관 상태에 따라 달라집니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"vigo-vc7200": {
+"br": "VIGO 비고",
+"nm": "VC-7200 사각 치마형 투피스",
+"ty": "사각 치마형 투피스 · 양변기",
+"k1": "설치 포함",
+"v1": 300000,
+"v2": 170000,
+"unit": "대",
+"inc": "철거 · 폐기 · 부속 · 실리콘 마감 포함",
+"desc": "각진 사각 형태에 변기통 아래를 가린 치마형 구조를 더한 투피스입니다.",
+"feat": [
+"사각 치마형 — 각진 디자인에 변기통 아래가 가려진 구조입니다",
+"설치 포함가에 철거·기존 양변기 수거·폐기·볼탑·플렉시블·앵글밸브·실리콘 마감·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원 (기존 도기 수거는 포함되지 않습니다)",
+"기존 비데는 탈거·분해 세척 후 재사용할 수 있습니다",
+"1대 시공 1~2시간 — 배관 상태에 따라 달라집니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"hsb-wb3000": {
+"br": "한샘",
+"nm": "WB-3000 치마형 투피스",
+"ty": "치마형 투피스 · 양변기",
+"k1": "설치 포함",
+"v1": 330000,
+"v2": 195000,
+"unit": "대",
+"inc": "철거 · 폐기 · 부속 · 실리콘 마감 포함",
+"desc": "치마형에 물탱크와 변기통이 분리된 투피스 기본 구조입니다.",
+"feat": [
+"치마형 — 변기통 아래가 막혀 배관이 드러나지 않고 그 부분을 닦기 쉽습니다",
+"설치 포함가에 철거·기존 양변기 수거·폐기·볼탑·플렉시블·앵글밸브·실리콘 마감·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원 (기존 도기 수거는 포함되지 않습니다)",
+"기존 비데는 탈거·분해 세척 후 재사용할 수 있습니다",
+"1대 시공 1~2시간 — 배관 상태에 따라 달라집니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"hsb-hsb600": {
+"br": "한샘",
+"nm": "HSB-600 원피스 치마형",
+"ty": "원피스 치마형 · 양변기",
+"k1": "설치 포함",
+"v1": 390000,
+"v2": 255000,
+"unit": "대",
+"inc": "철거 · 폐기 · 부속 · 실리콘 마감 포함",
+"desc": "물탱크와 변기통이 한 몸으로 붙은 원피스에, 아래를 가린 치마형 구조입니다.",
+"feat": [
+"원피스 — 물탱크와 변기통이 이음새 없이 한 몸으로 붙은 구조입니다",
+"설치 포함가에 철거·기존 양변기 수거·폐기·볼탑·플렉시블·앵글밸브·실리콘 마감·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원 (기존 도기 수거는 포함되지 않습니다)",
+"기존 비데는 탈거·분해 세척 후 재사용할 수 있습니다",
+"1대 시공 1~2시간 — 배관 상태에 따라 달라집니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"dl-cc724": {
+"br": "대림바스",
+"nm": "CC-724 치마형 투피스",
+"ty": "치마형 투피스 · 양변기",
+"k1": "설치 포함",
+"v1": 430000,
+"v2": 295000,
+"unit": "대",
+"inc": "철거 · 폐기 · 부속 · 실리콘 마감 포함",
+"desc": "치마형에 물탱크와 변기통이 분리된 투피스 기본 구조입니다.",
+"feat": [
+"치마형 — 변기통 아래가 막혀 배관이 드러나지 않고 그 부분을 닦기 쉽습니다",
+"설치 포함가에 철거·기존 양변기 수거·폐기·볼탑·플렉시블·앵글밸브·실리콘 마감·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원 (기존 도기 수거는 포함되지 않습니다)",
+"기존 비데는 탈거·분해 세척 후 재사용할 수 있습니다",
+"1대 시공 1~2시간 — 배관 상태에 따라 달라집니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"dl-cc735": {
+"br": "대림바스",
+"nm": "CC-735 림리스 치마형 투피스",
+"ty": "림리스 치마형 투피스 · 양변기",
+"k1": "설치 포함",
+"v1": 450000,
+"v2": 315000,
+"unit": "대",
+"inc": "철거 · 폐기 · 부속 · 실리콘 마감 포함",
+"desc": "치마형에 림리스(변기 테두리 안쪽 물길이 없는) 구조를 더한 투피스입니다.",
+"feat": [
+"림리스 — 테두리 안쪽 물길(림)이 없어 그 홈에 오염이 덜 낍니다",
+"설치 포함가에 철거·기존 양변기 수거·폐기·볼탑·플렉시블·앵글밸브·실리콘 마감·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원 (기존 도기 수거는 포함되지 않습니다)",
+"기존 비데는 탈거·분해 세척 후 재사용할 수 있습니다",
+"1대 시공 1~2시간 — 배관 상태에 따라 달라집니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"dl-cc282": {
+"br": "대림바스",
+"nm": "CC-282 원피스 치마형",
+"ty": "원피스 치마형 · 양변기",
+"k1": "설치 포함",
+"v1": 490000,
+"v2": 355000,
+"unit": "대",
+"inc": "철거 · 폐기 · 부속 · 실리콘 마감 포함",
+"desc": "물탱크와 변기통이 한 몸으로 붙은 원피스에, 아래를 가린 치마형 구조입니다.",
+"feat": [
+"원피스 — 물탱크와 변기통이 이음새 없이 한 몸으로 붙은 구조입니다",
+"설치 포함가에 철거·기존 양변기 수거·폐기·볼탑·플렉시블·앵글밸브·실리콘 마감·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원 (기존 도기 수거는 포함되지 않습니다)",
+"기존 비데는 탈거·분해 세척 후 재사용할 수 있습니다",
+"1대 시공 1~2시간 — 배관 상태에 따라 달라집니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"as-wave": {
+"br": "아메리칸스탠다드",
+"nm": "웨이브R/S 투피스",
+"ty": "투피스 · 양변기",
+"k1": "설치 포함",
+"v1": 440000,
+"v2": 305000,
+"unit": "대",
+"inc": "철거 · 폐기 · 부속 · 실리콘 마감 포함",
+"desc": "물탱크와 변기통이 분리된 투피스 구조입니다.",
+"feat": [
+"투피스 — 물탱크와 변기통이 분리된 기본 구조입니다",
+"설치 포함가에 철거·기존 양변기 수거·폐기·볼탑·플렉시블·앵글밸브·실리콘 마감·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원 (기존 도기 수거는 포함되지 않습니다)",
+"기존 비데는 탈거·분해 세척 후 재사용할 수 있습니다",
+"1대 시공 1~2시간 — 배관 상태에 따라 달라집니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"hsb-pb166": {
+"br": "한샘",
+"nm": "PB-166 반다리 일체형",
+"ty": "반다리 일체형 · 세면기",
+"k1": "설치 포함",
+"v1": 270000,
+"v2": 145000,
+"unit": "대",
+"inc": "철거 · 폐기 · 팝업 · 트랩 · 실리콘 마감 포함",
+"desc": "세면기와 상판이 한 몸인 일체형에 다리가 붙은 반다리 형태입니다.",
+"feat": [
+"반다리 일체형 — 세면기와 상판이 한 몸이고 다리가 붙어 바닥 청소가 쉽습니다",
+"설치 포함가에 철거·기존 세면기 수거·폐기·팝업·트랩·앵글밸브·실리콘 마감·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원",
+"수전은 별도 — 수전까지 함께 주문하시면 한 번에 시공합니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"dl-cl359": {
+"br": "대림바스",
+"nm": "CL-359 / 아르노S 반다리 일체형",
+"ty": "반다리 일체형 · 세면기",
+"k1": "설치 포함",
+"v1": 290000,
+"v2": 165000,
+"unit": "대",
+"inc": "철거 · 폐기 · 팝업 · 트랩 · 실리콘 마감 포함",
+"desc": "세면기와 상판이 한 몸인 일체형에 다리가 붙은 반다리 형태입니다.",
+"feat": [
+"반다리 일체형 — 세면기와 상판이 한 몸이고 다리가 붙어 바닥 청소가 쉽습니다",
+"설치 포함가에 철거·기존 세면기 수거·폐기·팝업·트랩·앵글밸브·실리콘 마감·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원",
+"수전은 별도 — 수전까지 함께 주문하시면 한 번에 시공합니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"as-flat": {
+"br": "아메리칸스탠다드",
+"nm": "플랫 내추럴S 반다리 일체형",
+"ty": "반다리 일체형 · 세면기",
+"k1": "설치 포함",
+"v1": 320000,
+"v2": 190000,
+"unit": "대",
+"inc": "철거 · 폐기 · 팝업 · 트랩 · 실리콘 마감 포함",
+"desc": "세면기와 상판이 한 몸인 일체형에 다리가 붙은 반다리 형태입니다.",
+"feat": [
+"반다리 일체형 — 세면기와 상판이 한 몸이고 다리가 붙어 바닥 청소가 쉽습니다",
+"설치 포함가에 철거·기존 세면기 수거·폐기·팝업·트랩·앵글밸브·실리콘 마감·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원",
+"수전은 별도 — 수전까지 함께 주문하시면 한 번에 시공합니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"dl-6a10": {
+"br": "대림바스",
+"nm": "6A10 크롬 원홀 세면수전",
+"ty": "원홀 세면수전 · 수전",
+"k1": "교체 포함",
+"v1": 95000,
+"v2": 46000,
+"unit": "개",
+"inc": "기존 수전 철거 · 부속 · 시공 포함",
+"desc": "손잡이 하나로 물 양과 온도를 조절하는 원홀 방식의 세면수전입니다.",
+"feat": [
+"원홀 — 손잡이 하나로 물 양과 온도를 함께 조절합니다 · 크롬 마감",
+"교체 포함가에 기존 수전 철거·플렉시블·앵글·패킹·실리콘·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원",
+"교체 20~40분 소요",
+"도기나 다른 수전과 함께 교체하면 공임을 할인합니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"dl-l2310": {
+"br": "대림바스",
+"nm": "DL-L2310SN 무광니켈 원홀 세면수전",
+"ty": "원홀 세면수전 · 수전",
+"k1": "교체 포함",
+"v1": 100000,
+"v2": 48000,
+"unit": "개",
+"inc": "기존 수전 철거 · 부속 · 시공 포함",
+"desc": "손잡이 하나로 물 양과 온도를 조절하는 원홀 방식의 세면수전입니다.",
+"feat": [
+"원홀 — 손잡이 하나로 물 양과 온도를 함께 조절합니다 · 무광 니켈 마감",
+"교체 포함가에 기존 수전 철거·플렉시블·앵글·패킹·실리콘·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원",
+"교체 20~40분 소요",
+"도기나 다른 수전과 함께 교체하면 공임을 할인합니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"as-fa1614": {
+"br": "아메리칸스탠다드",
+"nm": "리비어 FA1614 사틴무광 세면수전",
+"ty": "세면수전(사틴무광) · 수전",
+"k1": "교체 포함",
+"v1": 125000,
+"v2": 75000,
+"unit": "개",
+"inc": "기존 수전 철거 · 부속 · 시공 포함",
+"desc": "세면대에 한 개로 설치하는 세면수전입니다.",
+"feat": [
+"사틴무광 — 빛 반사가 적은 무광 계열 표면입니다",
+"교체 포함가에 기존 수전 철거·플렉시블·앵글·패킹·실리콘·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원",
+"교체 20~40분 소요",
+"도기나 다른 수전과 함께 교체하면 공임을 할인합니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"dl-yb6a13": {
+"br": "대림바스",
+"nm": "DL-YB6A13 크롬 샤워·욕조수전",
+"ty": "샤워·욕조수전 · 수전",
+"k1": "교체 포함",
+"v1": 120000,
+"v2": 70000,
+"unit": "개",
+"inc": "기존 수전 철거 · 부속 · 시공 포함",
+"desc": "욕실에서 샤워기와 함께 쓰는 샤워·욕조 겸용 수전입니다.",
+"feat": [
+"샤워·욕조 겸용 · 크롬 마감",
+"교체 포함가에 기존 수전 철거·플렉시블·앵글·패킹·실리콘·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원",
+"교체 20~40분 소요",
+"도기나 다른 수전과 함께 교체하면 공임을 할인합니다"
+],
+"note": "기존 수전의 홀 간격(통상 150mm)이 맞는지 확인한 뒤 주문하시면 됩니다. 배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"dl-nera": {
+"br": "대림바스",
+"nm": "네라 니켈 무광 샤워·욕조수전",
+"ty": "샤워·욕조수전 · 수전",
+"k1": "교체 포함",
+"v1": 155000,
+"v2": 104000,
+"unit": "개",
+"inc": "기존 수전 철거 · 부속 · 시공 포함",
+"desc": "욕실에서 샤워기와 함께 쓰는 샤워·욕조 겸용 수전입니다.",
+"feat": [
+"샤워·욕조 겸용 · 니켈 무광 마감",
+"교체 포함가에 기존 수전 철거·플렉시블·앵글·패킹·실리콘·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원",
+"교체 20~40분 소요",
+"도기나 다른 수전과 함께 교체하면 공임을 할인합니다"
+],
+"note": "기존 수전의 홀 간격(통상 150mm)이 맞는지 확인한 뒤 주문하시면 됩니다. 배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"as-fb2615": {
+"br": "아메리칸스탠다드",
+"nm": "스텔라 FB2615 무광 샤워·욕조수전",
+"ty": "샤워·욕조수전 · 수전",
+"k1": "교체 포함",
+"v1": 225000,
+"v2": 173000,
+"unit": "개",
+"inc": "기존 수전 철거 · 부속 · 시공 포함",
+"desc": "욕실에서 샤워기와 함께 쓰는 샤워·욕조 겸용 수전입니다.",
+"feat": [
+"샤워·욕조 겸용 · 무광 마감",
+"교체 포함가에 기존 수전 철거·플렉시블·앵글·패킹·실리콘·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원",
+"교체 20~40분 소요",
+"도기나 다른 수전과 함께 교체하면 공임을 할인합니다"
+],
+"note": "기존 수전의 홀 간격(통상 150mm)이 맞는지 확인한 뒤 주문하시면 됩니다. 배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"hsb-cello": {
+"br": "한샘",
+"nm": "첼로 선반형 해바라기 샤워수전",
+"ty": "선반형 해바라기 샤워수전 · 수전",
+"k1": "교체 포함",
+"v1": 270000,
+"v2": 204000,
+"unit": "개",
+"inc": "기존 수전 철거 · 부속 · 시공 포함",
+"desc": "수전 몸체에 선반이 붙은 선반형에, 해바라기형 샤워헤드가 달린 샤워수전입니다.",
+"feat": [
+"선반형 — 수전 몸체의 선반에 샴푸·바디워시를 올려둘 수 있습니다",
+"교체 포함가에 기존 수전 철거·플렉시블·앵글·패킹·실리콘·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원",
+"교체 20~40분 소요",
+"도기나 다른 수전과 함께 교체하면 공임을 할인합니다"
+],
+"note": "해바라기형 샤워헤드가 함께 오는 모델입니다. 기존 홀 간격(통상 150mm) 확인 후 주문하시면 됩니다. 배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+},
+"common-gun": {
+"br": "공용",
+"nm": "무광 스텐 스프레이건(청소건) 세트",
+"ty": "청소건 세트 · 수전 부속",
+"k1": "교체 포함",
+"v1": 55000,
+"v2": 25000,
+"unit": "개",
+"inc": "기존 수전 철거 · 부속 · 시공 포함",
+"desc": "변기 주변과 욕실 청소에 쓰는 스프레이건 세트입니다.",
+"feat": [
+"기존 수전에 연결하는 방식 — 수전을 통째로 바꾸지 않아도 됩니다",
+"무광 스텐 마감",
+"교체 포함가에 연결 부속·시공비 포함",
+"자재만은 부산 전 지역 직배송, 배송비 0원",
+"도기·수전과 동시 설치 시 +30,000원으로 안내합니다"
+],
+"note": "배관 위치 이전·추가 배관·타일 철거 등 현장 여건에 따라 금액이 달라질 수 있어, 실측 후 견적서로 최종 금액을 확정합니다. 시공·제품 하자 A/S 2년(프렌드인테리어 직영)."
+}
+}
+</script>
+
+<div class="pdt" id="pdt" role="dialog" aria-modal="true" aria-labelledby="pdtName">
+  <div class="pdt-card">
+    <div class="pdt-head">
+      <button class="pdt-x" id="pdtX" type="button" aria-label="닫기">✕</button>
+      <span class="pdt-br" id="pdtBr"></span>
+      <h3 class="pdt-nm" id="pdtName"></h3>
+      <span class="pdt-ty" id="pdtTy"></span>
+    </div>
+    <div class="pdt-body" id="pdtBody">
+      <p class="pdt-d" id="pdtDesc"></p>
+      <ul class="pdt-f" id="pdtFeat"></ul>
+
+      <div class="pdt-sec">
+        <span class="pdt-lbl">Options · 옵션 선택</span>
+        <div class="pdt-opts" role="radiogroup" aria-label="구매 옵션">
+          <button type="button" class="pdt-opt on" data-opt="1" role="radio" aria-checked="true">
+            <span class="pdt-ok" id="pdtK1"></span>
+            <span class="pdt-ov" id="pdtV1"></span>
+            <span class="pdt-od" id="pdtInc"></span>
+          </button>
+          <button type="button" class="pdt-opt" data-opt="2" role="radio" aria-checked="false">
+            <span class="pdt-ok">자재만 · 부산 직배송</span>
+            <span class="pdt-ov" id="pdtV2"></span>
+            <span class="pdt-od">배송비 0원 · 기존 도기 수거 미포함</span>
+          </button>
+        </div>
+        <div class="pdt-qty">
+          <span class="pdt-lbl">Qty · 수량</span>
+          <div class="pdt-step">
+            <button type="button" id="pdtMinus" aria-label="수량 줄이기">−</button>
+            <b id="pdtQty">1</b>
+            <button type="button" id="pdtPlus" aria-label="수량 늘리기">+</button>
+          </div>
+        </div>
+        <div class="pdt-total"><span>합계</span><b id="pdtTotal">0원</b></div>
+      </div>
+
+      <button type="button" class="pdt-open-form" id="pdtOpenForm" aria-expanded="false" aria-controls="pdtForm">
+        <span id="pdtOpenFormT">🛒 주문 신청하기</span><span class="pdt-arrow" aria-hidden="true">⌄</span>
+      </button>
+
+      <form class="pdt-form" id="pdtForm" hidden>
+        <label class="pdt-row"><span>성함 <i>*</i></span><input id="pdtWho" type="text" autocomplete="name" placeholder="성함"></label>
+        <label class="pdt-row"><span>연락처 <i>*</i></span><input id="pdtTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+        <label class="pdt-row"><span>배송·시공 주소</span><input id="pdtAddr" type="text" placeholder="구 · 동 · 아파트명"></label>
+        <label class="pdt-row"><span>희망 날짜</span><input id="pdtDay" type="date"></label>
+        <label class="pdt-row"><span>요청사항</span><textarea id="pdtMemo" rows="2" placeholder="예: 3층 엘리베이터 있음, 기존 비데 재사용"></textarea></label>
+        <p class="pdt-err" id="pdtErr" hidden></p>
+        <button type="submit" class="pdt-submit">주문서 작성 완료</button>
+      </form>
+
+      <div class="pdt-done" id="pdtDone" hidden>
+        <span class="pdt-lbl">Order · 주문서 확인</span>
+        <div class="pdt-ticket" id="pdtTicket"></div>
+        <a class="pdt-sms" id="pdtSms" href="sms:010-3980-7566">💬 문자로 바로 주문 접수 (010-3980-7566)</a>
+        <p class="pdt-hint" id="pdtSmsHint" hidden>이 화면에서는 문자 앱이 열리지 않습니다. 위 주문서를 길게 눌러 복사한 뒤 010-3980-7566으로 보내주세요.</p>
+        <button type="button" class="pdt-copy" id="pdtCopy">📋 주문서 내용 복사</button>
+        <a class="pdt-tel2" id="pdtTel2" href="tel:010-3980-7566">📞 전화로 바로 문의</a>
+        <button type="button" class="pdt-edit" id="pdtEdit">입력 내용 수정</button>
+        <p class="pdt-pay">온라인 카드결제는 아직 열지 않았습니다. 주문서를 보내주시면 현장 확인 후 계좌이체 또는 카드결제로 진행하며, 스마트스토어(디엠세라믹 욕실)도 준비 중입니다.</p>
+      </div>
+    </div>
+    <div class="pdt-actions">
+      <button class="pdt-close" id="pdtClose" type="button">닫기</button>
+      <a class="btn btn-call" href="tel:010-3980-7566">📞 이 제품 문의하기 · 010-3980-7566</a>
+    </div>
+  </div>
+</div>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="시공 사진 크게 보기">
   <div class="lb-top">
     <span class="lb-count" id="lbCount">01 / 05</span>
@@ -2818,6 +3376,259 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
   });
+
+  // 도기·수전 카드 → 제품 상세 + 주문 신청 모달
+  var pdt = document.getElementById('pdt');
+  var pdtDataEl = document.getElementById('pdtData');
+  if (pdt && pdtDataEl) {
+    var PD = {};
+    try { PD = JSON.parse(pdtDataEl.textContent) || {}; } catch (err) { PD = {}; }
+    var pdtBody = document.getElementById('pdtBody');
+    var pdtForm = document.getElementById('pdtForm');
+    var pdtDone = document.getElementById('pdtDone');
+    var pdtErr = document.getElementById('pdtErr');
+    var pdtOpenForm = document.getElementById('pdtOpenForm');
+    var pdtOpenFormT = document.getElementById('pdtOpenFormT');
+    var pdtQtyEl = document.getElementById('pdtQty');
+    var pdtTotalEl = document.getElementById('pdtTotal');
+    var pdtFeat = document.getElementById('pdtFeat');
+    var pdtTicket = document.getElementById('pdtTicket');
+    var pdtSms = document.getElementById('pdtSms');
+    var pdtSmsHint = document.getElementById('pdtSmsHint');
+    var pdtCopy = document.getElementById('pdtCopy');
+    var pdtLast = null;
+    var cur = null;      // 지금 열린 제품
+    var opt = 1;         // 1 = 설치·교체 포함, 2 = 자재만
+    var qty = 1;
+    var ticketText = '';
+
+    function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    function unitPrice(d) { return opt === 1 ? d.v1 : d.v2; }
+
+    function renderTotal() {
+      var d = cur;
+      if (!d) return;
+      pdtQtyEl.textContent = qty;
+      pdtTotalEl.textContent = won(unitPrice(d) * qty) + '원';
+    }
+
+    function setOpt(n) {
+      opt = (n === 2) ? 2 : 1;
+      Array.prototype.slice.call(pdt.querySelectorAll('.pdt-opt')).forEach(function (b) {
+        var on = Number(b.getAttribute('data-opt')) === opt;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      renderTotal();
+      if (!pdtDone.hidden) buildTicket();
+    }
+
+    function renderProduct(d) {
+      document.getElementById('pdtBr').textContent = d.br;
+      document.getElementById('pdtName').textContent = d.nm;
+      document.getElementById('pdtTy').textContent = d.ty;
+      document.getElementById('pdtDesc').textContent = d.desc;
+      document.getElementById('pdtK1').textContent = d.k1;
+      document.getElementById('pdtV1').innerHTML = won(d.v1) + '<small>원</small>';
+      document.getElementById('pdtV2').innerHTML = won(d.v2) + '<small>원</small>';
+      document.getElementById('pdtInc').textContent = d.inc;
+      pdtFeat.innerHTML = '';
+      (d.feat || []).forEach(function (t) {
+        var li = document.createElement('li');
+        li.textContent = t;
+        pdtFeat.appendChild(li);
+      });
+      pdtBody.scrollTop = 0;
+    }
+
+    function resetOrder() {
+      pdtForm.hidden = true;
+      pdtDone.hidden = true;
+      pdtErr.hidden = true;
+      pdtOpenForm.setAttribute('aria-expanded', 'false');
+      pdtOpenFormT.textContent = '🛒 주문 신청하기';
+      ticketText = '';
+      pdtCopy.textContent = '📋 주문서 내용 복사';
+      pdtCopy.classList.remove('done');
+      pdtSms.setAttribute('href', 'sms:010-3980-7566');
+      if (pdtSmsHint) pdtSmsHint.hidden = true;
+    }
+
+    function summary(o) {
+      var d = cur;
+      var optTxt = opt === 1 ? d.k1 + ' (' + d.inc + ')' : '자재만 부산 직배송 (배송비 0원)';
+      var lines = [
+        '[프렌드인테리어 주문 신청]',
+        '· 제품 : ' + d.br + ' ' + d.nm,
+        '· 유형 : ' + d.ty,
+        '· 옵션 : ' + optTxt,
+        '· 수량 : ' + qty + d.unit,
+        '· 예상 금액 : ' + won(unitPrice(d) * qty) + '원',
+        '· 성함 : ' + (o.who || '-'),
+        '· 연락처 : ' + (o.tel || '-'),
+        '· 주소 : ' + (o.addr || '-'),
+        '· 희망일 : ' + (o.day || '-'),
+        '· 요청 : ' + (o.memo || '-')
+      ];
+      lines.push('※ 온라인 결제는 하지 않습니다. 현장 확인 후 계좌이체 또는 카드결제로 진행합니다.');
+      return lines.join('\n');
+    }
+
+    function readForm() {
+      return {
+        who: document.getElementById('pdtWho').value.trim(),
+        tel: document.getElementById('pdtTel').value.trim(),
+        addr: document.getElementById('pdtAddr').value.trim(),
+        day: document.getElementById('pdtDay').value,
+        memo: document.getElementById('pdtMemo').value.trim()
+      };
+    }
+
+    function buildTicket() {
+      ticketText = summary(readForm());
+      pdtTicket.textContent = ticketText;
+      pdtSms.setAttribute('href', 'sms:010-3980-7566?body=' + encodeURIComponent(ticketText));
+    }
+
+    function openModal(btn) {
+      var d = PD[btn.getAttribute('data-pid')];
+      if (!d) return;
+      cur = d;
+      opt = 1;
+      qty = 1;
+      renderProduct(d);
+      setOpt(1);
+      resetOrder();
+      pdtLast = btn;
+      pdt.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      try { document.getElementById('pdtX').focus(); } catch (err) {}
+    }
+
+    function closeModal() {
+      if (!pdt.classList.contains('open')) return;
+      pdt.classList.remove('open');
+      document.body.style.overflow = '';
+      if (pdtLast) { try { pdtLast.focus(); } catch (err) {} pdtLast = null; }
+    }
+
+    Array.prototype.slice.call(document.querySelectorAll('.pv')).forEach(function (b) {
+      b.addEventListener('click', function () { openModal(b); });
+    });
+    Array.prototype.slice.call(pdt.querySelectorAll('.pdt-opt')).forEach(function (b) {
+      b.addEventListener('click', function () { setOpt(Number(b.getAttribute('data-opt'))); });
+    });
+    document.getElementById('pdtMinus').addEventListener('click', function () {
+      if (qty > 1) { qty -= 1; renderTotal(); if (!pdtDone.hidden) buildTicket(); }
+    });
+    document.getElementById('pdtPlus').addEventListener('click', function () {
+      if (qty < 9) { qty += 1; renderTotal(); if (!pdtDone.hidden) buildTicket(); }
+    });
+    pdtOpenForm.addEventListener('click', function () {
+      var open = pdtForm.hidden;
+      pdtForm.hidden = !open;
+      pdtOpenForm.setAttribute('aria-expanded', open ? 'true' : 'false');
+      pdtOpenFormT.textContent = open ? '주문서 접기' : '🛒 주문 신청하기';
+      if (open) {
+        pdtErr.hidden = true;
+        setTimeout(function () {
+          try { pdtForm.scrollIntoView({ block: 'nearest' }); } catch (err) {}
+          try { document.getElementById('pdtWho').focus({ preventScroll: true }); } catch (err) {}
+        }, 60);
+      }
+    });
+    pdtForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var o = readForm();
+      if (!o.who || !o.tel) {
+        pdtErr.textContent = !o.who ? '성함을 적어 주세요.' : '연락처를 적어 주세요.';
+        pdtErr.hidden = false;
+        try { (!o.who ? document.getElementById('pdtWho') : document.getElementById('pdtTel')).focus(); } catch (err) {}
+        return;
+      }
+      pdtErr.hidden = true;
+      buildTicket();
+      pdtForm.hidden = true;
+      pdtDone.hidden = false;
+      pdtOpenForm.setAttribute('aria-expanded', 'false');
+      pdtOpenFormT.textContent = '🛒 주문 신청하기';
+      try { pdtDone.scrollIntoView({ block: 'nearest' }); } catch (err) {}
+    });
+    ['pdtWho', 'pdtTel'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', function () { pdtErr.hidden = true; });
+    });
+    document.getElementById('pdtEdit').addEventListener('click', function () {
+      pdtDone.hidden = true;
+      pdtForm.hidden = false;
+      pdtOpenForm.setAttribute('aria-expanded', 'true');
+      pdtOpenFormT.textContent = '주문서 접기';
+    });
+    function pdtSelectTicket() {
+      // 앱 화면(안드로이드 웹뷰·아이폰)에서는 클립보드 API 가 막혀 있다.
+      // 주문서 텍스트를 선택해 두면 길게 눌러 복사할 수 있다.
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(pdtTicket);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
+      } catch (err) {}
+    }
+    pdtCopy.addEventListener('click', function () {
+      var text = ticketText || summary(readForm());
+      var reset = function () {
+        pdtCopy.textContent = '📋 주문서 내용 복사';
+        pdtCopy.classList.remove('done');
+      };
+      var done = function () {
+        pdtCopy.textContent = '복사됨 ✓ 다른 곳에 붙여넣어 보내주세요';
+        pdtCopy.classList.add('done');
+        setTimeout(reset, 2200);
+      };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        if (ok) { done(); return; }
+        pdtSelectTicket();
+        pdtCopy.textContent = '주문서를 길게 눌러 복사해 주세요';
+        pdtCopy.classList.add('done');
+        setTimeout(reset, 3200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+    pdtSms.addEventListener('click', function () {
+      setTimeout(function () {
+        if (!document.hidden && pdt.classList.contains('open')) pdtSmsHint.hidden = false;
+      }, 900);
+    });
+    document.getElementById('pdtX').addEventListener('click', closeModal);
+    document.getElementById('pdtClose').addEventListener('click', closeModal);
+    pdt.addEventListener('click', function (e) { if (e.target === pdt) closeModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && pdt.classList.contains('open')) closeModal();
+    });
+    pdt.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || !pdt.classList.contains('open')) return;
+      var f = Array.prototype.slice.call(pdt.querySelectorAll('a[href], button, input, textarea')).filter(function (el) {
+        return !el.disabled && el.offsetParent !== null;
+      });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
 
   // 상단 바로가기: 먼 구간은 부드러운 스크롤이 중간에 멈추는 브라우저가 있어 목적지로 바로 이동
   Array.prototype.slice.call(document.querySelectorAll('.jump a')).forEach(function (a) {
