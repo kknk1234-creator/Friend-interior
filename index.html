@@ -493,6 +493,16 @@
   .wf-tab.on { border-color: rgba(216, 182, 127, 0.5); background: rgba(216, 182, 127, 0.10); }
   .wf-tab.on .wf-t { color: var(--gold); }
   .wf-tab.on .wf-s { color: rgba(216, 182, 127, 0.72); }
+.ws-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ws-tab {
+  padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.72);
+  font-size: 12px; font-weight: 500; cursor: pointer; transition: all .15s;
+}
+.ws-tab:hover { border-color: rgba(216,182,127,0.4); color: #fff; }
+.ws-tab.on { background: rgba(216,182,127,0.18); border-color: rgba(216,182,127,0.65); color: var(--gold); font-weight: 600; }
+.ws-count { margin-top: 6px; font-size: 12px; color: rgba(255,255,255,0.52); }
+
 
   /* work field groups */
   .case-group[hidden] { display: none; }
@@ -1987,6 +1997,16 @@
         <button class="wf-tab" type="button" aria-pressed="false" data-f="combo"><span class="wf-t">🔀 욕실(복합)</span><span class="wf-s">2현장</span></button>
         <button class="wf-tab" type="button" aria-pressed="false" data-f="commercial"><span class="wf-t">🏪 상가</span><span class="wf-s">2현장</span></button>
       </div>
+      <div class="ws-tabs" role="group" aria-label="스타일·형태 선택">
+        <button class="ws-tab on" type="button" aria-pressed="true" data-s="all">전체 스타일</button>
+        <button class="ws-tab" type="button" aria-pressed="false" data-s="tub">🛁 욕조형</button>
+        <button class="ws-tab" type="button" aria-pressed="false" data-s="part">🚿 파티션·부스</button>
+        <button class="ws-tab" type="button" aria-pressed="false" data-s="white">🤍 화이트·비앙코</button>
+        <button class="ws-tab" type="button" aria-pressed="false" data-s="dark">🩶 그레이·블랙</button>
+        <button class="ws-tab" type="button" aria-pressed="false" data-s="wood">🪵 우드·베이지·골드</button>
+        <button class="ws-tab" type="button" aria-pressed="false" data-s="light">💡 간접조명·젠다이</button>
+      </div>
+      <div class="ws-count" id="wsCount">현재 86개 시공사례 표시 중</div>
     </div>
 
     <div class="case-group" data-g="interior">
@@ -4827,28 +4847,79 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
 
-  // work field filter (전체 / 습식 / 건식)
+  // work field & style combined filter
   var wfTabs = Array.prototype.slice.call(document.querySelectorAll('.wf-tab'));
+  var wsTabs = Array.prototype.slice.call(document.querySelectorAll('.ws-tab'));
   var wfGroups = Array.prototype.slice.call(document.querySelectorAll('.case-group'));
   var wfBar = document.querySelector('.wf');
+  var wsCount = document.getElementById('wsCount');
+  var curField = 'all';
+  var curStyle = 'all';
+
+  function matchStyle(el, s) {
+    if (s === 'all') return true;
+    var txt = el.textContent || '';
+    if (s === 'tub') return /욕조|월풀/.test(txt);
+    if (s === 'part') return /파티션|샤워부스|부스/.test(txt);
+    if (s === 'white') return /화이트|비앙코|아이보리|크림|테라조/.test(txt);
+    if (s === 'dark') return /그레이|다크|블랙|스톤|모던/.test(txt);
+    if (s === 'wood') return /우드|베이지|트래버틴|모카|골드|오크/.test(txt);
+    if (s === 'light') return /간접조명|젠다이|간접등|LED/.test(txt);
+    return true;
+  }
+
+  function applyWorkFilter(scrollToHead) {
+    var totalShown = 0;
+    wfGroups.forEach(function (g) {
+      var fieldOk = (curField === 'all' || g.getAttribute('data-g') === curField);
+      var cases = Array.prototype.slice.call(g.querySelectorAll('.case'));
+      var grpShown = 0;
+      cases.forEach(function (c) {
+        var ok = fieldOk && matchStyle(c, curStyle);
+        c.hidden = !ok;
+        if (ok) grpShown++;
+      });
+      g.hidden = (grpShown === 0);
+      var gn = g.querySelector('.g-n');
+      if (gn) gn.textContent = grpShown;
+      totalShown += grpShown;
+    });
+    if (wsCount) wsCount.textContent = '조건에 맞는 시공사례 ' + totalShown + '건';
+    if (scrollToHead) {
+      var target = document.querySelector('.case-group:not([hidden]) .g-head');
+      if (target) {
+        var barH = wfBar ? wfBar.offsetHeight : 0;
+        var y = target.getBoundingClientRect().top + window.pageYOffset - (52 + barH);
+        window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+      }
+    }
+  }
+
   function setField(f) {
+    curField = f;
     wfTabs.forEach(function (b) {
       var on = b.getAttribute('data-f') === f;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    wfGroups.forEach(function (g) {
-      g.hidden = (f !== 'all' && g.getAttribute('data-g') !== f);
-    });
-    // 고른 분야의 첫 머리글이 상단 바 바로 아래로 오도록
-    var target = document.querySelector('.case-group' + (f === 'all' ? '' : '[data-g="' + f + '"]') + ' .g-head');
-    if (!target) return;
-    var barH = wfBar ? wfBar.offsetHeight : 0;
-    var y = target.getBoundingClientRect().top + window.pageYOffset - (52 + barH);
-    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+    applyWorkFilter(true);
   }
+
+  function setStyle(s) {
+    curStyle = s;
+    wsTabs.forEach(function (b) {
+      var on = b.getAttribute('data-s') === s;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    applyWorkFilter(false);
+  }
+
   wfTabs.forEach(function (b) {
     b.addEventListener('click', function () { setField(b.getAttribute('data-f')); });
+  });
+  wsTabs.forEach(function (b) {
+    b.addEventListener('click', function () { setStyle(b.getAttribute('data-s')); });
   });
     items.forEach(function (el) { io.observe(el); });
   } else {
