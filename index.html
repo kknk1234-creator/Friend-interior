@@ -1110,6 +1110,72 @@
   .as-body p { margin-top: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.7; word-break: keep-all; }
   .as-points { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 11px; }
   .as-points span { font-size: 10.5px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-2); background: rgba(255,255,255,0.025); }
+
+  /* ---------- 원스톱 케어 (입주·이사 부대 직영·직발주) ---------- */
+  #care { scroll-margin-top: 62px; }
+  .care-sheet {
+    border: 1px solid rgba(216, 182, 127, 0.32); border-radius: var(--radius); overflow: hidden;
+    background:
+      radial-gradient(130% 80% at 0% 0%, rgba(216, 182, 127, 0.10), transparent 60%),
+      linear-gradient(180deg, #101F33, #0B1728);
+  }
+  .care-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 13px; border-bottom: 1px solid rgba(216, 182, 127, 0.22);
+    background: rgba(216, 182, 127, 0.07);
+  }
+  .care-top .ct-k {
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+  }
+  .care-top .ct-n {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.04em; color: var(--muted); white-space: nowrap;
+  }
+  .care-row {
+    display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start;
+    padding: 13px 13px 12px; border-bottom: 1px dashed rgba(255, 255, 255, 0.09);
+  }
+  .care-row:last-of-type { border-bottom: 0; }
+  .care-no {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    color: var(--gold-2); letter-spacing: 0.04em; padding-top: 3px;
+  }
+  .care-t h3 {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+    font-size: 14.5px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.45;
+    word-break: keep-all;
+  }
+  .care-t p {
+    margin-top: 3px; font-size: 11.8px; color: var(--muted);
+    line-height: 1.62; letter-spacing: -0.01em; word-break: keep-all;
+  }
+  .care-t p b { color: var(--text-2); font-weight: 600; }
+  .care-stamp {
+    flex: 0 0 auto; transform: rotate(-2.5deg);
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid rgba(216, 182, 127, 0.55); border-radius: 2px;
+    padding: 1px 5px 0; line-height: 1.5;
+  }
+  .care-foot {
+    display: grid; gap: 6px; padding: 12px 13px;
+    border-top: 1px solid rgba(216, 182, 127, 0.22);
+    background: rgba(255, 255, 255, 0.025);
+  }
+  .care-foot .cf-line {
+    display: grid; grid-template-columns: 13px minmax(0, 1fr); gap: 7px; align-items: start;
+    font-size: 11.5px; color: var(--muted); line-height: 1.6; letter-spacing: -0.01em;
+  }
+  .care-foot .cf-line svg { width: 13px; height: 13px; margin-top: 2px; color: var(--gold); }
+  .care-foot .cf-line b { color: var(--text); font-weight: 700; }
+  .care-note {
+    margin-top: 10px; padding-left: 11px;
+    border-left: 2px solid rgba(216, 182, 127, 0.34);
+    font-size: 11.8px; color: var(--muted); line-height: 1.68; letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+  .care-note b { color: var(--gold); font-weight: 700; }
 </style>
 <script type="application/ld+json">
 {
@@ -1118,7 +1184,7 @@
   "@id": "https://kknk1234-creator.github.io/Friend-interior/#business",
   "name": "프렌드인테리어",
   "alternateName": "디엠세라믹",
-  "description": "부산 16개 구·군·김해·양산 욕실 리모델링 직영 시공. 도기·수전 정찰가 19종 공개, 실측·출장비 무료.",
+  "description": "부산 16개 구·군·김해·양산 욕실 리모델링 직영 시공. 도기·수전 정찰가 19종 공개. 줄눈·입주청소·블라인드·커튼·코킹 원스톱 케어, 실측·출장비 무료.",
   "url": "https://kknk1234-creator.github.io/Friend-interior/",
   "image": "https://kknk1234-creator.github.io/Friend-interior/og.jpg",
   "telephone": "+82-10-3980-7566",
@@ -1160,7 +1226,11 @@
   "makesOffer": [
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "욕실 리모델링 (습식·건식·포세린)" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "도기·수전 교체 설치" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "B2B 자재 공급·시공" } }
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "B2B 자재 공급·시공" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "줄눈 직영 시공 (욕실·현관·베란다)" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "고압스팀기 직영 입주청소" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "블라인드·커튼 공장 직발주 (부산 반여동 에코창)" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "창호·새시 코킹 직영 (실리콘 보수·누수 예방)" } }
   ],
   "sameAs": [
     "https://m.place.naver.com/place/2094208508/home",
@@ -1192,6 +1262,7 @@
   <nav class="jump" aria-label="바로가기">
     <a class="gold" href="#pkg">3단 패키지</a>
     <a href="#price">정찰가</a>
+    <a href="#care">원스톱 케어</a>
     <a href="#work">시공 사례</a>
     <a href="#award">리뷰·표창</a>
     <a href="#b2b">B2B 자재</a>
@@ -1713,11 +1784,79 @@
     </ul>
   </section>
 
+  <!-- ONE-STOP CARE -->
+  <section class="reveal" id="care">
+    <div class="sec-head">
+      <span class="lbl">03 — One Stop Care</span>
+      <h2>이사 앞두고<br><span>업체 네 번</span> 찾지 마세요</h2>
+      <p class="sec-lead">줄눈·입주청소·블라인드·코킹은 원래 다 다른 업체입니다. 대표가 직접 하거나 공장에서 바로 받는 것으로 묶었습니다.</p>
+    </div>
+
+    <div class="care-sheet">
+      <div class="care-top">
+        <span class="ct-k">One-stop work order</span>
+        <span class="ct-n">4 items / 1 visit</span>
+      </div>
+
+      <article class="care-row">
+        <span class="care-no" aria-hidden="true">01</span>
+        <div class="care-t">
+          <h3>줄눈 직영 시공 <span class="care-stamp">직영</span></h3>
+          <p>욕실·현관·베란다 등 줄눈 보수를 <b>하청 없이 대표가 직접</b> 시공합니다. 욕실 공사 마감 뒤 같은 현장에서 이어서 합니다.</p>
+        </div>
+      </article>
+
+      <article class="care-row">
+        <span class="care-no" aria-hidden="true">02</span>
+        <div class="care-t">
+          <h3>고압스팀기 직영 입주청소 <span class="care-stamp">직영</span></h3>
+          <p>고압스팀기를 <b>직접 보유</b>하고 청소까지 직영으로 합니다. 청소업체를 따로 알아보지 않으셔도 됩니다.</p>
+        </div>
+      </article>
+
+      <article class="care-row">
+        <span class="care-no" aria-hidden="true">03</span>
+        <div class="care-t">
+          <h3>블라인드·커튼 공장 직발주 <span class="care-stamp">직발주</span></h3>
+          <p>부산 반여동 <b>에코창에 바로 발주</b>합니다. 중간 유통 없이 창마다 실측해 맞춤으로 제작합니다.</p>
+        </div>
+      </article>
+
+      <article class="care-row">
+        <span class="care-no" aria-hidden="true">04</span>
+        <div class="care-t">
+          <h3>창호·새시 코킹 직영 <span class="care-stamp">직영</span></h3>
+          <p>창틀 <b>실리콘 보수와 누수 예방 코킹</b>을 직접 시공합니다. 입주청소·줄눈·욕실 작업과 같은 날 진행할 수 있습니다.</p>
+        </div>
+      </article>
+
+      <div class="care-foot">
+        <span class="cf-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".45"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg><span><b>실측 한 번</b>으로 네 가지를 같이 봅니다. 욕실과 함께면 방문을 따로 잡지 않습니다.</span></span>
+        <span class="cf-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".45"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg><span>네 가지 중 <b>하나만</b> 하셔도 됩니다.</span></span>
+        <span class="cf-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".45"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg><span>금액은 면적·수량에 따라 달라서 <b>견적서로 확정</b>합니다.</span></span>
+      </div>
+    </div>
+
+    <p class="care-note">욕실 리모델링과 함께 진행하시면 <b>패키지 맞춤 견적</b>으로 한 번에 드립니다. 네 가지 중 하나만 단독으로 문의하셔도 됩니다.</p>
+
+    <div class="cta-pair">
+      <a class="btn btn-call" href="tel:010-3980-7566">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        원스톱 견적 전화
+      </a>
+      <button class="btn btn-sms js-sms" type="button" data-sms-tpl="프렌드인테리어 원스톱 문의<br>지역: <br>희망 작업: 줄눈 / 입주청소 / 블라인드·커튼 / 코킹<br>연락처: " aria-label="원스톱 케어 문자 문의 양식 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 4 11.5a8.4 8.4 0 0 1 8.5-8.4 8.4 8.4 0 0 1 8.5 8.4Z"/></svg>
+        문자로 견적
+      </button>
+    </div>
+    <p class="cta-note">통화가 어려우시면 지역과 원하는 작업 이름만 문자로 보내주세요.</p>
+  </section>
+
   <!-- PROMISE -->
   <section class="reveal">
     <div class="sec-head promise-head">
       <div>
-        <span class="lbl">03 — Promise</span>
+        <span class="lbl">04 — Promise</span>
         <h2>고객이 가장 걱정하는<br>세 가지를 <span>없앴습니다</span></h2>
       </div>
       <svg class="seal" viewBox="0 0 132 132" aria-hidden="true">
@@ -2029,7 +2168,7 @@
   <!-- WATERPROOF -->
   <section class="reveal">
     <div class="sec-head">
-      <span class="lbl">04 — Waterproof</span>
+      <span class="lbl">05 — Waterproof</span>
       <h2>새는 욕실은,<br><span>방수</span>에서 갈립니다</h2>
       <p class="sec-lead">철거하고 나면 아무도 다시 못 보는 부분입니다. 수용성 아스팔트 도막방수 1차, 미장방수 2차까지 6단계를 지킵니다.</p>
     </div>
@@ -2082,7 +2221,7 @@
   <!-- WORK -->
   <section class="reveal" id="work">
     <div class="sec-head">
-      <span class="lbl">05 — Work</span>
+      <span class="lbl">06 — Work</span>
       <h2>아파트 욕실부터<br><span>카페·공장</span>까지</h2>
       <p class="sec-lead">타일·방수로 제대로 하는 습식, 하루 한 칸에 끝내는 한샘 바스 건식. 같은 팀이 두 분야를 모두 시공합니다.</p>
     </div>
@@ -3905,7 +4044,7 @@
   <!-- AWARD + REVIEW -->
   <section class="award reveal" id="award">
     <div class="sec-head">
-      <span class="lbl">06 — Review &amp; Award</span>
+      <span class="lbl">07 — Review &amp; Award</span>
       <h2>리뷰 58개,<br><span>표창 1장</span></h2>
       <p class="sec-lead">오늘의집에 실제 계약 고객이 남긴 리뷰와, 한샘 바스 시공자 시절 받은 표창입니다.</p>
     </div>
@@ -3975,7 +4114,7 @@
   <!-- B2B 자재 공급 -->
   <section class="reveal" id="b2b">
     <div class="sec-head">
-      <span class="lbl">07 — B2B Supply</span>
+      <span class="lbl">08 — B2B Supply</span>
       <h2>사장님은<br><span>자재만</span> 받으세요</h2>
       <p class="sec-lead">디엠세라믹 도소매. 타일·설비·인테리어 현장에 들어가는 자재를 부산에서 바로 올립니다.</p>
     </div>
@@ -4061,7 +4200,7 @@
   <!-- SITE RULES -->
   <section class="reveal">
     <div class="sec-head">
-      <span class="lbl">08 — Site Rule</span>
+      <span class="lbl">09 — Site Rule</span>
       <h2>현장에서 지키는<br><span>네 가지</span></h2>
     </div>
     <dl class="specs">
@@ -4087,7 +4226,7 @@
   <!-- AREA -->
   <section class="reveal">
     <div class="sec-head">
-      <span class="lbl">09 — Area</span>
+      <span class="lbl">10 — Area</span>
       <h2>부산 16개 구·군<br>+ <span>김해 · 양산</span></h2>
       <p class="sec-lead">출장비와 실측비는 없습니다. 오늘 전화하시면 오늘 또는 다음 날 방문합니다.</p>
     </div>
@@ -4762,8 +4901,17 @@
     sheet.classList.remove('open');
     document.body.style.overflow = '';
   }
+  var sheetTpl = sheet.querySelector('.sheet-tpl');
+  var SHEET_TPL_DEFAULT = sheetTpl ? sheetTpl.innerHTML : '';
   document.querySelectorAll('.js-sms').forEach(function (a) {
-    a.addEventListener('click', openSheet);
+    a.addEventListener('click', function () {
+      // 버튼마다 다른 문자 양식(원스톱 케어 등)을 쓸 수 있게 한다.
+      if (sheetTpl) {
+        var tpl = a.getAttribute('data-sms-tpl');
+        sheetTpl.innerHTML = tpl || SHEET_TPL_DEFAULT;
+      }
+      openSheet();
+    });
   });
   document.getElementById('smsX').addEventListener('click', closeSheet);
   sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
