@@ -441,6 +441,31 @@
     font-size: 9.5px; color: #E9EEF5; text-align: center; letter-spacing: 0.01em;
     background: linear-gradient(transparent, rgba(6, 12, 21, 0.8));
   }
+  .case-gal {
+    display: flex; gap: 4px; overflow-x: auto; margin: 11px -15px 0; padding: 0 15px 5px;
+    scroll-snap-type: x mandatory; scroll-padding-left: 15px; scrollbar-width: none;
+    min-width: 0;
+  }
+  .case-gal::-webkit-scrollbar { display: none; }
+  .case-gal figure {
+    position: relative; flex: 0 0 43%; min-width: 0; margin: 0;
+    border-radius: 2px; overflow: hidden; cursor: pointer; scroll-snap-align: start;
+  }
+  .case-gal img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .case-gal figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 5px 5px;
+    font-size: 9.5px; color: #E9EEF5; text-align: center; line-height: 1.35;
+    background: linear-gradient(transparent, rgba(6, 12, 21, 0.86));
+  }
+  .gal-tag {
+    position: absolute; top: 6px; left: 6px; z-index: 1;
+    font-size: 9px; letter-spacing: 0.03em; padding: 2px 5px; border-radius: 2px;
+    background: rgba(10, 20, 34, 0.72); border: 1px solid rgba(255, 255, 255, 0.16); color: #DCE5EF;
+  }
+  .gal-tag.before { color: #F3C7C7; border-color: rgba(243, 199, 199, 0.34); }
+  .gal-tag.mid { color: #CFE0F2; border-color: rgba(207, 224, 242, 0.32); }
+  .gal-tag.after { color: var(--gold); border-color: rgba(216, 182, 127, 0.42); }
+  .gal-hint { margin-top: 7px; font-size: 10.5px; color: var(--muted); letter-spacing: 0.01em; }
   .more-lbl {
     display: flex; align-items: center; gap: 10px; margin: 22px 0 10px;
     font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
@@ -1210,7 +1235,7 @@
     </figure>
 
     <div class="stats">
-      <div class="stat"><div class="stat-v">32<small>현장</small></div><div class="stat-k">시공 실적</div></div>
+      <div class="stat"><div class="stat-v">36<small>현장</small></div><div class="stat-k">시공 실적</div></div>
       <div class="stat"><div class="stat-v">100<small>%</small></div><div class="stat-k">직영 시공</div></div>
       <div class="stat"><div class="stat-v">2<small>년</small></div><div class="stat-k">A/S 보증</div></div>
     </div>
@@ -1251,7 +1276,7 @@
             <span class="pm-k">건식</span>
             <div class="pm-t">
               <b>한샘 바스 판넬 · 하루 한 칸</b>
-              <span>휴판넬·휴플로어로 타일 철거와 양생 대기 없이 마감합니다. 한샘 바스 시공 경력 26현장.</span>
+              <span>휴판넬·휴플로어로 타일 철거와 양생 대기 없이 마감합니다. 한샘 바스 시공 경력 30현장.</span>
             </div>
           </div>
           <div class="pm">
@@ -1782,7 +1807,7 @@
 
     <div class="wf">
       <div class="wf-tabs" role="group" aria-label="시공 분야 보기">
-        <button class="wf-tab on" type="button" aria-pressed="true" data-f="all"><span class="wf-t">전체</span><span class="wf-s">32현장</span></button>
+        <button class="wf-tab on" type="button" aria-pressed="true" data-f="all"><span class="wf-t">전체</span><span class="wf-s">36현장</span></button>
         <button class="wf-tab" type="button" aria-pressed="false" data-f="wet"><span class="wf-t">💧 습식</span><span class="wf-s">타일 · 올수리</span></button>
         <button class="wf-tab" type="button" aria-pressed="false" data-f="dry"><span class="wf-t">⚡ 건식</span><span class="wf-s">한샘 1일 완공</span></button>
       </div>
@@ -1997,12 +2022,124 @@
       <div class="g-head">
         <span class="g-ico" aria-hidden="true">⚡</span>
         <div class="g-txt">
-          <h3>건식 · 한샘 바스 1일 완공 <span class="g-n">26</span></h3>
-          <p>휴판넬·휴플로어로 타일 철거와 양생 대기 없이 하루 한 칸. 한샘 바스 시공 경력 26현장.</p>
+          <h3>건식 · 한샘 바스 1일 완공 <span class="g-n">30</span></h3>
+          <p>휴판넬·휴플로어로 타일 철거와 양생 대기 없이 하루 한 칸. 한샘 바스 시공 경력 30현장.</p>
         </div>
       </div>
 
       <div class="cases">
+        <article class="case">
+          <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 베이지 마블 휴판넬과 브론즈 파티션, 은경 슬라이딩장 완공 크게 보기" data-full="img/hs17-g.jpg" data-cap="부산 아파트 · 베이지 마블 휴판넬과 브론즈 파티션, 은경 슬라이딩장 완공">
+            <img src="img/hs17-g.jpg" alt="부산 아파트 욕조 철거 후 한샘 바스 건식 완공" loading="lazy" width="750" height="1000">
+            <span class="case-tag">한샘 바스 건식</span>
+          </figure>
+          <div class="case-body">
+            <div class="case-top"><span class="case-date">한샘 바스 경력</span><h3>부산 아파트 · 욕조 철거 후 마블·브론즈 건식</h3></div>
+            <p>욕조를 완전히 걷어내고 욕조 자리 바닥 타일 기초를 다시 보강한 뒤, 베이지 마블 패턴 휴판넬(골드 메지라인)과 휴플로어 바닥, 브론즈 강화유리 파티션으로 마감했습니다. 넓어진 자리에는 선반형 레인샤워와 슬라이드바 핸드샤워, 은경 슬라이딩장과 화이트 일자선반, 투피스 양변기와 반다리 세면대를 맞췄습니다. 철거 뒤 드러난 배관과 바닥 상태를 먼저 확인하고 기초를 잡은 다음 판넬을 올려, 욕조를 뺀 자리에서 생기기 쉬운 단차와 들뜸을 줄였습니다.</p>
+            <div class="chips">
+              <span class="chip gold">욕조 완전 철거</span>
+              <span class="chip">바닥 기초 보강</span>
+              <span class="chip">베이지 마블 · 골드 메지</span>
+              <span class="chip">브론즈 파티션</span>
+              <span class="chip">선반형 레인샤워</span>
+            </div>
+            <div class="case-gal">
+              <figure role="button" tabindex="0" aria-label="시공 전 · 욕조와 카운터 세면대 크게 보기" data-full="img/hs17-a.jpg" data-cap="시공 전 · 욕조와 카운터 세면대"><img src="img/hs17-a.jpg" alt="시공 전 · 욕조와 카운터 세면대" loading="lazy" width="750" height="1000"><span class="gal-tag before">시공 전</span><figcaption>욕조와 카운터 세면대</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="시공 전 · 문 쪽에서 본 욕실 크게 보기" data-full="img/hs17-b.jpg" data-cap="시공 전 · 문 쪽에서 본 욕실"><img src="img/hs17-b.jpg" alt="시공 전 · 문 쪽에서 본 욕실" loading="lazy" width="750" height="1000"><span class="gal-tag before">시공 전</span><figcaption>문 쪽에서 본 욕실</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="시공 전 · 붉은 타일 바닥과 노후 도기 크게 보기" data-full="img/hs17-c.jpg" data-cap="시공 전 · 붉은 타일 바닥과 노후 도기"><img src="img/hs17-c.jpg" alt="시공 전 · 붉은 타일 바닥과 노후 도기" loading="lazy" width="750" height="1000"><span class="gal-tag before">시공 전</span><figcaption>붉은 타일 바닥과 노후 도기</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="시공 전 · 철거 대상이던 기존 욕조 크게 보기" data-full="img/hs17-d.jpg" data-cap="시공 전 · 철거 대상이던 기존 욕조"><img src="img/hs17-d.jpg" alt="시공 전 · 철거 대상이던 기존 욕조" loading="lazy" width="750" height="1000"><span class="gal-tag before">시공 전</span><figcaption>철거 대상이던 기존 욕조</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="철거 직후 · 욕조 자리 배관과 바닥 크게 보기" data-full="img/hs17-e.jpg" data-cap="철거 직후 · 욕조 자리 배관과 바닥"><img src="img/hs17-e.jpg" alt="철거 직후 · 욕조 자리 배관과 바닥" loading="lazy" width="1000" height="750"><span class="gal-tag mid">철거</span><figcaption>욕조 자리 배관과 바닥</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="욕조 자리 바닥 타일 기초 보강 크게 보기" data-full="img/hs17-f.jpg" data-cap="욕조 자리 바닥 타일 기초 보강"><img src="img/hs17-f.jpg" alt="욕조 자리 바닥 타일 기초 보강" loading="lazy" width="1000" height="750"><span class="gal-tag mid">기초 보강</span><figcaption>욕조 자리 바닥 타일 기초 보강</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 은경 슬라이딩장과 반다리 세면대 크게 보기" data-full="img/hs17-h.jpg" data-cap="완공 · 은경 슬라이딩장과 반다리 세면대"><img src="img/hs17-h.jpg" alt="완공 · 은경 슬라이딩장과 반다리 세면대" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>은경 슬라이딩장과 반다리 세면대</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 투피스 양변기와 화이트 일자선반 크게 보기" data-full="img/hs17-i.jpg" data-cap="완공 · 투피스 양변기와 화이트 일자선반"><img src="img/hs17-i.jpg" alt="완공 · 투피스 양변기와 화이트 일자선반" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>투피스 양변기와 화이트 일자선반</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 선반형 레인샤워와 핸드샤워 크게 보기" data-full="img/hs17-j.jpg" data-cap="완공 · 선반형 레인샤워와 핸드샤워"><img src="img/hs17-j.jpg" alt="완공 · 선반형 레인샤워와 핸드샤워" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>선반형 레인샤워와 핸드샤워</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 샤워 공간과 휴플로어 바닥 크게 보기" data-full="img/hs17-k.jpg" data-cap="완공 · 샤워 공간과 휴플로어 바닥"><img src="img/hs17-k.jpg" alt="완공 · 샤워 공간과 휴플로어 바닥" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>샤워 공간과 휴플로어 바닥</figcaption></figure>
+            </div>
+            <p class="gal-hint">사진 11장 · 옆으로 넘기거나 눌러 크게 보세요</p>
+          </div>
+        </article>
+        <article class="case">
+          <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 창문형 욕실 · 투명 강화유리 샤워부스와 그레이 스톤 휴판넬 완공 크게 보기" data-full="img/hs18-k.jpg" data-cap="부산 아파트 창문형 욕실 · 투명 강화유리 샤워부스와 그레이 스톤 휴판넬 완공">
+            <img src="img/hs18-k.jpg" alt="부산 아파트 창문형 욕실 한샘 바스 건식 샤워부스 완공" loading="lazy" width="750" height="1000">
+            <span class="case-tag">한샘 바스 건식</span>
+          </figure>
+          <div class="case-body">
+            <div class="case-top"><span class="case-date">한샘 바스 경력</span><h3>부산 아파트 · 창문형 욕실 그레이 스톤 건식</h3></div>
+            <p>창문이 있는 좁은 욕실이라 기존 욕조를 철거해 샤워 공간을 넓히고, 그레이 스톤(콘크리트 톤) 휴판넬과 휴플로어 바닥에 일자형 트렌치 배수구를 넣었습니다. 창문 하단은 대리석 선반으로 살리고 알루미늄 엣지로 마감했으며, 기존 매립형 휴지걸이를 뺀 자리는 판넬로 막고 휴대폰을 올려두는 거치형 휴지걸이를 새로 달았습니다. 여기에 도어까지 갖춘 투명 강화유리 샤워부스를 설치해 물이 세면대 쪽으로 튀지 않게 마감했습니다. 은경 슬라이딩장과 화이트 일자선반 2개, 코너선반 2단 4개, 슬라이드바 샤워기, 투피스 양변기와 반다리 세면대까지 함께 맞췄습니다.</p>
+            <div class="chips">
+              <span class="chip gold">샤워공간 확장</span>
+              <span class="chip">투명 강화유리 샤워부스</span>
+              <span class="chip">그레이 스톤 휴판넬</span>
+              <span class="chip">일자 트렌치 배수구</span>
+              <span class="chip">창문 대리석 선반</span>
+            </div>
+            <div class="case-gal">
+              <figure role="button" tabindex="0" aria-label="시공 전 · 창문과 꽃무늬 바닥 타일 크게 보기" data-full="img/hs18-a.jpg" data-cap="시공 전 · 창문과 꽃무늬 바닥 타일"><img src="img/hs18-a.jpg" alt="시공 전 · 창문과 꽃무늬 바닥 타일" loading="lazy" width="750" height="1000"><span class="gal-tag before">시공 전</span><figcaption>창문과 꽃무늬 바닥 타일</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="시공 전 · 욕조와 카운터 세면대 크게 보기" data-full="img/hs18-b.jpg" data-cap="시공 전 · 욕조와 카운터 세면대"><img src="img/hs18-b.jpg" alt="시공 전 · 욕조와 카운터 세면대" loading="lazy" width="750" height="1000"><span class="gal-tag before">시공 전</span><figcaption>욕조와 카운터 세면대</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="철거 중 · 타일과 도기 철거 현장 크게 보기" data-full="img/hs18-c.jpg" data-cap="철거 중 · 타일과 도기 철거 현장"><img src="img/hs18-c.jpg" alt="철거 중 · 타일과 도기 철거 현장" loading="lazy" width="750" height="1000"><span class="gal-tag mid">철거</span><figcaption>타일과 도기 철거 현장</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 브론즈 파티션과 반다리 세면대 크게 보기" data-full="img/hs18-d.jpg" data-cap="완공 · 브론즈 파티션과 반다리 세면대"><img src="img/hs18-d.jpg" alt="완공 · 브론즈 파티션과 반다리 세면대" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>브론즈 파티션과 반다리 세면대</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 은경 슬라이딩장과 코너선반 2단 크게 보기" data-full="img/hs18-e.jpg" data-cap="완공 · 은경 슬라이딩장과 코너선반 2단"><img src="img/hs18-e.jpg" alt="완공 · 은경 슬라이딩장과 코너선반 2단" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>은경 슬라이딩장과 코너선반 2단</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 세면대와 거치형 휴지걸이 크게 보기" data-full="img/hs18-f.jpg" data-cap="완공 · 세면대와 거치형 휴지걸이"><img src="img/hs18-f.jpg" alt="완공 · 세면대와 거치형 휴지걸이" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>세면대와 거치형 휴지걸이</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 창문과 슬라이드바 샤워기 크게 보기" data-full="img/hs18-g.jpg" data-cap="완공 · 창문과 슬라이드바 샤워기"><img src="img/hs18-g.jpg" alt="완공 · 창문과 슬라이드바 샤워기" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>창문과 슬라이드바 샤워기</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 양변기와 세면대 크게 보기" data-full="img/hs18-h.jpg" data-cap="완공 · 양변기와 세면대"><img src="img/hs18-h.jpg" alt="완공 · 양변기와 세면대" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>양변기와 세면대</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 일자형 트렌치 배수구 크게 보기" data-full="img/hs18-i.jpg" data-cap="완공 · 일자형 트렌치 배수구"><img src="img/hs18-i.jpg" alt="완공 · 일자형 트렌치 배수구" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>일자형 트렌치 배수구</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 욕실 문과 문틀 마감 크게 보기" data-full="img/hs18-j.jpg" data-cap="완공 · 욕실 문과 문틀 마감"><img src="img/hs18-j.jpg" alt="완공 · 욕실 문과 문틀 마감" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>욕실 문과 문틀 마감</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 샤워부스·세면대·양변기 전체 크게 보기" data-full="img/hs18-l.jpg" data-cap="완공 · 샤워부스·세면대·양변기 전체"><img src="img/hs18-l.jpg" alt="완공 · 샤워부스·세면대·양변기 전체" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>샤워부스·세면대·양변기 전체</figcaption></figure>
+            </div>
+            <p class="gal-hint">사진 12장 · 옆으로 넘기거나 눌러 크게 보세요</p>
+          </div>
+        </article>
+        <article class="case">
+          <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 아이보리 크림 휴판넬과 브론즈 파티션, 은경 슬라이딩장 완공 크게 보기" data-full="img/hs19-d.jpg" data-cap="부산 아파트 · 아이보리 크림 휴판넬과 브론즈 파티션, 은경 슬라이딩장 완공">
+            <img src="img/hs19-d.jpg" alt="부산 아파트 자주색 타일 철거 후 아이보리 크림 한샘 바스 건식 완공" loading="lazy" width="750" height="1000">
+            <span class="case-tag">한샘 바스 건식</span>
+          </figure>
+          <div class="case-body">
+            <div class="case-top"><span class="case-date">한샘 바스 경력</span><h3>부산 아파트 · 자주색 타일에서 아이보리 크림으로</h3></div>
+            <p>오래된 자주색·꽃무늬 타일과 구형 욕조, 카운터형 세면대를 모두 철거하고 아이보리 크림 톤 휴판넬과 휴플로어로 다시 마감했습니다. 욕조 자리는 브론즈 강화유리 파티션을 세운 샤워 공간으로 바꾸고 은경 슬라이딩장과 화이트 일자선반, 사각 반다리 세면대와 투피스 양변기, 슬라이드바 샤워기와 코너선반 2단을 맞췄습니다. 물청소가 쉬우도록 욕실 청소건(스프레이건)을 달았고, 문틀 상단과 천장 몰딩까지 틈새 없이 마감해 오래된 욕실 특유의 벌어진 틈을 정리했습니다.</p>
+            <div class="chips">
+              <span class="chip gold">자주색 타일 철거</span>
+              <span class="chip">아이보리 크림 휴판넬</span>
+              <span class="chip">브론즈 파티션</span>
+              <span class="chip">청소건 설치</span>
+              <span class="chip">몰딩 틈새 마감</span>
+            </div>
+            <div class="case-gal">
+              <figure role="button" tabindex="0" aria-label="시공 전 · 자주색 타일과 카운터 세면대 크게 보기" data-full="img/hs19-a.jpg" data-cap="시공 전 · 자주색 타일과 카운터 세면대"><img src="img/hs19-a.jpg" alt="시공 전 · 자주색 타일과 카운터 세면대" loading="lazy" width="750" height="1000"><span class="gal-tag before">시공 전</span><figcaption>자주색 타일과 카운터 세면대</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="시공 전 · 문 쪽에서 본 욕실 크게 보기" data-full="img/hs19-b.jpg" data-cap="시공 전 · 문 쪽에서 본 욕실"><img src="img/hs19-b.jpg" alt="시공 전 · 문 쪽에서 본 욕실" loading="lazy" width="750" height="1000"><span class="gal-tag before">시공 전</span><figcaption>문 쪽에서 본 욕실</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="시공 전 · 꽃무늬 타일과 기존 욕조 크게 보기" data-full="img/hs19-c.jpg" data-cap="시공 전 · 꽃무늬 타일과 기존 욕조"><img src="img/hs19-c.jpg" alt="시공 전 · 꽃무늬 타일과 기존 욕조" loading="lazy" width="750" height="1000"><span class="gal-tag before">시공 전</span><figcaption>꽃무늬 타일과 기존 욕조</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 사각 반다리 세면대와 은경장 크게 보기" data-full="img/hs19-e.jpg" data-cap="완공 · 사각 반다리 세면대와 은경장"><img src="img/hs19-e.jpg" alt="완공 · 사각 반다리 세면대와 은경장" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>사각 반다리 세면대와 은경장</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 코너선반 2단과 슬라이드바 샤워기 크게 보기" data-full="img/hs19-f.jpg" data-cap="완공 · 코너선반 2단과 슬라이드바 샤워기"><img src="img/hs19-f.jpg" alt="완공 · 코너선반 2단과 슬라이드바 샤워기" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>코너선반 2단과 슬라이드바 샤워기</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 문틀 상단과 천장 몰딩 마감 크게 보기" data-full="img/hs19-g.jpg" data-cap="완공 · 문틀 상단과 천장 몰딩 마감"><img src="img/hs19-g.jpg" alt="완공 · 문틀 상단과 천장 몰딩 마감" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>문틀 상단과 천장 몰딩 마감</figcaption></figure>
+            </div>
+            <p class="gal-hint">사진 7장 · 옆으로 넘기거나 눌러 크게 보세요</p>
+          </div>
+        </article>
+        <article class="case">
+          <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 새 욕조와 화이트 휴판넬, 그레이 휴플로어 완공 크게 보기" data-full="img/hs20-c.jpg" data-cap="부산 아파트 · 새 욕조와 화이트 휴판넬, 그레이 휴플로어 완공">
+            <img src="img/hs20-c.jpg" alt="부산 아파트 욕조 교체 한샘 바스 건식 완공" loading="lazy" width="750" height="1000">
+            <span class="case-tag">한샘 바스 건식</span>
+          </figure>
+          <div class="case-body">
+            <div class="case-top"><span class="case-date">한샘 바스 경력</span><h3>부산 아파트 · 욕조 교체하고 물 채움까지</h3></div>
+            <p>낡은 욕조와 카운터 세면대를 철거하고 벽면 미장을 다시 보수한 뒤, 받침을 조적해 새 욕조를 설치했습니다. 화이트 톤 휴판넬과 그레이 휴플로어, 은경 슬라이딩장과 화이트 일자선반, 반다리 세면대와 투피스 양변기, 슬라이드바 샤워기까지 한 번에 마감했고, 마지막에는 욕조에 물을 가득 받아 수평과 배수 상태를 직접 확인했습니다. 욕조를 새로 넣는 현장은 벽체 수직과 바닥 물매가 어긋나면 물이 고이기 때문에, 마감 후 물 채움 테스트까지 하고 철수하는 편입니다.</p>
+            <div class="chips">
+              <span class="chip gold">욕조 교체</span>
+              <span class="chip">벽면 미장 보강</span>
+              <span class="chip">화이트 휴판넬 · 그레이 휴플로어</span>
+              <span class="chip">물 채움 테스트</span>
+              <span class="chip">은경 슬라이딩장</span>
+            </div>
+            <div class="case-gal">
+              <figure role="button" tabindex="0" aria-label="시공 전 · 카운터 세면대와 기존 욕조 크게 보기" data-full="img/hs20-a.jpg" data-cap="시공 전 · 카운터 세면대와 기존 욕조"><img src="img/hs20-a.jpg" alt="시공 전 · 카운터 세면대와 기존 욕조" loading="lazy" width="750" height="1000"><span class="gal-tag before">시공 전</span><figcaption>카운터 세면대와 기존 욕조</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="철거·미장 · 거울·욕조 철거와 벽면 보수 크게 보기" data-full="img/hs20-b.jpg" data-cap="철거·미장 · 거울·욕조 철거와 벽면 보수"><img src="img/hs20-b.jpg" alt="철거·미장 · 거울·욕조 철거와 벽면 보수" loading="lazy" width="750" height="1000"><span class="gal-tag mid">철거·미장</span><figcaption>거울·욕조 철거와 벽면 보수</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 욕조와 세면대 측면 크게 보기" data-full="img/hs20-d.jpg" data-cap="완공 · 욕조와 세면대 측면"><img src="img/hs20-d.jpg" alt="완공 · 욕조와 세면대 측면" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>욕조와 세면대 측면</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 욕조·휴판넬 코너 실리콘 마감 크게 보기" data-full="img/hs20-e.jpg" data-cap="완공 · 욕조·휴판넬 코너 실리콘 마감"><img src="img/hs20-e.jpg" alt="완공 · 욕조·휴판넬 코너 실리콘 마감" loading="lazy" width="750" height="1000"><span class="gal-tag after">완공</span><figcaption>욕조·휴판넬 코너 실리콘 마감</figcaption></figure>
+              <figure role="button" tabindex="0" aria-label="완공 · 욕조 물 채움 수평·배수 테스트 크게 보기" data-full="img/hs20-f.jpg" data-cap="완공 · 욕조 물 채움 수평·배수 테스트"><img src="img/hs20-f.jpg" alt="완공 · 욕조 물 채움 수평·배수 테스트" loading="lazy" width="750" height="1000"><span class="gal-tag after">물 채움 테스트</span><figcaption>욕조 물 채움 수평·배수 테스트</figcaption></figure>
+            </div>
+            <p class="gal-hint">사진 6장 · 옆으로 넘기거나 눌러 크게 보세요</p>
+          </div>
+        </article>
         <article class="case">
           <figure class="case-lead" role="button" tabindex="0" aria-label="부산 강서구 대저동 신축주택 2층 욕조형 욕실 한샘 바스 완공 크게 보기" data-full="img/hs16-a.jpg" data-cap="강서구 대저동 신축주택 2층 · 다크우드 포인트 휴판넬과 욕조, 일체형 비데 양변기 완공">
             <img src="img/hs16-a.jpg" alt="부산 강서구 대저동 신축주택 2층 욕실 다크우드 욕조형 한샘 바스 완공" loading="lazy" width="1000" height="1333">
@@ -3660,7 +3797,7 @@
       dry: {
         t: 'STEP 2 · 한샘 바스 건식 판넬',
         d: '타일을 걷어내지 않고 휴판넬·휴플로어로 붙입니다. 철거 먼지와 양생 대기가 없어 하루 한 칸에 끝납니다. 도기·수전은 정찰가 단가 그대로 들어갑니다.',
-        m: ['타일 철거 없음', '한샘 바스 26현장']
+        m: ['타일 철거 없음', '한샘 바스 30현장']
       },
       wet: {
         t: 'STEP 2 · 표준 습식 리모델링',
