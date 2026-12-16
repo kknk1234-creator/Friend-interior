@@ -786,6 +786,92 @@
   .po.on { border-color: rgba(216, 182, 127, 0.55); background: rgba(216, 182, 127, 0.12); color: var(--gold); }
   .po:active { transform: scale(0.985); }
 
+  /* --- 증상에서 시작하는 Quick Pick --- */
+  .pick-sym { border-top: 0; padding-top: 0; }
+  .pick-sym .pick-opts { flex-wrap: wrap; }
+  .pick-sym .po { flex: 0 1 auto; padding: 8px 9px; font-size: 11.2px; }
+  .pick-sym-note { margin-top: 7px; font-size: 10.6px; color: var(--muted); line-height: 1.62; word-break: keep-all; }
+  .pk-ticket {
+    margin-top: 10px; padding: 10px 11px; border: 1px solid var(--line-2); border-radius: 2px;
+    background: rgba(0, 0, 0, 0.24); font-size: 11.4px; line-height: 1.74; color: var(--text-2);
+    white-space: pre-wrap; word-break: break-all; user-select: text; -webkit-user-select: text;
+  }
+  .pk-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+  .pk-actions .btn { min-height: 44px; font-size: 12.4px; margin-top: 0; }
+  .pk-wide { grid-column: 1 / -1; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 42px; padding: 10px 12px; border-radius: 2px; cursor: pointer;
+    border: 1px solid rgba(216, 182, 127, 0.42); background: rgba(216, 182, 127, 0.08);
+    color: var(--gold); font-family: inherit; font-size: 12.4px; font-weight: 700; letter-spacing: -0.01em;
+    transition: background .18s, border-color .18s, color .18s;
+  }
+  .btn-ghost.done { border-color: rgba(122, 200, 152, 0.62); background: rgba(122, 200, 152, 0.10); color: #9fe0b8; }
+
+  /* --- 공사 5단계 (고객 / 업체 2열) --- */
+  .step5 { margin-top: 4px; border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; }
+  .step5-row { display: grid; grid-template-columns: 30px 1fr; gap: 9px; padding: 12px 12px 13px; border-top: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.02); }
+  .step5-row:first-child { border-top: 0; }
+  .step5-n { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 18px; font-weight: 700; line-height: 1.05; color: rgba(216, 182, 127, 0.66); }
+  .step5-t { font-size: 13.2px; font-weight: 700; letter-spacing: -0.025em; }
+  .step5-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+  .step5-cols > div { padding: 8px 9px 9px; border-radius: 2px; background: rgba(0, 0, 0, 0.20); }
+  .step5-cols b { display: block; font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 9.6px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .step5-cols p { margin-top: 3px; font-size: 11px; line-height: 1.62; color: var(--text-2); word-break: keep-all; }
+  .step5-cols .me p { color: var(--text); }
+
+  /* --- B2B 견적 카트 --- */
+  .bc-wrap {
+    margin-top: 16px; padding: 14px 14px 15px; border-radius: var(--radius);
+    border: 1px solid rgba(216, 182, 127, 0.36);
+    background:
+      radial-gradient(120% 80% at 50% -10%, rgba(216, 182, 127, 0.13), transparent 68%),
+      linear-gradient(180deg, #12233A, #0B1929);
+  }
+  .bc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .bc-head h3 { font-family: 'Hahmlet', serif; font-size: 16.5px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.4; }
+  .bc-head span { flex: 0 0 auto; font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+  .bc-lead { margin-top: 8px; font-size: 11.5px; color: var(--text-2); line-height: 1.68; word-break: keep-all; }
+  .bc-filter { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 11px; }
+  .bc-chip { border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.025); border-radius: 2px; padding: 6px 9px; font-family: inherit; font-size: 11px; font-weight: 600; color: var(--text-2); cursor: pointer; }
+  .bc-chip.on { border-color: rgba(216, 182, 127, 0.55); background: rgba(216, 182, 127, 0.12); color: var(--gold); }
+  .bc-list { margin-top: 11px; border-top: 1px solid var(--line-2); }
+  .bc-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line-2); }
+  .bc-nm { min-width: 0; }
+  .bc-nm b { display: block; font-size: 12px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.42; }
+  .bc-nm i { font-style: normal; font-size: 9.2px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-right: 4px; }
+  .bc-nm span { display: block; margin-top: 2px; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bc-qty { display: flex; align-items: center; border: 1px solid var(--line-2); border-radius: 2px; overflow: hidden; flex: 0 0 auto; }
+  .bc-qty button { width: 30px; height: 32px; border: 0; background: rgba(255, 255, 255, 0.03); color: var(--text); font-size: 15px; line-height: 1; cursor: pointer; }
+  .bc-qty b { min-width: 28px; text-align: center; font-size: 12.4px; font-variant-numeric: tabular-nums; }
+  .bc-qty button:disabled { color: var(--muted); cursor: default; }
+  .bc-empty { padding: 14px 0; text-align: center; font-size: 11.4px; color: var(--muted); }
+  .bc-sum { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(216, 182, 127, 0.30); }
+  .bc-sum span { font-size: 11.2px; color: var(--text-2); word-break: keep-all; }
+  .bc-sum b { flex: 0 0 auto; font-size: 19px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .bc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px; }
+  .bc-fields span { display: block; margin-bottom: 4px; font-size: 10px; letter-spacing: 0.04em; color: var(--muted); }
+  .bc-fields input, .bc-fields select { width: 100%; padding: 9px 10px; border: 1px solid var(--line-2); border-radius: 2px; background: rgba(0, 0, 0, 0.26); color: var(--text); font-family: inherit; font-size: 12.4px; }
+  .bc-fields input:focus, .bc-fields select:focus { outline: none; border-color: rgba(216, 182, 127, 0.60); }
+  .bc-ticket { margin-top: 11px; padding: 11px; border: 1px solid var(--line-2); border-radius: 2px; background: rgba(0, 0, 0, 0.24); font-size: 11.2px; line-height: 1.72; color: var(--text-2); white-space: pre-wrap; word-break: break-all; user-select: text; -webkit-user-select: text; }
+  .bc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 11px; }
+  .bc-actions .btn { min-height: 44px; font-size: 12.2px; margin-top: 0; }
+  .bc-note { margin-top: 10px; font-size: 10.4px; color: var(--muted); line-height: 1.64; word-break: keep-all; }
+
+  /* --- 자재 규격 안내 아코디언 --- */
+  .gd { margin-top: 12px; border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; }
+  .gd-item { border-top: 1px solid var(--line-2); }
+  .gd-item:first-child { border-top: 0; }
+  .gd-btn { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 12px; border: 0; background: none; color: var(--text); font-family: inherit; font-size: 12.8px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.45; text-align: left; cursor: pointer; word-break: keep-all; }
+  .gd-btn .ar { flex: 0 0 auto; color: var(--gold); font-size: 12px; transition: transform .2s; }
+  .gd-item.open .gd-btn .ar { transform: rotate(180deg); }
+  .gd-body { display: none; padding: 0 12px 14px; }
+  .gd-item.open .gd-body { display: block; }
+  .gd-body p { font-size: 11.3px; color: var(--text-2); line-height: 1.72; word-break: keep-all; }
+  .gd-body p + p { margin-top: 7px; }
+  .gd-body b { color: var(--text); }
+  .gd-am { display: block; margin-top: 9px; padding: 8px 9px; border-left: 2px solid rgba(216, 182, 127, 0.55); background: rgba(216, 182, 127, 0.07); font-size: 10.9px; color: var(--gold); line-height: 1.62; word-break: keep-all; }
+
   .pick-out {
     margin-top: 4px; padding: 12px 12px 13px;
     border: 1px dashed rgba(216, 182, 127, 0.34); border-radius: 2px;
@@ -1391,6 +1477,7 @@
     <a href="#work">시공 사례</a>
     <a href="#award">리뷰·표창</a>
     <a href="#b2b">B2B 자재</a>
+    <a href="#quote">자재 견적</a>
     <a href="#faq">FAQ</a>
   </nav>
 
@@ -1527,6 +1614,18 @@
       <span class="lbl">Quick Pick</span>
       <h3>우리 집엔 어떤 패키지?</h3>
 
+      <div class="pick-row pick-sym" data-g="sym">
+        <span class="pick-l">지금 욕실 상태부터</span>
+        <div class="pick-opts" role="group" aria-label="지금 욕실 상태">
+          <button class="po on" type="button" data-v="none" aria-pressed="true">잘 모르겠어요</button>
+          <button class="po" type="button" data-v="fix" aria-pressed="false">도기·수전이 낡음</button>
+          <button class="po" type="button" data-v="tilecut" aria-pressed="false">타일이 일부 깨짐</button>
+          <button class="po" type="button" data-v="tileall" aria-pressed="false">타일 전체가 낡음</button>
+          <button class="po" type="button" data-v="leak" aria-pressed="false">누수·구조 변경</button>
+        </div>
+        <p class="pick-sym-note">건식·표준·포세린을 모르셔도 됩니다. 상태를 고르면 그에 맞는 방식이 먼저 잡히고, 아래에서 바꾸실 수 있습니다.</p>
+      </div>
+
       <div class="pick-row" data-g="room">
         <span class="pick-l">욕실 수</span>
         <div class="pick-opts" role="group" aria-label="욕실 수">
@@ -1556,13 +1655,78 @@
         <p class="pk-d" id="pkD"></p>
         <div class="pk-meta" id="pkM"></div>
         <div class="pk-say">상담할 때 이렇게 말하면 됩니다<b id="pkSay"></b></div>
-        <a class="btn btn-call" href="tel:010-3980-7566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-          이 조건으로 전화 상담
-        </a>
+        <div class="pk-ticket" id="pkTicket" tabindex="0" aria-label="문자로 보낼 상담 내용"></div>
+        <div class="pk-actions">
+          <a class="btn btn-call" href="tel:010-3980-7566">이 조건으로 전화</a>
+          <a class="btn btn-sms" id="pkSms" href="sms:010-3980-7566">문자로 보내기</a>
+          <button class="btn-ghost pk-wide" id="pkCopy" type="button" data-idle="상담 문구 복사">상담 문구 복사</button>
+        </div>
         <p class="pkg-note" style="margin-top:9px;">금액과 일정은 현장 실측 후 견적서로 확정합니다 · 실측·출장비 없음</p>
       </div>
     </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="reveal" id="process">
+    <div class="sec-head">
+      <span class="lbl">Process — 진행 순서</span>
+      <h2>계약하고 나서<br><span>무슨 일이 일어나는지</span></h2>
+      <p class="sec-lead">다섯 단계마다 고객님이 하실 일과 저희가 할 일을 나눠 적었습니다. 전화만 기다리게 하지 않습니다.</p>
+    </div>
+
+    <div class="step5">
+      <div class="step5-row">
+        <span class="step5-n">01</span>
+        <div>
+          <div class="step5-t">상담 접수</div>
+          <div class="step5-cols">
+            <div><b>고객님이 하실 일</b><p>지역과 원하는 작업을 문자·전화로 알려주세요. 욕실 사진 한 장이면 더 정확합니다.</p></div>
+            <div class="me"><b>저희가 할 일</b><p>사진과 내용을 보고 가능한 범위와 금액대를 바로 회신합니다. 그 자리에서 안 되는 건 안 된다고 말씀드립니다.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="step5-row">
+        <span class="step5-n">02</span>
+        <div>
+          <div class="step5-t">현장 실측</div>
+          <div class="step5-cols">
+            <div><b>고객님이 하실 일</b><p>방문 가능한 시간만 알려주세요. 짐을 미리 뺄 필요는 없습니다.</p></div>
+            <div class="me"><b>저희가 할 일</b><p>대표가 직접 방문해 칸수·배수 위치·철거 범위·배관 상태를 확인합니다. 실측·출장비는 없습니다.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="step5-row">
+        <span class="step5-n">03</span>
+        <div>
+          <div class="step5-t">견적 확정</div>
+          <div class="step5-cols">
+            <div><b>고객님이 하실 일</b><p>견적서에서 빠진 항목이나 바꾸고 싶은 자재가 있는지 확인해 주세요.</p></div>
+            <div class="me"><b>저희가 할 일</b><p>자재·공정·기간을 항목별로 적어 견적서를 드립니다. 적은 금액에서 더 받지 않습니다.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="step5-row">
+        <span class="step5-n">04</span>
+        <div>
+          <div class="step5-t">시공</div>
+          <div class="step5-cols">
+            <div><b>고객님이 하실 일</b><p>화장실을 쓰기 어려운 시간대만 알려주세요. 임시 변기 사용 여부는 미리 상의합니다.</p></div>
+            <div class="me"><b>저희가 할 일</b><p>09:00~16:30 작업, 3중 보양·진공 집진·매일 청소·폐기물 반출까지 처리합니다.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="step5-row">
+        <span class="step5-n">05</span>
+        <div>
+          <div class="step5-t">검수 · A/S</div>
+          <div class="step5-cols">
+            <div><b>고객님이 하실 일</b><p>마감 상태를 함께 확인해 주세요. 기울기·줄눈·배수는 같이 봐야 합니다.</p></div>
+            <div class="me"><b>저희가 할 일</b><p>줄눈·실리콘·배수까지 확인하고, 시공·제품 하자는 A/S 2년으로 처리합니다(프렌드인테리어 직영).</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="pkg-note" style="margin-top:10px;">자재 입고일과 현장 상황에 따라 단계별 일정은 조정됩니다. 조정이 생기면 먼저 연락드립니다.</p>
   </section>
 
   <!-- PRICE LIST -->
@@ -2039,9 +2203,28 @@
       <div class="as-body">
         <h3>판넬 자재 밴딩(휘어짐) 하자 → 무상 벽체 교체</h3>
         <p>시공 후 판넬 자재가 휘는 밴딩 하자가 확인됐습니다. 자재에서 생긴 문제라 판넬을 모두 철거하고 단열재 위에 다시 시공했고, 추가 비용은 받지 않았습니다. 사진은 철거 직후와 재시공 완료 상태입니다.</p>
-        <div class="as-points"><span>시공·제품 하자 A/S 2년</span><span>자재 하자 무상 교체</span><span>대표 직영 재시공</span><span>추가금 없음</span></div>
+        <div class="as-points"><span>시공·제품 하자 A/S 2년</span><span>자재 하자 무상 교체</span><span>대표 직영 재시공</span><span>견적서 범위 안에서 추가금 없음</span></div>
       </div>
     </div>
+
+    <dl class="specs" style="margin-top:14px;">
+      <div class="spec">
+        <dt>A/S 범위</dt>
+        <dd>시공 하자 2년 <span class="hi">직영</span><small>방수·타일 들뜸·줄눈·실리콘·판넬 시공 상태와 도기·수전 설치 상태가 대상입니다. 제품 자체 하자는 제조사 A/S 규정에 따라 저희가 접수를 대행합니다.</small></dd>
+      </div>
+      <div class="spec">
+        <dt>A/S 제외</dt>
+        <dd>사용 중 파손 · 타 시공<small>입주 후 충격·이사·타 업체가 손댄 부분과 소모품의 자연 마모는 유상입니다. 애매한 경우 먼저 보고, 견적 전에 말씀드립니다.</small></dd>
+      </div>
+      <div class="spec">
+        <dt>접수</dt>
+        <dd>전화·문자 010-3980-7566<small>증상과 사진을 보내주시면 대표가 직접 확인합니다. 접수 후 24시간 안에 연락드리고, 방문 확인은 2~3일 안에 일정을 잡습니다.</small></dd>
+      </div>
+      <div class="spec">
+        <dt>처리</dt>
+        <dd>자재 입고 후 재시공<small>자재 교체가 필요한 하자는 입고 일정을 먼저 알려드리고 그 주 안에 시공합니다. 하자 처리 방문 비용은 받지 않습니다.</small></dd>
+      </div>
+    </dl>
   </section>
 
   <!-- WATERPROOF -->
@@ -4420,6 +4603,105 @@
     </div>
     <p class="bb-note">자재만 구매 기준가(원)입니다. 부산 전 지역 배송비는 따로 받지 않습니다. 사업자 거래 단가는 부가세 별도이며 세금계산서를 발행합니다. 설치·철거까지 필요하시면 위 정찰가를 보시면 됩니다.</p>
 
+    <!-- B2B 견적 카트 -->
+    <div class="bc-wrap" id="quote">
+      <div class="bc-head">
+        <h3>자재 견적서 만들기</h3>
+        <span>B2B Quote</span>
+      </div>
+      <p class="bc-lead">필요한 품목만 수량을 올려 주세요. 품목·수량·합계가 정리된 견적 문구가 만들어집니다. 아래 금액은 자재 기준가(부가세 별도)이고, 출고 가능 여부와 납품일은 확인한 뒤 회신드립니다.</p>
+
+      <div class="bc-filter" role="group" aria-label="품목 분류">
+        <button class="bc-chip on" type="button" data-cat="all" aria-pressed="true">전체 19</button>
+        <button class="bc-chip" type="button" data-cat="toilet" aria-pressed="false">양변기 8</button>
+        <button class="bc-chip" type="button" data-cat="basin" aria-pressed="false">세면기 3</button>
+        <button class="bc-chip" type="button" data-cat="faucet" aria-pressed="false">수전 8</button>
+      </div>
+
+      <div class="bc-list" id="bcList" aria-live="polite"></div>
+
+      <div class="bc-sum">
+        <span>합계 · 자재 기준가 (VAT 별도)</span>
+        <b id="bcTotal">0원</b>
+      </div>
+
+      <div class="bc-fields">
+        <label><span>업체명</span><input id="bcCo" type="text" placeholder="상호" autocomplete="organization"></label>
+        <label><span>담당자</span><input id="bcWho" type="text" placeholder="성함" autocomplete="name"></label>
+        <label><span>연락처</span><input id="bcTel" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel"></label>
+        <label><span>납품 지역</span><input id="bcArea" type="text" placeholder="부산 ○○구 ○○동"></label>
+        <label><span>희망 납품일</span><input id="bcDay" type="date"></label>
+        <label><span>세금계산서</span><select id="bcTax"><option value="필요">필요</option><option value="불필요">불필요</option></select></label>
+      </div>
+
+      <div class="bc-ticket" id="bcTicket" tabindex="0" aria-label="견적 요청 문자 내용">품목을 담으면 견적 문구가 여기에 만들어집니다.</div>
+
+      <div class="bc-actions">
+        <a class="btn btn-call" id="bcSms" href="sms:010-3980-7566">문자로 보내기</a>
+        <button class="btn-ghost" id="bcCopy" type="button" data-idle="견적 문구 복사">견적 문구 복사</button>
+        <button class="btn-ghost bc-wide" id="bcReset" type="button">담은 품목 비우기</button>
+      </div>
+      <p class="bc-note">문자 앱이 열리지 않으면 복사 버튼으로 문구를 복사해 010-3980-7566으로 보내주세요. 홈페이지에서는 결제하지 않습니다. 부산 전 지역은 저희 차로 직접 올리고, 부산 외 지역은 운임을 따로 안내드립니다.</p>
+    </div>
+
+    <!-- 자재 규격 · 트랩 안내 -->
+    <div class="sec-head" style="margin-top:24px;">
+      <span class="lbl">Spec Guide — 자재 규격</span>
+      <h3 style="margin-top:4px;font-family:'Hahmlet',serif;font-size:17px;font-weight:700;letter-spacing:-0.03em;line-height:1.42;">제품을 먼저 고르지 마세요.<br><span style="color:var(--gold);">배수 위치와 규격</span>부터 확인합니다</h3>
+      <p class="sec-lead">시공자가 자재를 잘못 주문하면 현장에서 다시 뜯어야 합니다. 주문 전에 확인하는 항목만 모았습니다.</p>
+    </div>
+
+    <div class="gd" id="guide">
+      <div class="gd-item open">
+        <button class="gd-btn" type="button" aria-expanded="true">양변기 P트랩 / S트랩 — 배수 방향부터<span class="ar" aria-hidden="true">⌄</span></button>
+        <div class="gd-body">
+          <p><b>P트랩</b>은 배수가 벽으로 나가는 벽 배수에 쓰는 방식이고, <b>S트랩</b>은 배수가 바닥으로 빠지는 바닥 배수에 쓰는 방식입니다. 같은 모델이라도 트랩 사양이 다르면 현장에서 장착되지 않습니다.</p>
+          <p>주문 전에 변기 뒤를 사진으로 한 장 찍어 주세요. 배수구가 벽에 있으면 벽 배수, 바닥에 있으면 바닥 배수입니다. 배수구 중심에서 마감벽까지 거리(토수)도 같이 재 주시면 모델을 바로 골라 드립니다.</p>
+          <span class="gd-am">실수 방지: “요즘은 다 바닥 배수”라고 단정하지 마세요. 같은 아파트라도 동·호수별로 다르고, 리모델링하며 배관을 옮긴 집도 있습니다.</span>
+        </div>
+      </div>
+      <div class="gd-item">
+        <button class="gd-btn" type="button" aria-expanded="false">토수 · 설치 치수 — 숫자 하나로 교체가 갈립니다<span class="ar" aria-hidden="true">⌄</span></button>
+        <div class="gd-body">
+          <p>토수는 배수구 중심에서 마감벽까지의 거리입니다. 기존 제품이 들어갔던 자리라도 마감 두께나 타일 덧방 때문에 실제 거리가 달라질 수 있어, 새 제품 주문 전에 한 번 재 두는 게 안전합니다.</p>
+          <p>함께 보는 숫자는 배수구 지름과 변기 걸이(앙카) 위치입니다. 수치가 모델의 허용 범위를 벗어나면 어댑터로 맞추거나 다른 모델로 가야 합니다.</p>
+          <span class="gd-am">실수 방지: “기존 거 아니니까 그대로 들어간다”가 가장 흔한 현장 재방문 원인입니다. 철거 후 실측값을 기준으로 주문하세요.</span>
+        </div>
+      </div>
+      <div class="gd-item">
+        <button class="gd-btn" type="button" aria-expanded="false">치마형 · 투피스 · 원피스 · 림리스 차이<span class="ar" aria-hidden="true">⌄</span></button>
+        <div class="gd-body">
+          <p><b>투피스</b>는 물탱크와 변기 본체가 분리된 구조로 가격이 낮고 부품 교체가 쉽습니다. <b>원피스</b>는 탱크와 본체가 한 덩어리라 이음새가 적고 디자인이 깔끔한 대신 가격과 무게가 올라갑니다.</p>
+          <p><b>치마형</b>은 옆면을 판으로 가려 배관이 보이지 않고 청소가 편합니다. <b>림리스</b>는 테두리 홈 없이 물이 도는 구조로 청소는 편하지만, 제품별 세척 방식과 물 튐 차이는 직접 확인하시는 게 좋습니다.</p>
+          <span class="gd-am">실수 방지: 치마형도 배수 구조와 설치 공간 확인은 필요합니다. “치마형이면 다 된다”는 말은 쓰지 마세요.</span>
+        </div>
+      </div>
+      <div class="gd-item">
+        <button class="gd-btn" type="button" aria-expanded="false">수전 규격 — 원홀·2홀·150mm<span class="ar" aria-hidden="true">⌄</span></button>
+        <div class="gd-body">
+          <p>세면기 수전은 구멍이 하나인 <b>원홀</b>과 두 개인 <b>2홀(4인치)</b>로 나뉩니다. 샤워·욕조수전은 벽에 붙는 벽부형이 많고, 이때 두 홀의 중심 간격이 150mm인 제품이 흔합니다. 다만 모든 모델이 150mm에 맞는 것은 아니고 연결 부속 규격도 제품마다 다릅니다.</p>
+          <p>기존 수전 사진과 함께 홀 간격(중심에서 중심), 상판 두께, 급수 방향을 알려주시면 맞는 모델만 골라 드립니다.</p>
+          <span class="gd-am">실수 방지: “150mm면 다 호환”은 틀린 말입니다. 모델별 중심 간격과 연결 규격을 확인하세요.</span>
+        </div>
+      </div>
+      <div class="gd-item">
+        <button class="gd-btn" type="button" aria-expanded="false">세면기 — 반다리·벽걸이·트랩<span class="ar" aria-hidden="true">⌄</span></button>
+        <div class="gd-body">
+          <p><b>반다리</b>는 배수관 일부를 가려 주는 형태로 바닥 청소가 편합니다. <b>벽걸이</b>는 벽 고정 구조와 배관 위치가 먼저 맞아야 하고, 상판형은 상판과 볼의 규격을 같이 봐야 합니다.</p>
+          <p>세면기 트랩은 악취 역류를 막는 부속입니다. 기존 배수가 벽인지 바닥인지에 따라 트랩 형태가 달라지므로, 교체 시 함께 확인해 주세요.</p>
+          <span class="gd-am">실수 방지: 반다리를 모든 세면기에 붙일 수 있는 건 아닙니다. 세면기와 반다리 호환 구조를 먼저 확인하세요.</span>
+        </div>
+      </div>
+      <div class="gd-item">
+        <button class="gd-btn" type="button" aria-expanded="false">부속 체크리스트 — 따로 사러 가지 않게<span class="ar" aria-hidden="true">⌄</span></button>
+        <div class="gd-body">
+          <p>양변기에는 볼탑·플렉시블·앵글밸브·와셔, 세면기에는 팝업·트랩·급수 호스, 수전에는 패킹과 실리콘이 같이 들어갑니다. 저희는 이 부속을 같은 출고에 넣어 보내고, 현장에서 빠진 게 있으면 따로 사러 가시지 않게 확인합니다.</p>
+          <p>기존 부속을 재사용할 때는 노후도와 나사 규격을 먼저 봐야 합니다. 오래된 앵글밸브는 열었다 잠그다 새는 경우가 있어 교체를 권합니다.</p>
+          <span class="gd-am">실수 방지: “기존 부속 그대로 쓰면 된다”는 말은 확인 후에만 하세요.</span>
+        </div>
+      </div>
+    </div>
+
     <div class="b2b-deal">
       <span class="lbl">거래처 단가</span>
       <p>대량·정기 거래처는 <b>단가를 별도로 협의</b>합니다. 사업자 <b>세금계산서 발행</b>합니다.</p>
@@ -5291,6 +5573,35 @@
 </div>
 
 <script>
+  /* 공통: 문구 복사 (sms: 링크가 안 열리는 기기 대비) */
+  window.fiCopy = function (text, btn) {
+    var idle = btn.getAttribute('data-idle') || '복사';
+    var done = function () {
+      btn.textContent = '복사됨 · 붙여넣어 보내주세요';
+      btn.classList.add('done');
+      setTimeout(function () { btn.textContent = idle; btn.classList.remove('done'); }, 2400);
+    };
+    var fallback = function () {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) { done(); return; }
+      } catch (e) {}
+      btn.textContent = '문구를 길게 눌러 복사해 주세요';
+      btn.classList.add('done');
+      setTimeout(function () { btn.textContent = idle; btn.classList.remove('done'); }, 3200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  };
+</script>
+
+<script>
 (function () {
   // award chip → award section
   var chip = document.getElementById('awardChip');
@@ -5814,7 +6125,7 @@
   // 3단 패키지 간편 견적 (욕실 수 · 타입 · 철거/욕조)
   var pick = document.getElementById('pick');
   if (pick) {
-    var st = { room: '1', type: 'dry', demo: 'off' };
+    var st = { room: '1', type: 'dry', demo: 'off', sym: 'none' };
     var TYPE = {
       dry: {
         t: 'STEP 2 · 한샘 바스 건식 판넬',
@@ -5830,13 +6141,45 @@
         t: 'STEP 3 · 600×1200 포세린 프리미엄',
         d: '대형 포세린에 정밀 졸리컷, 케라폭시 줄눈, 다단계 방수, 매립·간접조명까지 얹은 사양입니다. 등급과 면적에 따라 금액이 달라 실측 후 확정합니다.',
         m: ['정밀 졸리컷', '케라폭시 줄눈', '매립·간접조명']
+      },
+      fix: {
+        t: '도기·수전만 교체',
+        d: '욕실 전체를 뜯지 않고 양변기·세면기·수전만 바꾸는 경우입니다. 아래 정찰가 19종에 부속·철거·기존 도기 수거·폐기가 다 포함되어 있습니다.',
+        m: ['정찰가 19종 적용', '철거·수거·폐기 포함', '1대 1~2시간']
+      },
+      partial: {
+        t: '표준 습식 · 부분 보수',
+        d: '깨졌거나 들뜬 타일만 같은 톤으로 보수하는 경우입니다. 남은 타일이 있는지, 방수증이 상했는지에 따라 범위가 달라져 실측 후 견적서로 확정합니다.',
+        m: ['부분 철거', '같은 톤 타일 맞춤', '실측 후 확정']
+      },
+      leak: {
+        t: '누수·구조 변경 · 현장 확인 먼저',
+        d: '누수는 원인(배관·방수·배수)을 찾는 것이 먼저입니다. 구조 변경은 배관 이동과 벽체 작업이 들어가므로 실측 전에는 금액을 확정하지 않습니다.',
+        m: ['원인 확인 우선', '2겹 방수', '배관·구조 상담']
       }
     };
-    var LAB = { dry: '건식', wet: '표준 습식', por: '포세린 프리미엄', off: '철거 필요', tub: '욕조 있음' };
+    var LAB = { dry: '건식', wet: '표준 습식', por: '포세린 프리미엄', fix: '도기·수전만', partial: '부분 보수', leak: '누수·구조 변경', off: '철거 필요', tub: '욕조 있음' };
+    var SYM_LAB = { none: '', fix: '도기·수전이 낡았음', tilecut: '타일 일부 깨짐', tileall: '타일 전체가 낡았음', leak: '누수·구조 변경 필요' };
+    var SYM = { none: null, fix: 'fix', tilecut: 'partial', tileall: 'wet', leak: 'leak' };
     var pkT = document.getElementById('pkT');
     var pkD = document.getElementById('pkD');
     var pkM = document.getElementById('pkM');
     var pkSay = document.getElementById('pkSay');
+    var pkTicket = document.getElementById('pkTicket');
+    var pkSms = document.getElementById('pkSms');
+    var pkCopy = document.getElementById('pkCopy');
+
+    function pkText() {
+      var t = TYPE[st.type] || TYPE.dry;
+      var lines = ['[프렌드인테리어 욕실 상담]'];
+      if (SYM_LAB[st.sym]) lines.push('· 지금 상태 : ' + SYM_LAB[st.sym]);
+      lines.push('· 욕실 수 : ' + st.room + '칸');
+      lines.push('· 방식 : ' + LAB[st.type]);
+      lines.push('· 철거·욕조 : ' + LAB[st.demo]);
+      lines.push('· 추천 : ' + t.t);
+      lines.push('※ 금액과 일정은 현장 실측 후 견적서로 확정합니다. (실측·출장비 없음)');
+      return lines.join('\n');
+    }
 
     function pkRender() {
       var t = TYPE[st.type] || TYPE.dry;
@@ -5853,6 +6196,13 @@
         pkM.appendChild(s);
       });
       pkSay.textContent = '욕실 ' + st.room + '칸 · ' + LAB[st.type] + ' · ' + LAB[st.demo];
+      var txt = pkText();
+      if (pkTicket) pkTicket.textContent = txt;
+      if (pkSms) pkSms.setAttribute('href', 'sms:010-3980-7566?body=' + encodeURIComponent(txt));
+    }
+
+    if (pkCopy) {
+      pkCopy.addEventListener('click', function () { fiCopy(pkTicket.textContent, pkCopy); });
     }
 
     Array.prototype.slice.call(pick.querySelectorAll('.pick-row')).forEach(function (row) {
@@ -5866,12 +6216,235 @@
             o.classList.toggle('on', on);
             o.setAttribute('aria-pressed', on ? 'true' : 'false');
           });
+          // 증상을 고르면 그에 맞는 방식을 먼저 잡아 준다(아래 타입 버튼으로 바꿀 수 있다)
+          if (g === 'sym') {
+            var mapped = SYM[st.sym];
+            if (mapped) {
+              st.type = mapped;
+              var tRow = pick.querySelector('.pick-row[data-g="type"]');
+              if (tRow) {
+                Array.prototype.slice.call(tRow.querySelectorAll('.po')).forEach(function (o) {
+                  var on = o.getAttribute('data-v') === st.type;
+                  o.classList.toggle('on', on);
+                  o.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+              }
+            }
+          }
           pkRender();
         });
       });
     });
     pkRender();
   }
+})();
+</script>
+
+<script>
+(function () {
+  /* ---------- B2B 자재 견적 카트 ---------- */
+  var listEl = document.getElementById('bcList');
+  if (listEl) {
+    var ITEMS = [
+      { pid: 'vigo-vc1500', cat: 'toilet', br: 'VIGO', nm: 'VC1500 치마형 투피스 양변기', pr: 170000 },
+      { pid: 'vigo-vc7200', cat: 'toilet', br: 'VIGO', nm: 'VC-7200 사각 치마형 투피스 양변기', pr: 170000 },
+      { pid: 'hsb-wb3000', cat: 'toilet', br: '한샘', nm: 'WB-3000 치마형 투피스 양변기', pr: 195000 },
+      { pid: 'hsb-hsb600', cat: 'toilet', br: '한샘', nm: 'HSB-600 원피스 치마형 양변기', pr: 255000 },
+      { pid: 'dl-cc724', cat: 'toilet', br: '대림', nm: 'CC-724 치마형 투피스 양변기', pr: 295000 },
+      { pid: 'dl-cc735', cat: 'toilet', br: '대림', nm: 'CC-735 림리스 치마형 투피스 양변기', pr: 315000 },
+      { pid: 'dl-cc282', cat: 'toilet', br: '대림', nm: 'CC-282 원피스 치마형 양변기', pr: 355000 },
+      { pid: 'as-wave', cat: 'toilet', br: 'AS', nm: '웨이브 R/S 투피스 양변기', pr: 305000 },
+      { pid: 'hsb-pb166', cat: 'basin', br: '한샘', nm: 'PB-166 반다리 일체형 세면기', pr: 145000 },
+      { pid: 'dl-cl359', cat: 'basin', br: '대림', nm: 'CL-359 아르노S 반다리 일체형 세면기', pr: 165000 },
+      { pid: 'as-flat', cat: 'basin', br: 'AS', nm: '플랫 내추럴S 반다리 일체형 세면기', pr: 190000 },
+      { pid: 'dl-6a10', cat: 'faucet', br: '대림', nm: '6A10 크롬 원홀 세면수전', pr: 46000 },
+      { pid: 'dl-l2310', cat: 'faucet', br: '대림', nm: 'DL-L2310SN 무광니켈 원홀 세면수전', pr: 48000 },
+      { pid: 'as-fa1614', cat: 'faucet', br: 'AS', nm: '리비어 FA1614 사틴무광 세면수전', pr: 75000 },
+      { pid: 'dl-yb6a13', cat: 'faucet', br: '대림', nm: 'DL-YB6A13 크롬 샤워·욕조수전', pr: 70000 },
+      { pid: 'dl-nera', cat: 'faucet', br: '대림', nm: '네라 니켈 무광 샤워·욕조수전', pr: 104000 },
+      { pid: 'as-fb2615', cat: 'faucet', br: 'AS', nm: '스텔라 FB2615 무광 샤워·욕조수전', pr: 173000 },
+      { pid: 'hsb-cello', cat: 'faucet', br: '한샘', nm: '첼로 선반형 해바라기 샤워수전', pr: 204000 },
+      { pid: 'common-gun', cat: 'faucet', br: '공용', nm: '무광 스텐 스프레이건(청소건) 세트', pr: 25000 }
+    ];
+    var qty = {};
+    var cat = 'all';
+    var totalEl = document.getElementById('bcTotal');
+    var ticketEl = document.getElementById('bcTicket');
+    var smsEl = document.getElementById('bcSms');
+    var copyEl = document.getElementById('bcCopy');
+    var resetEl = document.getElementById('bcReset');
+    var coEl = document.getElementById('bcCo');
+    var whoEl = document.getElementById('bcWho');
+    var telEl = document.getElementById('bcTel');
+    var areaEl = document.getElementById('bcArea');
+    var dayEl = document.getElementById('bcDay');
+    var taxEl = document.getElementById('bcTax');
+    var PLACEHOLDER = '품목을 담으면 견적 문구가 여기에 만들어집니다.';
+
+    function won(n) { return Number(n).toLocaleString('ko-KR'); }
+    function val(el, fallback) {
+      var v = el && el.value ? String(el.value).trim() : '';
+      return v || fallback;
+    }
+    function picked() {
+      return ITEMS.filter(function (it) { return qty[it.pid] > 0; });
+    }
+    function supply() {
+      return picked().reduce(function (s, it) { return s + it.pr * qty[it.pid]; }, 0);
+    }
+
+    function render() {
+      var rows = ITEMS.filter(function (it) { return cat === 'all' || it.cat === cat; });
+      listEl.innerHTML = '';
+      rows.forEach(function (it) {
+        var q = qty[it.pid] || 0;
+        var row = document.createElement('div');
+        row.className = 'bc-item';
+        var nm = document.createElement('div');
+        nm.className = 'bc-nm';
+        var b = document.createElement('b');
+        var br = document.createElement('i');
+        br.textContent = it.br;
+        b.appendChild(br);
+        b.appendChild(document.createTextNode(it.nm));
+        var sp = document.createElement('span');
+        sp.textContent = won(it.pr) + '원' + (q > 0 ? ' · 소계 ' + won(it.pr * q) + '원' : '');
+        nm.appendChild(b);
+        nm.appendChild(sp);
+
+        var ctl = document.createElement('div');
+        ctl.className = 'bc-qty';
+        var minus = document.createElement('button');
+        minus.type = 'button';
+        minus.setAttribute('data-pid', it.pid);
+        minus.setAttribute('data-d', '-1');
+        minus.setAttribute('aria-label', it.nm + ' 수량 줄이기');
+        minus.textContent = '−';
+        if (q <= 0) minus.disabled = true;
+        var num = document.createElement('b');
+        num.textContent = q;
+        num.setAttribute('aria-label', it.nm + ' 수량');
+        var plus = document.createElement('button');
+        plus.type = 'button';
+        plus.setAttribute('data-pid', it.pid);
+        plus.setAttribute('data-d', '1');
+        plus.setAttribute('aria-label', it.nm + ' 수량 늘리기');
+        plus.textContent = '+';
+        ctl.appendChild(minus);
+        ctl.appendChild(num);
+        ctl.appendChild(plus);
+
+        row.appendChild(nm);
+        row.appendChild(ctl);
+        listEl.appendChild(row);
+      });
+      update();
+    }
+
+    function ticket() {
+      var items = picked();
+      var s = supply();
+      var lines = ['[디엠세라믹 B2B 자재 견적 요청]'];
+      lines.push('업체명: ' + val(coEl, '(미기재)'));
+      lines.push('담당자: ' + val(whoEl, '(미기재)'));
+      lines.push('연락처: ' + val(telEl, '(미기재)'));
+      lines.push('납품지역: ' + val(areaEl, '(미기재)'));
+      lines.push('희망 납품일: ' + val(dayEl, '(미기재)'));
+      lines.push('세금계산서: ' + (taxEl ? taxEl.value : '필요'));
+      lines.push('');
+      lines.push('[요청 품목]');
+      if (!items.length) {
+        lines.push('· (품목을 담아 주세요)');
+      } else {
+        items.forEach(function (it) {
+          lines.push('· ' + it.br + ' ' + it.nm + ' × ' + qty[it.pid] + ' = ' + won(it.pr * qty[it.pid]) + '원');
+        });
+        var vat = Math.round(s * 0.1);
+        lines.push('');
+        lines.push('공급가액: ' + won(s) + '원');
+        lines.push('VAT(10%): ' + won(vat) + '원');
+        lines.push('합계: ' + won(s + vat) + '원');
+      }
+      lines.push('');
+      lines.push('출고 가능 여부와 납품일 확인 부탁드립니다. (금액은 자재 기준가·VAT 별도)');
+      lines.push('디엠세라믹 · 프렌드인테리어 010-3980-7566');
+      return lines.join('\n');
+    }
+
+    function update() {
+      var s = supply();
+      if (totalEl) totalEl.textContent = won(s) + '원';
+      var txt = ticket();
+      if (ticketEl) ticketEl.textContent = txt;
+      var empty = s === 0;
+      if (smsEl) {
+        smsEl.setAttribute('href', empty ? 'sms:010-3980-7566' : 'sms:010-3980-7566?body=' + encodeURIComponent(txt));
+        smsEl.setAttribute('aria-disabled', empty ? 'true' : 'false');
+        smsEl.style.opacity = empty ? '0.55' : '';
+      }
+      if (copyEl) copyEl.disabled = empty;
+    }
+
+    listEl.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button[data-pid]') : null;
+      if (!btn) return;
+      var pid = btn.getAttribute('data-pid');
+      var d = parseInt(btn.getAttribute('data-d'), 10);
+      var next = (qty[pid] || 0) + d;
+      if (next < 0) next = 0;
+      if (next > 99) next = 99;
+      qty[pid] = next;
+      render();
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll('.bc-chip')).forEach(function (c) {
+      c.addEventListener('click', function () {
+        cat = c.getAttribute('data-cat');
+        Array.prototype.slice.call(document.querySelectorAll('.bc-chip')).forEach(function (o) {
+          var on = o === c;
+          o.classList.toggle('on', on);
+          o.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        render();
+      });
+    });
+
+    [coEl, whoEl, telEl, areaEl, dayEl].forEach(function (el) {
+      if (el) el.addEventListener('input', update);
+      if (el) el.addEventListener('change', update);
+    });
+    if (taxEl) taxEl.addEventListener('change', update);
+
+    if (smsEl) {
+      smsEl.addEventListener('click', function (e) {
+        if (supply() === 0) {
+          e.preventDefault();
+          if (ticketEl) ticketEl.textContent = '품목을 먼저 담아 주세요.\n\n' + ticketEl.textContent;
+        }
+      });
+    }
+    if (copyEl) {
+      copyEl.addEventListener('click', function () { fiCopy(ticketEl.textContent, copyEl); });
+    }
+    if (resetEl) {
+      resetEl.addEventListener('click', function () {
+        qty = {};
+        render();
+      });
+    }
+
+    if (ticketEl) ticketEl.textContent = PLACEHOLDER;
+    render();
+  }
+
+  /* ---------- 자재 규격 안내 아코디언 ---------- */
+  Array.prototype.slice.call(document.querySelectorAll('.gd-btn')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var item = b.parentNode;
+      var open = item.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
 })();
 </script>
 </body>
