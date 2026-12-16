@@ -791,6 +791,8 @@
   .pick-sym .pick-opts { flex-wrap: wrap; }
   .pick-sym .po { flex: 0 1 auto; padding: 8px 9px; font-size: 11.2px; }
   .pick-sym-note { margin-top: 7px; font-size: 10.6px; color: var(--muted); line-height: 1.62; word-break: keep-all; }
+  .pick-types .pick-opts { flex-wrap: wrap; }
+  .pick-types .po { flex: 1 1 calc(25% - 6px); min-width: 70px; }
   .pk-ticket {
     margin-top: 10px; padding: 10px 11px; border: 1px solid var(--line-2); border-radius: 2px;
     background: rgba(0, 0, 0, 0.24); font-size: 11.4px; line-height: 1.74; color: var(--text-2);
@@ -1623,7 +1625,7 @@
           <button class="po" type="button" data-v="tileall" aria-pressed="false">타일 전체가 낡음</button>
           <button class="po" type="button" data-v="leak" aria-pressed="false">누수·구조 변경</button>
         </div>
-        <p class="pick-sym-note">건식·표준·포세린을 모르셔도 됩니다. 상태를 고르면 그에 맞는 방식이 먼저 잡히고, 아래에서 바꾸실 수 있습니다.</p>
+        <p class="pick-sym-note">포세린·대형·복합을 모르셔도 됩니다. 상태를 고르면 그에 맞는 방식을 먼저 잡고, 아래에서 바꾸실 수 있습니다. 복합은 벽은 판넬로 두고 바닥만 타일로 깔거나 샤워부만 타일로 하는 건·습식 혼합 시공입니다.</p>
       </div>
 
       <div class="pick-row" data-g="room">
@@ -1633,12 +1635,13 @@
           <button class="po" type="button" data-v="2" aria-pressed="false">2칸</button>
         </div>
       </div>
-      <div class="pick-row" data-g="type">
+      <div class="pick-row pick-types" data-g="type">
         <span class="pick-l">타입</span>
         <div class="pick-opts" role="group" aria-label="시공 타입">
-          <button class="po on" type="button" data-v="dry" aria-pressed="true">건식</button>
-          <button class="po" type="button" data-v="wet" aria-pressed="false">표준</button>
-          <button class="po" type="button" data-v="por" aria-pressed="false">포세린</button>
+          <button class="po on" type="button" data-v="por" aria-pressed="true">포세린</button>
+          <button class="po" type="button" data-v="large" aria-pressed="false">대형 타일</button>
+          <button class="po" type="button" data-v="mix" aria-pressed="false">복합</button>
+          <button class="po" type="button" data-v="wet" aria-pressed="false">표준 습식</button>
         </div>
       </div>
       <div class="pick-row" data-g="demo">
@@ -6125,22 +6128,27 @@
   // 3단 패키지 간편 견적 (욕실 수 · 타입 · 철거/욕조)
   var pick = document.getElementById('pick');
   if (pick) {
-    var st = { room: '1', type: 'dry', demo: 'off', sym: 'none' };
+    var st = { room: '1', type: 'por', demo: 'off', sym: 'none' };
     var TYPE = {
-      dry: {
-        t: 'STEP 2 · 한샘 바스 건식 판넬',
-        d: '타일을 걷어내지 않고 휴판넬·휴플로어로 붙입니다. 철거 먼지와 양생 대기가 없어 하루 한 칸에 끝납니다. 도기·수전은 정찰가 단가 그대로 들어갑니다.',
-        m: ['타일 철거 없음', '한샘 바스 68현장']
-      },
-      wet: {
-        t: 'STEP 2 · 표준 습식 리모델링',
-        d: '완전 철거 후 2겹 방수, 300×600 국산 타일, 도기·수전 풀세트로 마감하는 기본 사양입니다. 예산을 지키면서 오래 쓰는 쪽입니다.',
-        m: ['2겹 방수', '300×600 국산 타일', '도기·수전 풀세트']
-      },
       por: {
-        t: 'STEP 3 · 600×1200 포세린 프리미엄',
+        t: '600×1200 포세린 프리미엄',
         d: '대형 포세린에 정밀 졸리컷, 케라폭시 줄눈, 다단계 방수, 매립·간접조명까지 얹은 사양입니다. 등급과 면적에 따라 금액이 달라 실측 후 확정합니다.',
         m: ['정밀 졸리컷', '케라폭시 줄눈', '매립·간접조명']
+      },
+      large: {
+        t: '대형 타일 · 600각·900각',
+        d: '완전 철거 후 2겹 방수 위에 600각 이상 대형 타일을 깝니다. 평탄클립으로 높이를 맞추고 케라폭시 줄눈으로 마감해 이음새를 줄이는 방식입니다. 타일 등급과 면적에 따라 금액이 달라 실측 후 확정합니다.',
+        m: ['600각 대형 타일', '평탄클립 시공', '케라폭시 줄눈']
+      },
+      mix: {
+        t: '건·습식 복합 시공',
+        d: '벽은 판넬로 올리고 바닥은 타일로 까는 방식입니다. 물이 닿는 곳만 타일로 잡고 나머지는 판넬로 마감하니 철거와 양생 범위를 줄일 수 있습니다. 샤워부만 타일로 하고 나머지 벽은 판넬로 두는 조합도 합니다. 어느 쪽이든 방수 처리 범위가 달라지므로 실측 후 견적서로 확정합니다.',
+        m: ['벽 판넬 + 바닥 타일', '샤워부 타일 + 나머지 판넬', '물 닿는 곳만 타일']
+      },
+      wet: {
+        t: '표준 습식 · 300×600 타일',
+        d: '완전 철거 후 2겹 방수, 300×600 국산 타일, 도기·수전 풀세트로 마감하는 기본 사양입니다. 예산을 지키면서 오래 쓰는 쪽입니다.',
+        m: ['2겹 방수', '300×600 국산 타일', '도기·수전 풀세트']
       },
       fix: {
         t: '도기·수전만 교체',
@@ -6158,9 +6166,9 @@
         m: ['원인 확인 우선', '2겹 방수', '배관·구조 상담']
       }
     };
-    var LAB = { dry: '건식', wet: '표준 습식', por: '포세린 프리미엄', fix: '도기·수전만', partial: '부분 보수', leak: '누수·구조 변경', off: '철거 필요', tub: '욕조 있음' };
+    var LAB = { wet: '표준 습식', por: '포세린 프리미엄', large: '대형 타일', mix: '건·습식 복합', fix: '도기·수전만', partial: '부분 보수', leak: '누수·구조 변경', off: '철거 필요', tub: '욕조 있음' };
     var SYM_LAB = { none: '', fix: '도기·수전이 낡았음', tilecut: '타일 일부 깨짐', tileall: '타일 전체가 낡았음', leak: '누수·구조 변경 필요' };
-    var SYM = { none: null, fix: 'fix', tilecut: 'partial', tileall: 'wet', leak: 'leak' };
+    var SYM = { none: null, fix: 'fix', tilecut: 'partial', tileall: 'por', leak: 'leak' };
     var pkT = document.getElementById('pkT');
     var pkD = document.getElementById('pkD');
     var pkM = document.getElementById('pkM');
@@ -6170,7 +6178,7 @@
     var pkCopy = document.getElementById('pkCopy');
 
     function pkText() {
-      var t = TYPE[st.type] || TYPE.dry;
+      var t = TYPE[st.type] || TYPE.por;
       var lines = ['[프렌드인테리어 욕실 상담]'];
       if (SYM_LAB[st.sym]) lines.push('· 지금 상태 : ' + SYM_LAB[st.sym]);
       lines.push('· 욕실 수 : ' + st.room + '칸');
@@ -6182,9 +6190,8 @@
     }
 
     function pkRender() {
-      var t = TYPE[st.type] || TYPE.dry;
+      var t = TYPE[st.type] || TYPE.por;
       var meta = [st.room === '2' ? '욕실 2칸' : '욕실 1칸'];
-      if (st.type === 'dry') meta.push(st.room === '2' ? '칸마다 1일' : '1일 완공');
       if (st.demo === 'tub') meta.push('욕조 철거 · 젠다이 협의');
       meta = meta.concat(t.m);
       pkT.textContent = t.t;
