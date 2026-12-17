@@ -34,6 +34,11 @@ TAP_CSS = """  /* 6단계 — 손가락 탭 타깃 44px 이상 (WCAG 2.5.5 44px 
   .pdt-edit { display: inline-flex; align-items: center; min-height: 46px; }
   .pager { gap: 4px; }
   .pager a, .pager span { min-width: 46px; height: 46px; }
+  /* 좁은 화면에서 페이지 번호 8개가 두 줄로 접히는 것을 막고 '이전 · 현재 · 다음'만 남긴다(현재 쪽 번호는 유지) */
+  @media (max-width: 430px) {
+    .pager { gap: 8px; }
+    .pager a:not(.pager-nav):not([aria-current="page"]) { display: none; }
+  }
   .case-page-nav a { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; }
   .wf-note a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 2px; }
   /* 문장 안 인라인 링크: 레이아웃은 그대로 두고 보이지 않는 44px 이상 터치 영역만 넓힌다 */

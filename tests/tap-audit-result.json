@@ -1,5 +1,5 @@
 {
- "base": "https://kknk1234-creator.github.io/Friend-interior/",
+ "base": "http://127.0.0.1:8094/",
  "pages": {
   "index.html": {
    "small": [],
@@ -35,37 +35,37 @@
   "cases.html": {
    "small": [],
    "overflowX": 0,
-   "docH": 24694,
+   "docH": 24594,
    "minFont": 9
   },
   "cases-2.html": {
    "small": [],
    "overflowX": 0,
-   "docH": 24765,
+   "docH": 24665,
    "minFont": 9
   },
   "cases-3.html": {
    "small": [],
    "overflowX": 0,
-   "docH": 24216,
+   "docH": 24116,
    "minFont": 9
   },
   "cases-4.html": {
    "small": [],
    "overflowX": 0,
-   "docH": 26063,
+   "docH": 25963,
    "minFont": 9
   },
   "cases-5.html": {
    "small": [],
    "overflowX": 0,
-   "docH": 26660,
+   "docH": 26560,
    "minFont": 9
   },
   "cases-6.html": {
    "small": [],
    "overflowX": 0,
-   "docH": 18828,
+   "docH": 18728,
    "minFont": 9
   }
  },
