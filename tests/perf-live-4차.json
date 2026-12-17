@@ -1,0 +1,67 @@
+{
+ "label": "live-4차",
+ "url": "https://kknk1234-creator.github.io/Friend-interior/",
+ "runs": [
+  {
+   "transfer_kb": 120.8,
+   "requests": 6,
+   "dom": 2228,
+   "imgs": 68,
+   "lcp_ms": 2324,
+   "cls": 0,
+   "tbt_ms": 182
+  },
+  {
+   "transfer_kb": 120.8,
+   "requests": 6,
+   "dom": 2228,
+   "imgs": 68,
+   "lcp_ms": 2424,
+   "cls": 0,
+   "tbt_ms": 12
+  },
+  {
+   "transfer_kb": 120.8,
+   "requests": 6,
+   "dom": 2228,
+   "imgs": 68,
+   "lcp_ms": 2420,
+   "cls": 0,
+   "tbt_ms": 0
+  },
+  {
+   "transfer_kb": 120.8,
+   "requests": 6,
+   "dom": 2228,
+   "imgs": 68,
+   "lcp_ms": 2420,
+   "cls": 0,
+   "tbt_ms": 17
+  },
+  {
+   "transfer_kb": 120.8,
+   "requests": 6,
+   "dom": 2228,
+   "imgs": 68,
+   "lcp_ms": 2448,
+   "cls": 0,
+   "tbt_ms": 0
+  }
+ ],
+ "median": {
+  "transfer_kb": 120.8,
+  "requests": 6,
+  "dom": 2228,
+  "imgs": 68,
+  "lcp_ms": 2420,
+  "cls": 0,
+  "tbt_ms": 12
+ },
+ "conditions": {
+  "viewport": "390x844",
+  "network": "Slow 3G 400kbps/400ms",
+  "cpu": "4x",
+  "cache": "disabled",
+  "server": "GitHub Pages(실서버)"
+ }
+}

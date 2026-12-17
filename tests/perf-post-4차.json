@@ -1,0 +1,97 @@
+{
+ "label": "post-4차",
+ "url": "/index.html",
+ "runs": [
+  {
+   "html_gzip_kb": 45.8,
+   "html_raw_kb": 251.3,
+   "transfer_kb": 118.3,
+   "requests": 6,
+   "dom_nodes": 2228,
+   "imgs": 68,
+   "page_height_px": 38296,
+   "lcp_ms": 2388,
+   "lcp_type": "IMG",
+   "cls": 0,
+   "tbt_ms": 0,
+   "longtasks": 0
+  },
+  {
+   "html_gzip_kb": 45.8,
+   "html_raw_kb": 251.3,
+   "transfer_kb": 118.3,
+   "requests": 6,
+   "dom_nodes": 2228,
+   "imgs": 68,
+   "page_height_px": 38296,
+   "lcp_ms": 2392,
+   "lcp_type": "IMG",
+   "cls": 0,
+   "tbt_ms": 1,
+   "longtasks": 1
+  },
+  {
+   "html_gzip_kb": 45.8,
+   "html_raw_kb": 251.3,
+   "transfer_kb": 118.3,
+   "requests": 6,
+   "dom_nodes": 2228,
+   "imgs": 68,
+   "page_height_px": 38296,
+   "lcp_ms": 2392,
+   "lcp_type": "IMG",
+   "cls": 0,
+   "tbt_ms": 0,
+   "longtasks": 0
+  },
+  {
+   "html_gzip_kb": 45.8,
+   "html_raw_kb": 251.3,
+   "transfer_kb": 118.3,
+   "requests": 6,
+   "dom_nodes": 2228,
+   "imgs": 68,
+   "page_height_px": 38296,
+   "lcp_ms": 2392,
+   "lcp_type": "IMG",
+   "cls": 0,
+   "tbt_ms": 0,
+   "longtasks": 0
+  },
+  {
+   "html_gzip_kb": 45.8,
+   "html_raw_kb": 251.3,
+   "transfer_kb": 118.3,
+   "requests": 6,
+   "dom_nodes": 2228,
+   "imgs": 68,
+   "page_height_px": 38296,
+   "lcp_ms": 2388,
+   "lcp_type": "IMG",
+   "cls": 0,
+   "tbt_ms": 0,
+   "longtasks": 0
+  }
+ ],
+ "median": {
+  "html_gzip_kb": 45.8,
+  "transfer_kb": 118.3,
+  "requests": 6,
+  "dom_nodes": 2228,
+  "imgs": 68,
+  "page_height_px": 38296,
+  "lcp_ms": 2392,
+  "cls": 0,
+  "tbt_ms": 0,
+  "longtasks": 0
+ },
+ "conditions": {
+  "viewport": "390x844",
+  "dsf": 2,
+  "network": "Slow 3G 400kbps/400ms RTT",
+  "cpu": "4x",
+  "cache": "disabled",
+  "server": "local gzip (GitHub Pages 모사)",
+  "scroll": "없음(초기 로딩)"
+ }
+}

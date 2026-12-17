@@ -1,0 +1,328 @@
+{
+ "base": "http://127.0.0.1:8088/index.html",
+ "passed": 35,
+ "total": 35,
+ "results": [
+  {
+   "test": "T1 간편견적 계산·문구 생성",
+   "ok": true,
+   "detail": {
+    "추천": "600×1200 포세린 프리미엄",
+    "ticket": "[프렌드인테리어 욕실 상담]\n· 지금 상태 : 타일 전체가 낡았음\n· 욕실 수 : 1칸\n· 방식 : 포세린 프리미엄\n· 철거·욕조 : 철거 필요"
+   }
+  },
+  {
+   "test": "T1b 간편견적 욕실 수 반영",
+   "ok": true,
+   "detail": "[프렌드인테리어 욕실 상담]\n· 지금 상태 : 타일 전체가 낡았음\n· 욕실 수 : 2칸\n· 방식 : 포세린 프리미엄\n· 철거·욕조 : 철거 필요"
+  },
+  {
+   "test": "T1c 상담문구 복사 버튼 동작",
+   "ok": true,
+   "detail": "복사됨 · 붙여넣어 보내주세요"
+  },
+  {
+   "test": "T2 제품 견적 계산(수량·옵션)",
+   "ok": true,
+   "detail": {
+    "v1": 300000,
+    "v2": 170000,
+    "t1": "300,000원",
+    "t3": "900,000원",
+    "tm": "510,000원",
+    "name": "VC1500 치마형 투피스"
+   }
+  },
+  {
+   "test": "T2b 주문서 필수값 검증",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T2c 주문서 생성·문자 링크",
+   "ok": true,
+   "detail": {
+    "done": true,
+    "href": "sms:010-3980-7566?body=%5B%ED%94%84%EB%A0%8C%EB%93%9C%EC%9D%"
+   }
+  },
+  {
+   "test": "T2d 개인정보 URL·스토리지 잔존 없음",
+   "ok": true,
+   "detail": {
+    "search": "",
+    "hash": "",
+    "ls": "[]",
+    "ss": "[]",
+    "cookies": "_ga=GA1.1.479673029.1797498062; _ga_36G6ML7SM8=GS2.1.s1797498062$o1$g0$t1797498066$j56$l0$h0"
+   }
+  },
+  {
+   "test": "T3 B2B 카트 합계·견적 문구",
+   "ok": true,
+   "detail": {
+    "total": "340,000원",
+    "ticket": "[디엠세라믹 B2B 자재 견적 요청]\n업체명: (미기재)\n담당자: (미기재)\n연락처: (미기재)\n납품지역: (미기재)\n희망 납품일: (미기재)\n"
+   }
+  },
+  {
+   "test": "T3b B2B 문자 링크",
+   "ok": true,
+   "detail": "sms:010-3980-7566?body=%5B%EB%94%94%EC%97%A0%EC%84%B8%EB%9D%"
+  },
+  {
+   "test": "T3c 카트 비우기",
+   "ok": true,
+   "detail": "0원"
+  },
+  {
+   "test": "T4 tel: 링크 전화번호 일치",
+   "ok": true,
+   "detail": {
+    "count": 14,
+    "bad": []
+   }
+  },
+  {
+   "test": "T5 문자 안내 시트",
+   "ok": true,
+   "detail": true
+  },
+  {
+   "test": "T6 index 대표 18건 + 분야 합계 167",
+   "ok": true,
+   "detail": {
+    "idx": 18,
+    "sum": 167,
+    "navs": [
+     {
+      "href": "cases.html",
+      "n": "167현장"
+     },
+     {
+      "href": "cases.html#g-interior",
+      "n": "3현장"
+     },
+     {
+      "href": "cases.html#g-wet",
+      "n": "78현장"
+     },
+     {
+      "href": "cases-4.html#g-dry",
+      "n": "68현장"
+     },
+     {
+      "href": "cases-6.html#g-combo",
+      "n": "2현장"
+     },
+     {
+      "href": "cases-6.html#g-commercial",
+      "n": "4현장"
+     },
+     {
+      "href": "cases-3.html#g-etc",
+      "n": "12현장"
+     }
+    ]
+   }
+  },
+  {
+   "test": "T6a 전체 167현장 보기 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T6b 분야 링크 → 목록 페이지·앵커 연결",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "test": "T6c 시공사례 페이지네이션",
+   "ok": true,
+   "detail": {
+    "nxt": "cases-2.html",
+    "p1": 26,
+    "p2": 26
+   }
+  },
+  {
+   "test": "T7 정찰가 카드 = 제품 데이터",
+   "ok": true,
+   "detail": {
+    "cards": 19,
+    "bad": []
+   }
+  },
+  {
+   "test": "T8 모바일 레이아웃(가로 넘침·하단바)",
+   "ok": true,
+   "detail": {
+    "sw": 390,
+    "cw": 390,
+    "h1": true,
+    "h1w": 350,
+    "bar": {
+     "b": 844,
+     "h": 65
+    },
+    "vh": 844
+   }
+  },
+  {
+   "test": "T9 개인정보 처리 안내 섹션",
+   "ok": true,
+   "detail": "PRIVACY — 개인정보 처리 안내\n적으신 내용은\n이 화면 밖으로 나가지 않습니다\n\n홈페이지에서 적는 성함"
+  },
+  {
+   "test": "T9b 입력 폼·푸터 안내 링크",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "test": "T13 방문 이벤트·UTM 수집",
+   "ok": true,
+   "detail": {
+    "names": [
+     null,
+     null,
+     "fi_page_view",
+     null,
+     "gtm.dom",
+     "gtm.load"
+    ],
+    "campaign": {
+     "utm_source": "naver",
+     "utm_medium": "cpc"
+    }
+   }
+  },
+  {
+   "test": "T13a 상품 선택 이벤트",
+   "ok": true,
+   "detail": [
+    "fi_page_view",
+    "gtm.dom",
+    "gtm.load",
+    "select_item"
+   ]
+  },
+  {
+   "test": "T13b 견적 시작 이벤트",
+   "ok": true,
+   "detail": [
+    "fi_page_view",
+    "gtm.dom",
+    "gtm.load",
+    "select_item",
+    "begin_quote"
+   ]
+  },
+  {
+   "test": "T13c UTM 페이지 이동 후 유지",
+   "ok": true,
+   "detail": {
+    "utm_source": "naver",
+    "utm_medium": "cpc"
+   }
+  },
+  {
+   "test": "T13d 상담 클릭(tel) 이벤트",
+   "ok": true,
+   "detail": {
+    "event": "contact",
+    "event_time": "2026-12-17T09:01:18.069Z",
+    "campaign": {
+     "utm_source": "naver",
+     "utm_medium": "cpc"
+    },
+    "method": "tel",
+    "section": "unknown",
+    "page_path": "/cases.html",
+    "gtm.uniqueEventId": 16
+   }
+  },
+  {
+   "test": "T13e 견적 완료 이벤트 + 개인정보 미전송",
+   "ok": true,
+   "detail": {
+    "names": [
+     "select_item",
+     "begin_quote",
+     "gtm.formInteract",
+     "gtm.formInteract",
+     "gtm.formSubmit",
+     "quote_complete"
+    ],
+    "leak": false
+   }
+  },
+  {
+   "test": "T13f 내부 테스트 트래픽 제외",
+   "ok": true,
+   "detail": {
+    "dataLayer_len": 0
+   }
+  },
+  {
+   "test": "T14 신규 정적 페이지 h1·title·description·canonical·내부링크",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "test": "T14a 정찰가 표 19종",
+   "ok": true,
+   "detail": 20
+  },
+  {
+   "test": "T14b index h1·서비스 안내 링크",
+   "ok": true,
+   "detail": {
+    "h1": "부산 욕실 리모델링, 견적서에 적힌 금액 그대로 받습니다.",
+    "svc": [
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "price.html",
+     "cases.html",
+     "process.html"
+    ]
+   }
+  },
+  {
+   "test": "T14c sitemap 11개 URL",
+   "ok": true,
+   "detail": 11
+  },
+  {
+   "test": "T10 외부 도메인 요청 없음(GA4 제외)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "test": "T10a GA4 태그 로드",
+   "ok": true,
+   "detail": [
+    "https://www.googletagmanager.com/gtag/js?id=G-36G6ML7SM8",
+    "https://www.googletagmanager.com/gtag/js?id=G-36G6ML7SM8"
+   ]
+  },
+  {
+   "test": "T11 JS 런타임 오류 없음",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "test": "T12 이미지 picture·치수·지연로딩·hero 우선",
+   "ok": true,
+   "detail": {
+    "total": 66,
+    "noDim": 0,
+    "noLazy": 0,
+    "inPicture": 66,
+    "hero": {
+     "fp": "high",
+     "src": "hero-800.webp"
+    }
+   }
+  }
+ ]
+}
