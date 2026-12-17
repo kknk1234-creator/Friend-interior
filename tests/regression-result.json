@@ -1,7 +1,7 @@
 {
  "base": "http://127.0.0.1:8088/index.html",
- "passed": 30,
- "total": 30,
+ "passed": 34,
+ "total": 34,
  "results": [
   {
    "test": "T1 간편견적 계산·문구 생성",
@@ -221,7 +221,7 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-17T08:44:17.676Z",
+    "event_time": "2026-12-17T08:48:58.299Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
@@ -250,6 +250,35 @@
    "detail": {
     "dataLayer_len": 0
    }
+  },
+  {
+   "test": "T14 신규 정적 페이지 h1·title·description·canonical·내부링크",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "test": "T14a 정찰가 표 19종",
+   "ok": true,
+   "detail": 20
+  },
+  {
+   "test": "T14b index h1·서비스 안내 링크",
+   "ok": true,
+   "detail": {
+    "h1": "부산 욕실 리모델링, 견적서에 적힌 금액 그대로 받습니다.",
+    "svc": [
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "price.html",
+     "cases.html",
+     "process.html"
+    ]
+   }
+  },
+  {
+   "test": "T14c sitemap 11개 URL",
+   "ok": true,
+   "detail": 11
   },
   {
    "test": "T10 외부 도메인 요청 없음",

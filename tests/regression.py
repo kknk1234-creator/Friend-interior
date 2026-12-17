@@ -332,6 +332,49 @@ def main():
         except Exception as e:
             check("T13 전환 추적", False, repr(e))
 
+        # ---------- T14 SEO 정적 페이지(4차) ----------
+        try:
+            root = BASE.rsplit("/", 1)[0]
+            specs = {
+                "bathroom-full.html": "부산 욕실 리모델링",
+                "bathroom-part.html": "부산 욕실",
+                "price.html": "정찰가",
+                "process.html": "A/S",
+            }
+            bad = []
+            for f, kw in specs.items():
+                page.goto(root + "/" + f, wait_until="load")
+                page.wait_for_timeout(250)
+                r = page.evaluate("""() => ({
+                    h1: (document.querySelector('h1')||{}).innerText || '',
+                    can: (document.querySelector('link[rel=canonical]')||{}).href || '',
+                    title: document.title,
+                    desc: (document.querySelector('meta[name=description]')||{}).content || '',
+                    links: [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')),
+                    rows: document.querySelectorAll('.pg-table tr').length
+                })""")
+                if kw not in r["h1"] or not r["can"].endswith(f) or len(r["title"]) > 75 or not (60 <= len(r["desc"]) <= 200):
+                    bad.append({f: r})
+                if not any(x in r["links"] for x in ("index.html", "./index.html", "/")):
+                    bad.append({f: "index 링크 없음", "links": r["links"][:8]})
+            check("T14 신규 정적 페이지 h1·title·description·canonical·내부링크", not bad, bad)
+
+            page.goto(root + "/price.html", wait_until="load")
+            rows = page.eval_on_selector_all(".pg-table", "els => els[0].querySelectorAll('tr').length")
+            check("T14a 정찰가 표 19종", rows == 20, rows)
+
+            page.goto(root + "/index.html", wait_until="load")
+            page.wait_for_timeout(300)
+            svc = page.eval_on_selector_all("#services a[href]", "els => els.map(e => e.getAttribute('href'))")
+            h1 = page.inner_text("h1")
+            check("T14b index h1·서비스 안내 링크", "부산 욕실 리모델링" in h1 and len(svc) >= 5, {"h1": h1.replace("\n", " "), "svc": svc})
+
+            sm = page.evaluate("fetch('sitemap.xml').then(r => r.text())")
+            urls = sm.count("<loc>")
+            check("T14c sitemap 11개 URL", urls == 11 and "price.html" in sm and "cases-6.html" in sm, urls)
+        except Exception as e:
+            check("T14 SEO 정적 페이지", False, repr(e))
+
         # ---------- T10 외부 요청 ----------
         check("T10 외부 도메인 요청 없음", len(external) == 0, external[:5])
         check("T11 JS 런타임 오류 없음", len(console_errors) == 0, console_errors[:3])
