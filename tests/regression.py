@@ -80,7 +80,7 @@ def main():
         page = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2,
                                 is_mobile=True, has_touch=True, locale="ko-KR")
         external = []
-        page.on("request", lambda r: external.append(r.url) if not r.url.startswith(("http://127.0.0.1", "data:", "blob:")) else None)
+        page.on("request", lambda r: external.append(r.url) if r.url.startswith(("http://", "https://")) and not r.url.startswith("http://127.0.0.1") else None)
         console_errors = []
         page.on("pageerror", lambda e: console_errors.append(str(e)))
         page.goto(BASE, wait_until="load")
@@ -275,6 +275,62 @@ def main():
             check("T9b 입력 폼·푸터 안내 링크", notices >= 3, notices)
         except Exception as e:
             check("T9 개인정보 처리 안내 섹션", False, repr(e))
+
+        # ---------- T13 전환 추적(GA4 dataLayer) ----------
+        try:
+            root = BASE.rsplit("/", 1)[0]
+            page.goto(root + "/index.html?utm_source=naver&utm_medium=cpc", wait_until="load")
+            page.wait_for_timeout(600)
+            dl = page.evaluate("window.dataLayer || []")
+            names = [d.get("event") for d in dl if isinstance(d, dict)]
+            camp = next((d.get("campaign") for d in dl if isinstance(d, dict) and d.get("campaign")), None)
+            check("T13 방문 이벤트·UTM 수집", "fi_page_view" in names and camp and camp.get("utm_source") == "naver", {"names": names, "campaign": camp})
+
+            page.click('.pv[data-pid="hsb-wb3000"]')
+            page.wait_for_timeout(300)
+            names = page.evaluate("window.dataLayer.map(d => d.event).filter(Boolean)")
+            check("T13a 상품 선택 이벤트", "select_item" in names, names)
+            page.click("#pdtClose")
+            page.wait_for_timeout(150)
+
+            page.click('.pick-row[data-g="room"] .po[data-v="2"]')
+            page.wait_for_timeout(250)
+            names = page.evaluate("window.dataLayer.map(d => d.event).filter(Boolean)")
+            check("T13b 견적 시작 이벤트", "begin_quote" in names, names)
+
+            page.goto(root + "/cases.html", wait_until="load")
+            page.wait_for_timeout(500)
+            camp2 = page.evaluate("(window.dataLayer.find(d => d && d.campaign) || {}).campaign || null")
+            check("T13c UTM 페이지 이동 후 유지", camp2 and camp2.get("utm_source") == "naver", camp2)
+
+            page.click('.bar a[href^="tel:"]')
+            page.wait_for_timeout(250)
+            ev = page.evaluate("window.dataLayer.filter(d => d && d.event === 'contact')")
+            check("T13d 상담 클릭(tel) 이벤트", bool(ev) and ev[-1].get("method") == "tel", ev[-1] if ev else None)
+
+            # 개인정보가 이벤트에 담기지 않는지 (주문서 작성 후)
+            page.goto(root + "/index.html", wait_until="load")
+            page.wait_for_timeout(400)
+            page.eval_on_selector(".pv[data-pid='vigo-vc1500']", "el => el.click()")
+            page.wait_for_timeout(250)
+            page.click("#pdtOpenForm"); page.wait_for_timeout(200)
+            page.fill("#pdtWho", "홍길동")
+            page.fill("#pdtTel", "010-9999-8888")
+            page.click(".pdt-submit"); page.wait_for_timeout(400)
+            payload = page.evaluate("JSON.stringify(window.dataLayer)")
+            names = page.evaluate("window.dataLayer.map(d => d.event).filter(Boolean)")
+            ok = "quote_complete" in names and "010-9999-8888" not in payload and "홍길동" not in payload
+            check("T13e 견적 완료 이벤트 + 개인정보 미전송", ok, {"names": names[-6:], "leak": ("010-9999-8888" in payload)})
+
+            # 내부 테스트 트래픽 제외
+            page.goto(root + "/index.html?internal_test=1", wait_until="load")
+            page.wait_for_timeout(500)
+            n2 = page.evaluate("window.dataLayer.length")
+            page.goto(root + "/index.html?internal_test=0", wait_until="load")
+            page.wait_for_timeout(300)
+            check("T13f 내부 테스트 트래픽 제외", n2 == 0, {"dataLayer_len": n2})
+        except Exception as e:
+            check("T13 전환 추적", False, repr(e))
 
         # ---------- T10 외부 요청 ----------
         check("T10 외부 도메인 요청 없음", len(external) == 0, external[:5])

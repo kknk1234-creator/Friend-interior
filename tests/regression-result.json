@@ -1,7 +1,7 @@
 {
  "base": "http://127.0.0.1:8088/index.html",
- "passed": 23,
- "total": 23,
+ "passed": 30,
+ "total": 30,
  "results": [
   {
    "test": "T1 간편견적 계산·문구 생성",
@@ -177,6 +177,79 @@
    "test": "T9b 입력 폼·푸터 안내 링크",
    "ok": true,
    "detail": 4
+  },
+  {
+   "test": "T13 방문 이벤트·UTM 수집",
+   "ok": true,
+   "detail": {
+    "names": [
+     "fi_page_view"
+    ],
+    "campaign": {
+     "utm_source": "naver",
+     "utm_medium": "cpc"
+    }
+   }
+  },
+  {
+   "test": "T13a 상품 선택 이벤트",
+   "ok": true,
+   "detail": [
+    "fi_page_view",
+    "select_item"
+   ]
+  },
+  {
+   "test": "T13b 견적 시작 이벤트",
+   "ok": true,
+   "detail": [
+    "fi_page_view",
+    "select_item",
+    "begin_quote"
+   ]
+  },
+  {
+   "test": "T13c UTM 페이지 이동 후 유지",
+   "ok": true,
+   "detail": {
+    "utm_source": "naver",
+    "utm_medium": "cpc"
+   }
+  },
+  {
+   "test": "T13d 상담 클릭(tel) 이벤트",
+   "ok": true,
+   "detail": {
+    "event": "contact",
+    "event_time": "2026-12-17T08:44:17.676Z",
+    "campaign": {
+     "utm_source": "naver",
+     "utm_medium": "cpc"
+    },
+    "method": "tel",
+    "section": "unknown",
+    "page_path": "/cases.html"
+   }
+  },
+  {
+   "test": "T13e 견적 완료 이벤트 + 개인정보 미전송",
+   "ok": true,
+   "detail": {
+    "names": [
+     "fi_page_view",
+     "select_item",
+     "begin_quote",
+     "quote_complete"
+    ],
+    "leak": false
+   }
+  },
+  {
+   "test": "T13f 내부 테스트 트래픽 제외",
+   "ok": true,
+   "detail": {
+    "dataLayer_len": 0
+   }
   },
   {
    "test": "T10 외부 도메인 요청 없음",
