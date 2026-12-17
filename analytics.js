@@ -51,13 +51,33 @@
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
 
-  if (GA_OK && !IS_INTERNAL && !DNT) {
+  /* ---------- GA4 스크립트 로딩 (초기 성능 보존) ----------
+   * gtag.js(약 130KB, 메인스레드 작업 250ms 안팎)는 첫 화면 성능을 깎는다.
+   * 그래서 명령(js·config·event)은 지금 dataLayer에 쌓아 두고, 스크립트만
+   * 첫 상호작용(스크롤·터치·클릭·키) 또는 로드 후 8초에 넣는다.
+   * 스크립트가 늦게 와도 대기열이 순서대로 처리되어 방문·클릭이 모두 전송된다.
+   */
+  var GA_ON = GA_OK && !IS_INTERNAL && !DNT;
+  if (GA_ON) {
+    gtag('js', new Date());
+    gtag('config', GA_ID, { anonymize_ip: true, send_page_view: true });
+  }
+  var gaLoaded = false;
+  function loadGtag() {
+    if (gaLoaded || !GA_ON) return;
+    gaLoaded = true;
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
     document.head.appendChild(s);
-    gtag('js', new Date());
-    gtag('config', GA_ID, { anonymize_ip: true, send_page_view: true });
+  }
+  window.fiLoadGtag = loadGtag;
+  if (GA_ON) {
+    ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach(function (ev) {
+      window.addEventListener(ev, loadGtag, { once: true, passive: true });
+    });
+    if (document.readyState === 'complete') setTimeout(loadGtag, 8000);
+    else window.addEventListener('load', function () { setTimeout(loadGtag, 8000); });
   }
 
   var last = {};

@@ -54,7 +54,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": "_ga=GA1.1.1536261856.1797498900; _ga_36G6ML7SM8=GS2.1.s1797498899$o1$g0$t1797498903$j56$l0$h0"
+    "cookies": "_ga=GA1.1.1620699918.1797499288; _ga_36G6ML7SM8=GS2.1.s1797499287$o1$g0$t1797499290$j57$l0$h0"
    }
   },
   {
@@ -186,9 +186,7 @@
      null,
      null,
      "fi_page_view",
-     null,
-     "gtm.dom",
-     "gtm.load"
+     null
     ],
     "campaign": {
      "utm_source": "naver",
@@ -201,9 +199,9 @@
    "ok": true,
    "detail": [
     "fi_page_view",
+    "select_item",
     "gtm.dom",
-    "gtm.load",
-    "select_item"
+    "gtm.load"
    ]
   },
   {
@@ -211,9 +209,9 @@
    "ok": true,
    "detail": [
     "fi_page_view",
+    "select_item",
     "gtm.dom",
     "gtm.load",
-    "select_item",
     "begin_quote"
    ]
   },
@@ -230,7 +228,7 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-17T09:15:14.903Z",
+    "event_time": "2026-12-17T09:21:41.739Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
@@ -238,7 +236,7 @@
     "method": "tel",
     "section": "unknown",
     "page_path": "/cases.html",
-    "gtm.uniqueEventId": 17
+    "gtm.uniqueEventId": 14
    }
   },
   {
@@ -246,8 +244,8 @@
    "ok": true,
    "detail": {
     "names": [
-     "select_item",
-     "begin_quote",
+     "gtm.dom",
+     "gtm.load",
      "gtm.formInteract",
      "gtm.formInteract",
      "gtm.formSubmit",
