@@ -27,52 +27,52 @@
   {
    "en": "page_view",
    "method": "POST",
-   "len": 827
+   "len": 817
   },
   {
    "en": "fi_page_view",
    "method": "POST",
-   "len": 1964
+   "len": 1954
   },
   {
    "en": "select_item",
    "method": "POST",
-   "len": 1964
+   "len": 1954
   },
   {
    "en": "select_case",
    "method": "POST",
-   "len": 1964
+   "len": 1954
   },
   {
    "en": "begin_quote",
    "method": "POST",
-   "len": 1964
+   "len": 1954
   },
   {
    "en": "contact",
    "method": "POST",
-   "len": 1964
+   "len": 1954
   },
   {
    "en": "quote_complete",
    "method": "POST",
-   "len": 1964
+   "len": 1954
   },
   {
    "en": "page_view",
    "method": "POST",
-   "len": 810
+   "len": 820
   },
   {
    "en": "fi_page_view",
    "method": "POST",
-   "len": 1113
+   "len": 1123
   },
   {
    "en": "select_item",
    "method": "POST",
-   "len": 1113
+   "len": 1123
   }
  ],
  "datalayer": [

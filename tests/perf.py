@@ -72,9 +72,14 @@ class GzipHandler(SimpleHTTPRequestHandler):
         pass
 
 
-srv = ThreadingHTTPServer(("127.0.0.1", 8097), partial(GzipHandler, directory=ROOT))
-threading.Thread(target=srv.serve_forever, daemon=True).start()
-URL = f"http://127.0.0.1:8097/{PATH}"
+# PERF_BASE 를 주면 그 주소(예: 라이브 https://…/Friend-interior/)를 그대로 잰다.
+PERF_BASE = os.environ.get("PERF_BASE", "").rstrip("/")
+if PERF_BASE:
+    URL = f"{PERF_BASE}/{PATH}"
+else:
+    srv = ThreadingHTTPServer(("127.0.0.1", 8097), partial(GzipHandler, directory=ROOT))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    URL = f"http://127.0.0.1:8097/{PATH}"
 
 runs = []
 with sync_playwright() as p:
