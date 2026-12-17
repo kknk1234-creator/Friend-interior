@@ -18,7 +18,14 @@ if os.path.isdir(_LIBS):
 
 from playwright.sync_api import sync_playwright
 
-BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://kknk1234-creator.github.io/Friend-interior/").rstrip("/") + "/"
+ROOT = (sys.argv[1] if len(sys.argv) > 1 else "https://kknk1234-creator.github.io/Friend-interior/").rstrip("/")
+ROOT = ROOT.split("?")[0]
+# 레이아웃 검증은 GA4에 실제 방문(해외 IP)을 남기면 안 되므로 내부 테스트 플래그를 붙인다.
+BASE = ROOT + "/?internal_test=1"
+
+
+def url_for(path):
+    return (ROOT + "/" + path if path else ROOT + "/") + "?internal_test=1"
 
 UA = {
     "android_chrome": ("Mozilla/5.0 (Linux; Android 14; SM-S918N) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -46,7 +53,7 @@ def check_page(ctx, prof, path, block_webp=False):
         page.route("**/*.webp", lambda r: r.abort())
     out = {"profile": prof, "path": path or "index"}
     try:
-        page.goto(BASE + path, wait_until="load", timeout=30000)
+        page.goto(url_for(path), wait_until="load", timeout=30000)
         page.wait_for_timeout(1200)
         info = page.evaluate("""() => {
             const de = document.documentElement;
