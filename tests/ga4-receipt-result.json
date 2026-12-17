@@ -1,0 +1,102 @@
+{
+ "url": "https://kknk1234-creator.github.io/Friend-interior/?internal_test=0",
+ "sent_total": 10,
+ "event_names": [
+  "begin_quote",
+  "contact",
+  "fi_page_view",
+  "page_view",
+  "quote_complete",
+  "select_case",
+  "select_item"
+ ],
+ "wanted": {
+  "fi_page_view": 2,
+  "select_item": 2,
+  "select_case": 1,
+  "begin_quote": 1,
+  "contact": 1,
+  "quote_complete": 1
+ },
+ "all_six_received": true,
+ "pii_hits": [],
+ "tid": [
+  "G-36G6ML7SM8"
+ ],
+ "requests": [
+  {
+   "en": "page_view",
+   "method": "POST",
+   "len": 835
+  },
+  {
+   "en": "fi_page_view",
+   "method": "POST",
+   "len": 1471
+  },
+  {
+   "en": "select_item",
+   "method": "POST",
+   "len": 1471
+  },
+  {
+   "en": "select_case",
+   "method": "POST",
+   "len": 1471
+  },
+  {
+   "en": "begin_quote",
+   "method": "POST",
+   "len": 1471
+  },
+  {
+   "en": "contact",
+   "method": "POST",
+   "len": 1332
+  },
+  {
+   "en": "quote_complete",
+   "method": "POST",
+   "len": 1332
+  },
+  {
+   "en": "page_view",
+   "method": "POST",
+   "len": 822
+  },
+  {
+   "en": "fi_page_view",
+   "method": "POST",
+   "len": 1125
+  },
+  {
+   "en": "select_item",
+   "method": "POST",
+   "len": 1125
+  }
+ ],
+ "datalayer": [
+  "fi_page_view",
+  "gtm.dom",
+  "gtm.load",
+  "select_item",
+  "select_case",
+  "begin_quote",
+  "contact",
+  "quote_complete",
+  "contact",
+  "gtm.linkClick",
+  "gtm.historyChange-v2"
+ ],
+ "dedupe_and_test_flag": {
+  "internal_test_blocked": true,
+  "internal_hits": 0,
+  "resume_after_off": true,
+  "off_hits": 1,
+  "double_click_select_item": 1,
+  "double_click_deduped": true
+ },
+ "errors": [
+  "order_form:TimeoutError('Locator.click: Timeout 3000ms exceeded.\\nCall log:\\n  - waiting for locator(\"#pdtOpenForm\").first\\n    - locator resolved to <button type=\"button\" id=\"pdtOpenForm\" class=\"pdt-open-form\" aria-expanded=\"false\" aria-controls=\"pdtForm\">…</button>\\n  - attempting click action\\n    2 × waiting for element to be visible, enabled and stable\\n      - element is not visible\\n    - retrying click action\\n    - waiting 20ms\\n    2 × waiting for element to be visible, enabled and stable\\n      - element is not visible\\n    - retrying click action\\n      - waiting 100ms\\n    6 × waiting for element to be visible, enabled and stable\\n      - element is not visible\\n    - retrying click action\\n      - waiting 500ms\\n')"
+ ]
+}
