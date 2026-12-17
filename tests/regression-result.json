@@ -54,7 +54,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": "_ga=GA1.1.294740587.1797500902; _ga_36G6ML7SM8=GS2.1.s1797500901$o1$g0$t1797500905$j56$l0$h0"
+    "cookies": "_ga=GA1.1.2137131986.1797501588; _ga_36G6ML7SM8=GS2.1.s1797501588$o1$g0$t1797501591$j57$l0$h0"
    }
   },
   {
@@ -228,7 +228,7 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-17T09:48:36.822Z",
+    "event_time": "2026-12-17T10:00:02.077Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"

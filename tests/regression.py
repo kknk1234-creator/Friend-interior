@@ -79,6 +79,11 @@ def main():
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2,
                                 is_mobile=True, has_touch=True, locale="ko-KR")
+        # 라이브(원격) 실행 시 실제 GA4로 전송되지 않도록 collect 엔드포인트만 차단한다.
+        # (gtag.js 로드 자체는 허용해야 T10a 검사가 유효하고, dataLayer 이벤트도 그대로 쌓인다)
+        if ARG != "local":
+            page.route("**/google-analytics.com/**/collect**", lambda route: route.abort())
+            page.route("**/analytics.google.com/**/collect**", lambda route: route.abort())
         external = []
         same_origin = "/".join(BASE.split("/")[:3])
         page.on("request", lambda r: external.append(r.url) if r.url.startswith(("http://", "https://")) and not r.url.startswith(same_origin) else None)
