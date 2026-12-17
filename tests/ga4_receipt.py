@@ -137,6 +137,7 @@ def main():
         # (b) 같은 브라우저에서 ?internal_test=0 으로 해제하면 다시 전송된다
         start_off = len(collect)
         p2.goto(site + "?internal_test=0", wait_until="load")
+        p2.mouse.wheel(0, 600)          # GA 스크립트는 첫 상호작용에 로드된다
         p2.wait_for_timeout(4000)
         off_hits = len(collect) - start_off
         # (c) 같은 상품 카드를 1.2초 안에 두 번 누르면 1건만 기록
