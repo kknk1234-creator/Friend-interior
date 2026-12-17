@@ -1,7 +1,7 @@
 {
  "base": "http://127.0.0.1:8088/index.html",
- "passed": 21,
- "total": 21,
+ "passed": 23,
+ "total": 23,
  "results": [
   {
    "test": "T1 간편견적 계산·문구 생성",
@@ -89,47 +89,61 @@
    "detail": true
   },
   {
-   "test": "T6 시공사례 탭 합계 = 카드 수",
+   "test": "T6 index 대표 18건 + 분야 합계 167",
    "ok": true,
    "detail": {
-    "tabs": [
+    "idx": 18,
+    "sum": 167,
+    "navs": [
      {
-      "f": "interior",
+      "href": "cases.html",
+      "n": "167현장"
+     },
+     {
+      "href": "cases.html#g-interior",
       "n": "3현장"
      },
      {
-      "f": "wet",
+      "href": "cases.html#g-wet",
       "n": "78현장"
      },
      {
-      "f": "dry",
+      "href": "cases-4.html#g-dry",
       "n": "68현장"
      },
      {
-      "f": "combo",
+      "href": "cases-6.html#g-combo",
       "n": "2현장"
      },
      {
-      "f": "commercial",
+      "href": "cases-6.html#g-commercial",
       "n": "4현장"
      },
      {
-      "f": "etc",
+      "href": "cases-3.html#g-etc",
       "n": "12현장"
      }
-    ],
-    "total": 167
+    ]
    }
   },
   {
-   "test": "T6b 시공사례 분야 필터 개수",
+   "test": "T6a 전체 167현장 보기 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T6b 분야 링크 → 목록 페이지·앵커 연결",
    "ok": true,
    "detail": []
   },
   {
-   "test": "T6c 시공사례 스타일 필터",
+   "test": "T6c 시공사례 페이지네이션",
    "ok": true,
-   "detail": 104
+   "detail": {
+    "nxt": "cases-2.html",
+    "p1": 26,
+    "p2": 26
+   }
   },
   {
    "test": "T7 정찰가 카드 = 제품 데이터",
@@ -173,6 +187,20 @@
    "test": "T11 JS 런타임 오류 없음",
    "ok": true,
    "detail": []
+  },
+  {
+   "test": "T12 이미지 picture·치수·지연로딩·hero 우선",
+   "ok": true,
+   "detail": {
+    "total": 66,
+    "noDim": 0,
+    "noLazy": 0,
+    "inPicture": 66,
+    "hero": {
+     "fp": "high",
+     "src": "hero-800.webp"
+    }
+   }
   }
  ]
 }

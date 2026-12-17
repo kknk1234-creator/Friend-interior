@@ -197,36 +197,37 @@ def main():
         page.click("#smsX")
         page.wait_for_timeout(150)
 
-        # ---------- T6 시공사례 필터 ----------
+        # ---------- T6 시공사례 (index 대표 + 정적 목록 페이지) ----------
         try:
-            tabs = page.eval_on_selector_all(".wf-tab", "els => els.map(e => ({f:e.dataset.f, n:(e.querySelector('.wf-s')||{}).textContent||''}))")
-            tabs = [t for t in tabs if t["f"] != "all"]
-            total_cases = page.eval_on_selector_all(".case", "els => els.length")
-            parsed = []
-            for t in tabs:
-                digits = "".join(ch for ch in t["n"] if ch.isdigit())
-                parsed.append(int(digits) if digits else 0)
-            check("T6 시공사례 탭 합계 = 카드 수", sum(parsed) == total_cases, {"tabs": tabs, "total": total_cases})
-            mism = []
-            for t in tabs:
-                page.click(f'.wf-tab[data-f="{t["f"]}"]')
-                page.wait_for_timeout(120)
-                vis = page.eval_on_selector_all(".case", "els => els.filter(e => !e.hidden && e.offsetParent !== null).length")
-                digits = "".join(ch for ch in t["n"] if ch.isdigit())
-                exp = int(digits) if digits else 0
-                if vis != exp:
-                    mism.append({"f": t["f"], "vis": vis, "exp": exp})
-            check("T6b 시공사례 분야 필터 개수", not mism, mism)
-            page.click('.wf-tab[data-f="all"]')
-            page.wait_for_timeout(100)
-            # 스타일 필터
-            page.click('.ws-tab[data-s="dark"]')
-            page.wait_for_timeout(120)
-            vis = page.eval_on_selector_all(".case", "els => els.filter(e => !e.hidden).length")
-            check("T6c 시공사례 스타일 필터", 0 < vis < total_cases, vis)
-            page.click('.ws-tab[data-s="all"]')
+            root = BASE.rsplit("/", 1)[0]
+            idx_cases = page.eval_on_selector_all(".case", "els => els.length")
+            navs = page.eval_on_selector_all("a.wf-tab", "els => els.map(e => ({href: e.getAttribute('href'), n:(e.querySelector('.wf-s')||{}).textContent||''}))")
+            nums = []
+            for n in navs[1:]:
+                d = "".join(ch for ch in n["n"] if ch.isdigit())
+                nums.append(int(d) if d else 0)
+            check("T6 index 대표 18건 + 분야 합계 167", idx_cases == 18 and sum(nums) == 167, {"idx": idx_cases, "sum": sum(nums), "navs": navs})
+            check("T6a 전체 167현장 보기 링크", page.eval_on_selector_all('a[href="cases.html"]', "els => els.length") >= 2, "")
+            bad = []
+            for n in navs[1:]:
+                target, _, anchor = n["href"].partition("#")
+                page.goto(root + "/" + target, wait_until="load")
+                found = page.evaluate(f"!!document.getElementById('{anchor}')") if anchor else True
+                cnt = page.eval_on_selector_all(".case", "els => els.length")
+                if not found or cnt < 10:
+                    bad.append({"href": n["href"], "anchor": found, "cases": cnt})
+            check("T6b 분야 링크 → 목록 페이지·앵커 연결", not bad, bad)
+            page.goto(root + "/cases.html", wait_until="load")
+            p1 = page.eval_on_selector_all(".case", "els => els.length")
+            nxt = page.get_attribute('.pager a.pager-nav:not(.pager-off):last-child', "href")
+            page.click('.pager a.pager-nav:not(.pager-off):last-child')
+            page.wait_for_timeout(300)
+            p2 = page.eval_on_selector_all(".case", "els => els.length")
+            check("T6c 시공사례 페이지네이션", nxt == "cases-2.html" and p1 > 0 and p2 > 0, {"nxt": nxt, "p1": p1, "p2": p2})
+            page.goto(BASE, wait_until="load")
+            page.wait_for_timeout(400)
         except Exception as e:
-            check("T6 시공사례 필터", False, repr(e))
+            check("T6 시공사례 분리·링크", False, repr(e))
 
         # ---------- T7 상품 정찰가 ----------
         try:
@@ -278,6 +279,24 @@ def main():
         # ---------- T10 외부 요청 ----------
         check("T10 외부 도메인 요청 없음", len(external) == 0, external[:5])
         check("T11 JS 런타임 오류 없음", len(console_errors) == 0, console_errors[:3])
+
+        # ---------- T12 이미지 반응형·치수 ----------
+        try:
+            stats = page.evaluate("""() => {
+                const imgs = [...document.images].filter(i => i.id !== 'lbImg' && i.id !== 'pdtImg');
+                return {
+                    total: imgs.length,
+                    noDim: imgs.filter(i => !i.getAttribute('width') || !i.getAttribute('height')).length,
+                    noLazy: imgs.filter(i => !i.getAttribute('loading') && !i.getAttribute('fetchpriority')).length,
+                    inPicture: imgs.filter(i => i.closest('picture')).length,
+                    hero: (() => { const h = document.querySelector('.frame img'); return h ? {fp: h.getAttribute('fetchpriority'), src: (h.currentSrc||'').split('/').slice(-1)[0]} : null; })()
+                };
+            }""")
+            ok = stats["noDim"] == 0 and stats["noLazy"] == 0 and stats["inPicture"] == stats["total"] \
+                and stats["hero"] and stats["hero"]["fp"] == "high"
+            check("T12 이미지 picture·치수·지연로딩·hero 우선", ok, stats)
+        except Exception as e:
+            check("T12 이미지 picture·치수·지연로딩·hero 우선", False, repr(e))
 
         browser.close()
 
