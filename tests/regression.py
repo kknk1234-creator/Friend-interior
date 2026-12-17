@@ -377,7 +377,13 @@ def main():
             check("T14 SEO 정적 페이지", False, repr(e))
 
         # ---------- T10 외부 요청 ----------
-        check("T10 외부 도메인 요청 없음", len(external) == 0, external[:5])
+        # GA4(측정 ID 설정됨)만 허용. 그 밖의 외부 CDN·폰트·스크립트는 계속 금지.
+        GA_HOSTS = ("https://www.googletagmanager.com/", "https://www.google-analytics.com/",
+                    "https://analytics.google.com/")
+        other = [u for u in external if not u.startswith(GA_HOSTS)]
+        check("T10 외부 도메인 요청 없음(GA4 제외)", len(other) == 0, other[:5])
+        ga_tag = [u for u in external if u.startswith("https://www.googletagmanager.com/gtag/js")]
+        check("T10a GA4 태그 로드", bool(ga_tag), ga_tag[:2])
         check("T11 JS 런타임 오류 없음", len(console_errors) == 0, console_errors[:3])
 
         # ---------- T12 이미지 반응형·치수 ----------

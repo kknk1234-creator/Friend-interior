@@ -1,7 +1,7 @@
 {
- "base": "https://kknk1234-creator.github.io/Friend-interior/index.html",
- "passed": 34,
- "total": 34,
+ "base": "http://127.0.0.1:8088/index.html",
+ "passed": 35,
+ "total": 35,
  "results": [
   {
    "test": "T1 간편견적 계산·문구 생성",
@@ -54,7 +54,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": ""
+    "cookies": "_ga=GA1.1.479673029.1797498062; _ga_36G6ML7SM8=GS2.1.s1797498062$o1$g0$t1797498066$j56$l0$h0"
    }
   },
   {
@@ -183,7 +183,12 @@
    "ok": true,
    "detail": {
     "names": [
-     "fi_page_view"
+     null,
+     null,
+     "fi_page_view",
+     null,
+     "gtm.dom",
+     "gtm.load"
     ],
     "campaign": {
      "utm_source": "naver",
@@ -196,6 +201,8 @@
    "ok": true,
    "detail": [
     "fi_page_view",
+    "gtm.dom",
+    "gtm.load",
     "select_item"
    ]
   },
@@ -204,6 +211,8 @@
    "ok": true,
    "detail": [
     "fi_page_view",
+    "gtm.dom",
+    "gtm.load",
     "select_item",
     "begin_quote"
    ]
@@ -221,14 +230,15 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-17T08:51:51.242Z",
+    "event_time": "2026-12-17T09:01:18.069Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
     },
     "method": "tel",
     "section": "unknown",
-    "page_path": "/Friend-interior/cases.html"
+    "page_path": "/cases.html",
+    "gtm.uniqueEventId": 16
    }
   },
   {
@@ -236,9 +246,11 @@
    "ok": true,
    "detail": {
     "names": [
-     "fi_page_view",
      "select_item",
      "begin_quote",
+     "gtm.formInteract",
+     "gtm.formInteract",
+     "gtm.formSubmit",
      "quote_complete"
     ],
     "leak": false
@@ -281,9 +293,17 @@
    "detail": 11
   },
   {
-   "test": "T10 외부 도메인 요청 없음",
+   "test": "T10 외부 도메인 요청 없음(GA4 제외)",
    "ok": true,
    "detail": []
+  },
+  {
+   "test": "T10a GA4 태그 로드",
+   "ok": true,
+   "detail": [
+    "https://www.googletagmanager.com/gtag/js?id=G-36G6ML7SM8",
+    "https://www.googletagmanager.com/gtag/js?id=G-36G6ML7SM8"
+   ]
   },
   {
    "test": "T11 JS 런타임 오류 없음",
