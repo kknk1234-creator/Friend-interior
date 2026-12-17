@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+"""프렌드인테리어 홈페이지 회귀 테스트 (단계별 커밋 전 실행).
+
+사용: python3 tests/regression.py [BASE_URL]
+결과: JSON + 사람이 읽는 요약을 stdout 출력. 실패가 있으면 exit code 1.
+검사 항목: 견적 계산(간편 견적·제품 주문·B2B 카트), tel:, sms:, 복사, 시공사례 필터,
+          상품 정찰가 일치, 모바일 레이아웃, 개인정보 표기, 외부 요청 없음.
+"""
+import json
+import os
+import sys
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+# 컨테이너에 없는 시스템 라이브러리를 작업용으로 추출해 둔 경로 (chromium 실행용)
+_LIBS = "/workspace/.cache/browserlibs/root/usr/lib/x86_64-linux-gnu"
+if os.path.isdir(_LIBS):
+    os.environ["LD_LIBRARY_PATH"] = _LIBS + ":" + os.environ.get("LD_LIBRARY_PATH", "")
+
+from playwright.sync_api import sync_playwright
+
+ARG = sys.argv[1] if len(sys.argv) > 1 else "local"
+PHONE = "010-3980-7566"
+results = []
+
+
+class GzipHandler(SimpleHTTPRequestHandler):
+    """GitHub Pages 와 같이 텍스트 자산을 gzip 으로 내려주는 로컬 서버."""
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".webp": "image/webp", ".js": "text/javascript"}
+
+    def send_head(self):
+        path = self.translate_path(self.path)
+        ctype = self.guess_type(path)
+        wants_gzip = "gzip" in (self.headers.get("Accept-Encoding") or "")
+        if wants_gzip and ctype.startswith(("text/", "application/javascript", "application/json", "image/svg")):
+            try:
+                raw = open(path, "rb").read()
+            except OSError:
+                return super().send_head()
+            import gzip
+            body = gzip.compress(raw, 9)
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Encoding", "gzip")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            import io
+            return io.BytesIO(body)
+        return super().send_head()
+
+    def log_message(self, *a):
+        pass
+
+
+def start_server(root, port=8088):
+    handler = partial(GzipHandler, directory=root)
+    srv = ThreadingHTTPServer(("127.0.0.1", port), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
+if ARG == "local":
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    start_server(ROOT)
+    BASE = "http://127.0.0.1:8088/index.html"
+else:
+    BASE = ARG
+
+
+def check(name, ok, detail=""):
+    results.append({"test": name, "ok": bool(ok), "detail": detail})
+    print(("PASS " if ok else "FAIL ") + name + ("  " + str(detail) if detail and not ok else ""))
+
+
+def main():
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2,
+                                is_mobile=True, has_touch=True, locale="ko-KR")
+        external = []
+        page.on("request", lambda r: external.append(r.url) if not r.url.startswith(("http://127.0.0.1", "data:", "blob:")) else None)
+        console_errors = []
+        page.on("pageerror", lambda e: console_errors.append(str(e)))
+        page.goto(BASE, wait_until="load")
+        page.wait_for_timeout(600)
+
+        # ---------- T1 간편 견적 ----------
+        try:
+            page.select_option  # noqa
+            page.click('.pick-row[data-g="sym"] .po[data-v="tileall"]')
+            page.wait_for_timeout(150)
+            t = page.inner_text("#pkT")
+            ticket = page.inner_text("#pkTicket")
+            ok = "포세린" in t and "욕실 수 : 1칸" in ticket and "지금 상태" in ticket
+            check("T1 간편견적 계산·문구 생성", ok, {"추천": t, "ticket": ticket[:80]})
+
+            page.click('.pick-row[data-g="room"] .po[data-v="2"]')
+            page.wait_for_timeout(150)
+            ticket2 = page.inner_text("#pkTicket")
+            check("T1b 간편견적 욕실 수 반영", "2칸" in ticket2, ticket2[:80])
+
+            page.click("#pkCopy")
+            page.wait_for_timeout(250)
+            label = page.inner_text("#pkCopy")
+            check("T1c 상담문구 복사 버튼 동작", "복사" in label, label)
+        except Exception as e:
+            check("T1 간편견적 계산·문구 생성", False, repr(e))
+
+        # ---------- T2 제품 주문 모달 ----------
+        try:
+            page.eval_on_selector("#pdt", "el => el.scrollIntoView()")
+            page.evaluate("document.getElementById('pdt').classList.remove('open')")
+            page.click('.pv[data-pid="vigo-vc1500"]')
+            page.wait_for_timeout(250)
+            data = page.evaluate("JSON.parse(document.getElementById('pdtData').textContent)")
+            v1, v2 = data["vigo-vc1500"]["v1"], data["vigo-vc1500"]["v2"]
+            name = page.inner_text("#pdtName")
+            total1 = page.inner_text("#pdtTotal")
+            page.click("#pdtPlus")
+            page.click("#pdtPlus")
+            page.wait_for_timeout(150)
+            total3 = page.inner_text("#pdtTotal")
+            page.click('.pdt-opt[data-opt="2"]')
+            page.wait_for_timeout(150)
+            total_mat = page.inner_text("#pdtTotal")
+            ok = (total1.replace(",", "") == f"{v1}원" and total3.replace(",", "") == f"{v1*3}원"
+                  and total_mat.replace(",", "") == f"{v2*3}원")
+            check("T2 제품 견적 계산(수량·옵션)", ok, {"v1": v1, "v2": v2, "t1": total1, "t3": total3, "tm": total_mat, "name": name})
+
+            # 필수값 검증
+            page.click("#pdtOpenForm")
+            page.wait_for_timeout(200)
+            page.click(".pdt-submit")
+            page.wait_for_timeout(150)
+            err = page.is_visible("#pdtErr")
+            check("T2b 주문서 필수값 검증", err, "")
+
+            page.fill("#pdtWho", "테스트")
+            page.fill("#pdtTel", "010-0000-0000")
+            page.click(".pdt-submit")
+            page.wait_for_timeout(250)
+            done = page.is_visible("#pdtDone")
+            ticket = page.inner_text("#pdtTicket")
+            href = page.get_attribute("#pdtSms", "href")
+            ok = done and PHONE in href and href.startswith("sms:") and "010-0000-0000" in ticket
+            check("T2c 주문서 생성·문자 링크", ok, {"done": done, "href": (href or "")[:60]})
+            # 개인정보가 URL/스토리지에 남지 않는지
+            leak = page.evaluate("""() => ({
+                search: location.search,
+                hash: location.hash,
+                ls: JSON.stringify(Object.entries(localStorage)),
+                ss: JSON.stringify(Object.entries(sessionStorage)),
+                cookies: document.cookie
+            })""")
+            ok = ("010-0000-0000" not in json.dumps(leak, ensure_ascii=False))
+            check("T2d 개인정보 URL·스토리지 잔존 없음", ok, leak)
+            page.click("#pdtClose")
+            page.wait_for_timeout(150)
+        except Exception as e:
+            check("T2 제품 견적 계산(수량·옵션)", False, repr(e))
+
+        # ---------- T3 B2B 자재 카트 ----------
+        try:
+            page.eval_on_selector("#bcList", "el => el.scrollIntoView()")
+            page.click('#bcList .bc-item:nth-child(1) button[data-d="1"]')
+            page.click('#bcList .bc-item:nth-child(1) button[data-d="1"]')
+            page.wait_for_timeout(200)
+            total = page.inner_text("#bcTotal")
+            ticket = page.inner_text("#bcTicket")
+            ok = total.replace(",", "").replace("원", "") == "340000" and "VAT" in ticket
+            check("T3 B2B 카트 합계·견적 문구", ok, {"total": total, "ticket": ticket[:80]})
+            page.fill("#bcCo", "테스트업체")
+            page.fill("#bcTel", "010-1111-2222")
+            page.wait_for_timeout(150)
+            href = page.get_attribute("#bcSms", "href")
+            check("T3b B2B 문자 링크", href and href.startswith("sms:") and "body=" in href, (href or "")[:60])
+            page.click("#bcReset")
+            page.wait_for_timeout(150)
+            check("T3c 카트 비우기", page.inner_text("#bcTotal").replace(",", "") in ("0원",), page.inner_text("#bcTotal"))
+        except Exception as e:
+            check("T3 B2B 카트 합계·견적 문구", False, repr(e))
+
+        # ---------- T4 tel: ----------
+        tels = page.eval_on_selector_all('a[href^="tel:"]', "els => els.map(e => e.getAttribute('href'))")
+        bad = [h for h in tels if h.replace("tel:", "").replace("-", "") != PHONE.replace("-", "")]
+        check("T4 tel: 링크 전화번호 일치", len(tels) >= 5 and not bad, {"count": len(tels), "bad": bad})
+
+        # ---------- T5 sms: ----------
+        page.eval_on_selector("body", "el => window.scrollTo(0,0)")
+        page.click(".js-sms")
+        page.wait_for_timeout(300)
+        sheet_open = page.evaluate("document.getElementById('smsSheet').classList.contains('open')")
+        sheet_txt = page.inner_text("#smsSheet")
+        check("T5 문자 안내 시트", sheet_open and PHONE in sheet_txt, sheet_open)
+        page.click("#smsX")
+        page.wait_for_timeout(150)
+
+        # ---------- T6 시공사례 필터 ----------
+        try:
+            tabs = page.eval_on_selector_all(".wf-tab", "els => els.map(e => ({f:e.dataset.f, n:(e.querySelector('.wf-s')||{}).textContent||''}))")
+            tabs = [t for t in tabs if t["f"] != "all"]
+            total_cases = page.eval_on_selector_all(".case", "els => els.length")
+            parsed = []
+            for t in tabs:
+                digits = "".join(ch for ch in t["n"] if ch.isdigit())
+                parsed.append(int(digits) if digits else 0)
+            check("T6 시공사례 탭 합계 = 카드 수", sum(parsed) == total_cases, {"tabs": tabs, "total": total_cases})
+            mism = []
+            for t in tabs:
+                page.click(f'.wf-tab[data-f="{t["f"]}"]')
+                page.wait_for_timeout(120)
+                vis = page.eval_on_selector_all(".case", "els => els.filter(e => !e.hidden && e.offsetParent !== null).length")
+                digits = "".join(ch for ch in t["n"] if ch.isdigit())
+                exp = int(digits) if digits else 0
+                if vis != exp:
+                    mism.append({"f": t["f"], "vis": vis, "exp": exp})
+            check("T6b 시공사례 분야 필터 개수", not mism, mism)
+            page.click('.wf-tab[data-f="all"]')
+            page.wait_for_timeout(100)
+            # 스타일 필터
+            page.click('.ws-tab[data-s="dark"]')
+            page.wait_for_timeout(120)
+            vis = page.eval_on_selector_all(".case", "els => els.filter(e => !e.hidden).length")
+            check("T6c 시공사례 스타일 필터", 0 < vis < total_cases, vis)
+            page.click('.ws-tab[data-s="all"]')
+        except Exception as e:
+            check("T6 시공사례 필터", False, repr(e))
+
+        # ---------- T7 상품 정찰가 ----------
+        try:
+            data = page.evaluate("JSON.parse(document.getElementById('pdtData').textContent)")
+            cards = page.eval_on_selector_all(".pv", """els => els.map(e => ({
+                pid: e.dataset.pid, v: e.querySelector('.pv-v').textContent, m: e.querySelector('.pv-m').textContent}))""")
+            bad = []
+            for c in cards:
+                d = data.get(c["pid"])
+                if not d:
+                    bad.append({"pid": c["pid"], "why": "no data"})
+                    continue
+                v = int("".join(ch for ch in c["v"] if ch.isdigit()))
+                m = int("".join(ch for ch in c["m"] if ch.isdigit()))
+                if v != d["v1"] or m != d["v2"]:
+                    bad.append({"pid": c["pid"], "card": (v, m), "json": (d["v1"], d["v2"])})
+            check("T7 정찰가 카드 = 제품 데이터", len(cards) == 19 and not bad, {"cards": len(cards), "bad": bad})
+        except Exception as e:
+            check("T7 정찰가 카드 = 제품 데이터", False, repr(e))
+
+        # ---------- T8 모바일 레이아웃 ----------
+        try:
+            page.evaluate("window.scrollTo(0,0)")
+            page.wait_for_timeout(150)
+            metrics = page.evaluate("""() => ({
+                sw: document.documentElement.scrollWidth,
+                cw: document.documentElement.clientWidth,
+                h1: !!document.querySelector('h1'),
+                h1w: document.querySelector('h1').getBoundingClientRect().width,
+                bar: (() => { const b = document.querySelector('.bar'); const r = b.getBoundingClientRect(); return {b: Math.round(r.bottom), h: Math.round(r.height)}; })(),
+                vh: window.innerHeight
+            })""")
+            ok = metrics["sw"] <= metrics["cw"] + 1 and metrics["h1"] and abs(metrics["bar"]["b"] - metrics["vh"]) < 3
+            check("T8 모바일 레이아웃(가로 넘침·하단바)", ok, metrics)
+        except Exception as e:
+            check("T8 모바일 레이아웃(가로 넘침·하단바)", False, repr(e))
+
+        # ---------- T9 개인정보 표기 ----------
+        try:
+            priv = page.evaluate("!!document.getElementById('privacy')")
+            txt = page.inner_text("#privacy")
+            ok = priv and "서버 전송 없음" in txt and "대표자" in txt
+            check("T9 개인정보 처리 안내 섹션", ok, txt[:60])
+            notices = page.eval_on_selector_all("a[href='#privacy']", "els => els.length")
+            check("T9b 입력 폼·푸터 안내 링크", notices >= 3, notices)
+        except Exception as e:
+            check("T9 개인정보 처리 안내 섹션", False, repr(e))
+
+        # ---------- T10 외부 요청 ----------
+        check("T10 외부 도메인 요청 없음", len(external) == 0, external[:5])
+        check("T11 JS 런타임 오류 없음", len(console_errors) == 0, console_errors[:3])
+
+        browser.close()
+
+    passed = sum(1 for r in results if r["ok"])
+    print(f"\n요약: {passed}/{len(results)} 통과")
+    json.dump({"base": BASE, "passed": passed, "total": len(results), "results": results},
+              open("tests/regression-result.json", "w"), ensure_ascii=False, indent=1)
+    sys.exit(0 if passed == len(results) else 1)
+
+
+main()
