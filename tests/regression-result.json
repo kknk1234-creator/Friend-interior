@@ -1,5 +1,5 @@
 {
- "base": "http://127.0.0.1:8088/index.html",
+ "base": "https://kknk1234-creator.github.io/Friend-interior/index.html",
  "passed": 34,
  "total": 34,
  "results": [
@@ -221,14 +221,14 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-17T08:48:58.299Z",
+    "event_time": "2026-12-17T08:51:51.242Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
     },
     "method": "tel",
     "section": "unknown",
-    "page_path": "/cases.html"
+    "page_path": "/Friend-interior/cases.html"
    }
   },
   {

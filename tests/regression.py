@@ -80,7 +80,8 @@ def main():
         page = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2,
                                 is_mobile=True, has_touch=True, locale="ko-KR")
         external = []
-        page.on("request", lambda r: external.append(r.url) if r.url.startswith(("http://", "https://")) and not r.url.startswith("http://127.0.0.1") else None)
+        same_origin = "/".join(BASE.split("/")[:3])
+        page.on("request", lambda r: external.append(r.url) if r.url.startswith(("http://", "https://")) and not r.url.startswith(same_origin) else None)
         console_errors = []
         page.on("pageerror", lambda e: console_errors.append(str(e)))
         page.goto(BASE, wait_until="load")
