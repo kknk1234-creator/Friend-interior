@@ -148,7 +148,8 @@
     if (e.key === 'ArrowLeft') show(idx - 1);
   });
 
-  // 문자 링크: 앱 화면에서 문자 앱이 열리지 않아도 번호와 문구를 볼 수 있게 안내 시트
+  // 문자 링크: 모바일 터치에서는 <a href="sms:010-3980-7566"> 기본 동작으로 문자 앱을 바로 연다.
+  // 데스크톱(비터치)에서는 sms: 앱이 없는 경우가 많아 번호·문구를 볼 수 있는 안내 시트를 띄운다.
   var sheet = document.getElementById('smsSheet');
   function openSheet() {
     sheet.classList.add('open');
@@ -158,10 +159,15 @@
     sheet.classList.remove('open');
     document.body.style.overflow = '';
   }
+  var TOUCH_MOBILE = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+    ('ontouchstart' in window && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent));
   var sheetTpl = sheet.querySelector('.sheet-tpl');
   var SHEET_TPL_DEFAULT = sheetTpl ? sheetTpl.innerHTML : '';
   document.querySelectorAll('.js-sms').forEach(function (a) {
-    a.addEventListener('click', function () {
+    a.addEventListener('click', function (e) {
+      var isSmsLink = a.getAttribute('href') && a.getAttribute('href').indexOf('sms:') === 0;
+      if (TOUCH_MOBILE && isSmsLink) return;  // 모바일: 문자 앱 직행 (기본 동작 유지)
+      if (isSmsLink) e.preventDefault();      // 데스크톱 폴백: 안내 시트
       // 버튼마다 다른 문자 양식(원스톱 케어 등)을 쓸 수 있게 한다.
       if (sheetTpl) {
         var tpl = a.getAttribute('data-sms-tpl');
@@ -276,7 +282,7 @@
 
     function summary(o) {
       var d = cur;
-      var optTxt = opt === 1 ? d.k1 + ' (' + d.inc + ')' : '자재만 부산 직배송 (배송비 0원)';
+      var optTxt = opt === 1 ? d.k1 + ' (' + d.inc + ')' : '자재만 매장 직접 수령 (직배송은 별도 유료·별도 견적)';
       var lines = [
         '[프렌드인테리어 주문 신청]',
         '· 제품 : ' + d.br + ' ' + d.nm,

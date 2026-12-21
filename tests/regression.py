@@ -193,15 +193,31 @@ def main():
         bad = [h for h in tels if h.replace("tel:", "").replace("-", "") != PHONE.replace("-", "")]
         check("T4 tel: 링크 전화번호 일치", len(tels) >= 5 and not bad, {"count": len(tels), "bad": bad})
 
-        # ---------- T5 sms: ----------
-        page.eval_on_selector("body", "el => window.scrollTo(0,0)")
-        page.click(".js-sms")
-        page.wait_for_timeout(300)
-        sheet_open = page.evaluate("document.getElementById('smsSheet').classList.contains('open')")
-        sheet_txt = page.inner_text("#smsSheet")
-        check("T5 문자 안내 시트", sheet_open and PHONE in sheet_txt, sheet_open)
-        page.click("#smsX")
-        page.wait_for_timeout(150)
+        # ---------- T5 sms: (모바일 직행 링크 + 데스크톱 폴백 시트) ----------
+        try:
+            page.eval_on_selector("body", "el => window.scrollTo(0,0)")
+            sms_links = page.eval_on_selector_all(
+                ".js-sms", "els => els.map(e => ({tag: e.tagName, href: e.getAttribute('href'), txt: (e.innerText||'').trim()}))")
+            ok_direct = (len(sms_links) >= 2 and all(x["tag"] == "A" and x["href"] == "sms:" + PHONE for x in sms_links)
+                         and any("사진 보내고 문자 상담" in x["txt"] for x in sms_links)
+                         and any(x["txt"] == "문자" for x in sms_links))
+            check("T5 문자 버튼 sms: 직행 링크(히어로·하단바)", ok_direct, sms_links[:5])
+            # 모바일 터치 환경에서는 클릭해도 복사 시트를 띄우지 않는다(sms: 기본 동작 유지)
+            sheet_open = page.evaluate("document.getElementById('smsSheet').classList.contains('open')")
+            check("T5a 모바일 문자 버튼은 안내 시트를 띄우지 않음", not sheet_open, sheet_open)
+            # 데스크톱(비터치) 폴백: 클릭하면 번호·문구를 볼 수 있는 안내 시트
+            dctx = browser.new_context(viewport={"width": 1280, "height": 900}, has_touch=False, locale="ko-KR")
+            dpage = dctx.new_page()
+            dpage.goto(BASE, wait_until="load")
+            dpage.wait_for_timeout(400)
+            dpage.click(".js-sms")
+            dpage.wait_for_timeout(250)
+            dopen = dpage.evaluate("document.getElementById('smsSheet').classList.contains('open')")
+            dtxt = dpage.inner_text("#smsSheet")
+            check("T5b 데스크톱 문자 안내 시트 폴백", dopen and PHONE in dtxt, dopen)
+            dctx.close()
+        except Exception as e:
+            check("T5 문자 버튼 sms: 직행 링크(히어로·하단바)", False, repr(e))
 
         # ---------- T6 시공사례 (index 대표 + 정적 목록 페이지) ----------
         try:
@@ -373,7 +389,7 @@ def main():
             page.wait_for_timeout(300)
             svc = page.eval_on_selector_all("#services a[href]", "els => els.map(e => e.getAttribute('href'))")
             h1 = page.inner_text("h1")
-            check("T14b index h1·서비스 안내 링크", "부산 욕실 리모델링" in h1 and len(svc) >= 5, {"h1": h1.replace("\n", " "), "svc": svc})
+            check("T14b index h1·서비스 안내 링크", "부산 인테리어" in h1 and len(svc) >= 5, {"h1": h1.replace("\n", " "), "svc": svc})
 
             sm = page.evaluate("fetch('sitemap.xml').then(r => r.text())")
             urls = sm.count("<loc>")
