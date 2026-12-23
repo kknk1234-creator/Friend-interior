@@ -224,7 +224,7 @@ HERO_HTML = '''  <!-- HERO -->
     </figure>
 
     <div class="hero-body">
-      <p class="rule">부산 인테리어 · 동래구 명장동 · 김해 · 양산 직영 시공</p>
+      <p class="rule">부산 인테리어 · 동래구 명장동 · 김해·양산</p>
       <h1>부산 인테리어,<br><em>600각 포세린</em> 타일</h1>
       <p class="lead">좌동 42평 올수리부터 욕실 한 칸까지, 대표가 직접 시공합니다.</p>
 
