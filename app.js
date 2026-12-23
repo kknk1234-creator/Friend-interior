@@ -91,14 +91,49 @@
     b.addEventListener('click', function () { setPrice(b.getAttribute('data-p')); });
   });
 
+  // 시공 사진 갤러리 필터 (전체 / 인테리어 / 600각 포세린 / 습식 타일 / 상가·카페)
+  var gBtns = Array.prototype.slice.call(document.querySelectorAll('.gf-b'));
+  var gTiles = Array.prototype.slice.call(document.querySelectorAll('.ph'));
+  var gNote = document.getElementById('gfNote');
+  if (gBtns.length && gTiles.length) {
+    var gSet = function (g) {
+      gBtns.forEach(function (b) {
+        var on = b.getAttribute('data-g') === g;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var shown = 0;
+      gTiles.forEach(function (t) {
+        var cats = (t.getAttribute('data-cat') || '').split(' ');
+        var show = g === 'all' || cats.indexOf(g) > -1;
+        t.hidden = !show;
+        if (show) shown++;
+      });
+      if (gNote) gNote.textContent = shown + '장';
+    };
+    gBtns.forEach(function (b) {
+      b.addEventListener('click', function () { gSet(b.getAttribute('data-g')); });
+    });
+    gSet('all');
+  }
+
   // lightbox
-  var shots = Array.prototype.slice.call(document.querySelectorAll('[data-full]'));
+  var allShots = Array.prototype.slice.call(document.querySelectorAll('[data-full]'));
+  var shots = allShots;
   var lb = document.getElementById('lb');
   var lbImg = document.getElementById('lbImg');
   var lbCap = document.getElementById('lbCap');
   var lbCount = document.getElementById('lbCount');
   var idx = 0;
 
+  function visibleShots() {
+    var vis = allShots.filter(function (el) {
+      if (el.hidden) return false;
+      if (el.closest && el.closest('[hidden]')) return false;
+      return true;
+    });
+    return vis.length ? vis : allShots;
+  }
   function show(i) {
     if (!shots.length) return;
     idx = (i + shots.length) % shots.length;
@@ -109,7 +144,9 @@
     lbCount.textContent = ('0' + (idx + 1)).slice(-2) + ' / ' + ('0' + shots.length).slice(-2);
   }
   function open(i) {
-    show(i);
+    shots = visibleShots();
+    var j = shots.indexOf(allShots[i]);
+    show(j < 0 ? 0 : j);
     lb.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -117,7 +154,7 @@
     lb.classList.remove('open');
     document.body.style.overflow = '';
   }
-  shots.forEach(function (el, i) {
+  allShots.forEach(function (el, i) {
     el.addEventListener('click', function () { open(i); });
     el.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }

@@ -219,16 +219,28 @@ def main():
         except Exception as e:
             check("T5 문자 버튼 sms: 직행 링크(히어로·하단바)", False, repr(e))
 
-        # ---------- T6 시공사례 (index 대표 + 정적 목록 페이지) ----------
+        # ---------- T6 시공사례 (index 사진 갤러리 + 정적 목록 페이지) ----------
         try:
             root = BASE.rsplit("/", 1)[0]
-            idx_cases = page.eval_on_selector_all(".case", "els => els.length")
+            # 2026-12-23 개편: index 는 필터형 시공 사진 갤러리(.ph)와 분야별 전체 목록 링크(.wf-tab)
+            tiles = page.eval_on_selector_all(".ph", "els => els.length")
+            catcount = page.evaluate("""() => {
+                const out = {};
+                document.querySelectorAll('.gf-b').forEach(b => {
+                    b.click();
+                    out[b.getAttribute('data-g')] = [...document.querySelectorAll('.ph')].filter(t => !t.hidden).length;
+                });
+                const all = document.querySelector('.gf-b[data-g="all"]'); if (all) all.click();
+                return out;
+            }""")
             navs = page.eval_on_selector_all("a.wf-tab", "els => els.map(e => ({href: e.getAttribute('href'), n:(e.querySelector('.wf-s')||{}).textContent||''}))")
             nums = []
             for n in navs[1:]:
                 d = "".join(ch for ch in n["n"] if ch.isdigit())
                 nums.append(int(d) if d else 0)
-            check("T6 index 대표 18건 + 분야 합계 167", idx_cases == 18 and sum(nums) == 167, {"idx": idx_cases, "sum": sum(nums), "navs": navs})
+            ok = (tiles >= 60 and sum(nums) == 167 and all(catcount.get(k, 0) > 0 for k in ("all", "interior", "porcelain", "wet", "commercial"))
+                  and catcount.get("interior", 0) >= 10 and catcount.get("porcelain", 0) >= 10 and catcount.get("all") == tiles)
+            check("T6 index 시공 사진 갤러리 필터 + 분야 합계 167", ok, {"tiles": tiles, "cats": catcount, "sum": sum(nums), "navs": navs})
             check("T6a 전체 167현장 보기 링크", page.eval_on_selector_all('a[href="cases.html"]', "els => els.length") >= 2, "")
             bad = []
             for n in navs[1:]:
@@ -393,7 +405,7 @@ def main():
 
             sm = page.evaluate("fetch('sitemap.xml').then(r => r.text())")
             urls = sm.count("<loc>")
-            check("T14c sitemap 11개 URL", urls == 11 and "price.html" in sm and "cases-6.html" in sm, urls)
+            check("T14c sitemap URL(12개: busan-apartment 포함)", urls == 12 and "price.html" in sm and "cases-6.html" in sm and "busan-apartment.html" in sm, urls)
         except Exception as e:
             check("T14 SEO 정적 페이지", False, repr(e))
 
@@ -424,6 +436,29 @@ def main():
             check("T12 이미지 picture·치수·지연로딩·hero 우선", ok, stats)
         except Exception as e:
             check("T12 이미지 picture·치수·지연로딩·hero 우선", False, repr(e))
+
+        # ---------- T15 사진 우선 히어로 + 접힘 위 상담 버튼 ----------
+        try:
+            page.goto(BASE, wait_until="load")
+            page.wait_for_timeout(500)
+            hero = page.evaluate("""() => {
+                const f = document.querySelector('.hero-frame img');
+                const cta = document.querySelector('.hero .cta-pair');
+                const price = document.querySelector('.hero .price-line');
+                const h1 = (document.querySelector('h1') || {}).innerText || '';
+                const bar = document.querySelector('.bar').getBoundingClientRect();
+                const cr = cta ? cta.getBoundingClientRect() : null;
+                const pr = price ? price.getBoundingClientRect() : null;
+                return {src:(f && f.currentSrc || '').split('/').pop(), h1,
+                        ctaBottom: cr ? Math.round(cr.bottom) : 9999,
+                        priceTop: pr ? Math.round(pr.top) : -1, barTop: Math.round(bar.top),
+                        firstTile: (document.querySelector('.ph figcaption') || {}).textContent || ''};
+            }""")
+            ok = ("s6-1" in hero["src"] and "600각 포세린" in hero["h1"] and hero["priceTop"] > 0
+                  and hero["ctaBottom"] <= hero["barTop"] and "좌동 42평" in hero["firstTile"])
+            check("T15 사진 우선 히어로·접힘 위 전화/문자/정찰가", ok, hero)
+        except Exception as e:
+            check("T15 사진 우선 히어로·접힘 위 전화/문자/정찰가", False, repr(e))
 
         browser.close()
 
