@@ -405,7 +405,7 @@ def main():
 
             sm = page.evaluate("fetch('sitemap.xml').then(r => r.text())")
             urls = sm.count("<loc>")
-            check("T14c sitemap URL(13개: leak-repair 포함)", urls == 13 and "price.html" in sm and "cases-6.html" in sm and "busan-apartment.html" in sm and "leak-repair.html" in sm, urls)
+            check("T14c sitemap URL(14개: leak-repair·contract-checklist 포함)", urls == 14 and "price.html" in sm and "cases-6.html" in sm and "busan-apartment.html" in sm and "leak-repair.html" in sm and "contract-checklist.html" in sm, urls)
         except Exception as e:
             check("T14 SEO 정적 페이지", False, repr(e))
 
