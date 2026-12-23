@@ -1,0 +1,78 @@
+{
+ "base": "http://127.0.0.1:8088/",
+ "pages": {
+  "index.html:m": {
+   "imgs": 115,
+   "broken": [],
+   "sw": 390,
+   "cw": 390,
+   "h": 35163,
+   "tiles": 110,
+   "cases": 0,
+   "status": 200,
+   "js_errors": [],
+   "ok": true
+  },
+  "cases.html:m": {
+   "imgs": 174,
+   "broken": [],
+   "sw": 390,
+   "cw": 390,
+   "h": 29787,
+   "tiles": 0,
+   "cases": 30,
+   "status": 200,
+   "js_errors": [],
+   "ok": true
+  },
+  "leak-repair.html:m": {
+   "imgs": 12,
+   "broken": [],
+   "sw": 390,
+   "cw": 390,
+   "h": 9818,
+   "tiles": 0,
+   "cases": 0,
+   "status": 200,
+   "js_errors": [],
+   "ok": true
+  },
+  "index.html:pc": {
+   "imgs": 115,
+   "broken": [],
+   "sw": 1440,
+   "cw": 1440,
+   "h": 32180,
+   "tiles": 110,
+   "cases": 0,
+   "status": 200,
+   "js_errors": [],
+   "ok": true
+  },
+  "cases.html:pc": {
+   "imgs": 174,
+   "broken": [],
+   "sw": 1440,
+   "cw": 1440,
+   "h": 16474,
+   "tiles": 0,
+   "cases": 30,
+   "status": 200,
+   "js_errors": [],
+   "ok": true
+  },
+  "leak-repair.html:pc": {
+   "imgs": 12,
+   "broken": [],
+   "sw": 1440,
+   "cw": 1440,
+   "h": 9343,
+   "tiles": 0,
+   "cases": 0,
+   "status": 200,
+   "js_errors": [],
+   "ok": true
+  }
+ },
+ "ok": true
+}
