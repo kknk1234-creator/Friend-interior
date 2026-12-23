@@ -238,10 +238,10 @@ def main():
             for n in navs[1:]:
                 d = "".join(ch for ch in n["n"] if ch.isdigit())
                 nums.append(int(d) if d else 0)
-            ok = (tiles >= 60 and sum(nums) == 167 and all(catcount.get(k, 0) > 0 for k in ("all", "interior", "porcelain", "wet", "commercial"))
+            ok = (tiles >= 60 and sum(nums) == 169 and all(catcount.get(k, 0) > 0 for k in ("all", "interior", "porcelain", "wet", "commercial"))
                   and catcount.get("interior", 0) >= 10 and catcount.get("porcelain", 0) >= 10 and catcount.get("all") == tiles)
-            check("T6 index 시공 사진 갤러리 필터 + 분야 합계 167", ok, {"tiles": tiles, "cats": catcount, "sum": sum(nums), "navs": navs})
-            check("T6a 전체 167현장 보기 링크", page.eval_on_selector_all('a[href="cases.html"]', "els => els.length") >= 2, "")
+            check("T6 index 시공 사진 갤러리 필터 + 분야 합계 169", ok, {"tiles": tiles, "cats": catcount, "sum": sum(nums), "navs": navs})
+            check("T6a 전체 169현장 보기 링크", page.eval_on_selector_all('a[href="cases.html"]', "els => els.length") >= 2, "")
             bad = []
             for n in navs[1:]:
                 target, _, anchor = n["href"].partition("#")
@@ -405,7 +405,7 @@ def main():
 
             sm = page.evaluate("fetch('sitemap.xml').then(r => r.text())")
             urls = sm.count("<loc>")
-            check("T14c sitemap URL(12개: busan-apartment 포함)", urls == 12 and "price.html" in sm and "cases-6.html" in sm and "busan-apartment.html" in sm, urls)
+            check("T14c sitemap URL(13개: leak-repair 포함)", urls == 13 and "price.html" in sm and "cases-6.html" in sm and "busan-apartment.html" in sm and "leak-repair.html" in sm, urls)
         except Exception as e:
             check("T14 SEO 정적 페이지", False, repr(e))
 
@@ -455,10 +455,53 @@ def main():
                         firstTile: (document.querySelector('.ph figcaption') || {}).textContent || ''};
             }""")
             ok = ("s6-1" in hero["src"] and "600각 포세린" in hero["h1"] and hero["priceTop"] > 0
-                  and hero["ctaBottom"] <= hero["barTop"] and "좌동 42평" in hero["firstTile"])
+                  and hero["ctaBottom"] <= hero["barTop"] and "대연동" in hero["firstTile"])
             check("T15 사진 우선 히어로·접힘 위 전화/문자/정찰가", ok, hero)
         except Exception as e:
             check("T15 사진 우선 히어로·접힘 위 전화/문자/정찰가", False, repr(e))
+
+        # ---------- T16 누수·배관 복구 분리 및 신규 사진 검증 ----------
+        try:
+            root = BASE.rsplit("/", 1)[0]
+            page.goto(BASE, wait_until="load")
+            page.wait_for_timeout(500)
+            sep = page.evaluate("""() => {
+                const tiles = [...document.querySelectorAll('.ph')];
+                return {
+                    tiles: tiles.length,
+                    leakInGallery: tiles.filter(t => (t.getAttribute('data-full')||'').includes('lk-')).length,
+                    leakInCats: tiles.filter(t => (t.getAttribute('data-cat')||'').includes('leak')).length,
+                    dyFirst: (tiles[0] && tiles[0].getAttribute('data-full')) || '',
+                    dyFirstCap: (tiles[0] && tiles[0].querySelector('figcaption').textContent) || '',
+                    shShown: (() => { document.querySelector('.gf-b[data-g="porcelain"]').click();
+                        const n = tiles.filter(t => !t.hidden && (t.getAttribute('data-full')||'').includes('sh-b03')).length;
+                        document.querySelector('.gf-b[data-g="all"]').click(); return n; })(),
+                    excluded: tiles.filter(t => /dy-b04-11|dy-b04-14|dy-b05-03|dy-b05-05|dy-b05-15|b02-05|b05-06|b05-12/.test(t.getAttribute('data-full')||'')).length
+                };
+            }""")
+            ok = (sep["tiles"] == 110 and sep["leakInGallery"] == 0 and sep["leakInCats"] == 0
+                  and sep["dyFirst"].endswith("dy-b04-04.jpg") and "대연동" in sep["dyFirstCap"]
+                  and sep["shShown"] == 9 and sep["excluded"] == 0)
+            check("T16 index 갤러리 대연동·사하구 배치, 누수 분리, 제외 사진 0", ok, sep)
+
+            r = page.goto(root + "/leak-repair.html", wait_until="load")
+            page.wait_for_timeout(500)
+            page.evaluate("""async () => {
+                document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+                await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+                await Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => 0) : 0));
+            }""")
+            lk = page.evaluate("""() => ({
+                imgs: [...document.images].length,
+                broken: [...document.images].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src')),
+                h1: (document.querySelector('h1')||{}).innerText || '',
+                sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth
+            })""")
+            ok = r is not None and r.status == 200 and lk["imgs"] == 12 and not lk["broken"] \
+                and "재송동" in lk["h1"] and "누수" in lk["h1"] and lk["sw"] <= lk["cw"] + 1
+            check("T16a leak-repair.html 200·사진 12장·가로 넘침 0", ok, lk)
+        except Exception as e:
+            check("T16 index 갤러리 대연동·사하구 배치, 누수 분리, 제외 사진 0", False, repr(e))
 
         browser.close()
 
