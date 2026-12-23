@@ -224,7 +224,7 @@ HERO_HTML = '''  <!-- HERO -->
     </figure>
 
     <div class="hero-body">
-      <p class="rule">부산 인테리어 · 김해 · 양산 직영 시공</p>
+      <p class="rule">부산 인테리어 · 동래구 명장동 · 김해 · 양산 직영 시공</p>
       <h1>부산 인테리어,<br><em>600각 포세린</em> 타일</h1>
       <p class="lead">좌동 42평 올수리부터 욕실 한 칸까지, 대표가 직접 시공합니다.</p>
 
@@ -263,9 +263,9 @@ V3_CSS = '''
   .gh h2 { font-family: 'Hahmlet', serif; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; margin-top: 6px; }
   .gh h2 span { color: var(--gold); }
   .gh-more { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--gold); border-bottom: 1px solid var(--line); padding-bottom: 1px; white-space: nowrap; }
-  .gf { display: flex; gap: 5px; overflow-x: auto; margin: 14px -20px 12px; padding: 1px 20px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .gf { display: flex; gap: 4px; overflow-x: auto; margin: 14px -20px 12px; padding: 1px 20px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .gf::-webkit-scrollbar { display: none; }
-  .gf-b { flex: 0 0 auto; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.03); color: var(--text-2); font-size: 12px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+  .gf-b { flex: 0 0 auto; padding: 7px 8px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.03); color: var(--text-2); font-size: 11.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
   .gf-b.on { color: #0A1422; background: linear-gradient(180deg, #E4C692, #C79F63); border-color: transparent; font-weight: 700; }
   .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 8px; }
   .ph { position: relative; margin: 0; border-radius: 10px; overflow: hidden; background: var(--card); cursor: pointer; aspect-ratio: 3 / 4; }
