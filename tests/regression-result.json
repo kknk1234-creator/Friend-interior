@@ -1,5 +1,5 @@
 {
- "base": "http://127.0.0.1:8088/index.html",
+ "base": "https://kknk1234-creator.github.io/Friend-interior/index.html",
  "passed": 38,
  "total": 38,
  "results": [
@@ -54,7 +54,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": "_ga=GA1.1.304986603.1798011127; _ga_36G6ML7SM8=GS2.1.s1798011126$o1$g0$t1798011130$j56$l0$h0"
+    "cookies": "_ga=GA1.1.500835531.1798011341; _ga_36G6ML7SM8=GS2.1.s1798011340$o1$g0$t1798011343$j57$l0$h0"
    }
   },
   {
@@ -266,14 +266,14 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-23T07:32:21.365Z",
+    "event_time": "2026-12-23T07:35:55.836Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
     },
     "method": "tel",
     "section": "unknown",
-    "page_path": "/cases.html",
+    "page_path": "/Friend-interior/cases.html",
     "gtm.uniqueEventId": 14
    }
   },
@@ -367,8 +367,8 @@
    "detail": {
     "src": "s6-1-800.webp",
     "h1": "부산 인테리어,\n600각 포세린 타일",
-    "ctaBottom": 744,
-    "priceTop": 644,
+    "ctaBottom": 726,
+    "priceTop": 626,
     "barTop": 779,
     "firstTile": "좌동 42평 · 거실 올수리"
    }
