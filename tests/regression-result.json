@@ -54,7 +54,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": "_ga=GA1.1.819066988.1798021564; _ga_36G6ML7SM8=GS2.1.s1798021564$o1$g0$t1798021567$j57$l0$h0"
+    "cookies": "_ga=GA1.1.2009969373.1798028671; _ga_36G6ML7SM8=GS2.1.s1798028670$o1$g0$t1798028674$j56$l0$h0"
    }
   },
   {
@@ -266,7 +266,7 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-23T10:26:20.049Z",
+    "event_time": "2026-12-23T12:24:46.354Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
@@ -326,9 +326,9 @@
    }
   },
   {
-   "test": "T14c sitemap URL(13개: leak-repair 포함)",
+   "test": "T14c sitemap URL(14개: leak-repair·contract-checklist 포함)",
    "ok": true,
-   "detail": 13
+   "detail": 14
   },
   {
    "test": "T10 외부 도메인 요청 없음(GA4 제외)",
@@ -368,7 +368,7 @@
    "detail": {
     "src": "s6-1-800.webp",
     "h1": "부산 인테리어,\n600각 포세린 타일",
-    "ctaBottom": 726,
+    "ctaBottom": 744,
     "priceTop": 626,
     "barTop": 779,
     "firstTile": "대연동 · 거실 올수리"
