@@ -54,7 +54,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": "_ga=GA1.1.1767154948.1798075248; _ga_36G6ML7SM8=GS2.1.s1798075247$o1$g0$t1798075251$j56$l0$h0"
+    "cookies": "_ga=GA1.1.466608728.1798077017; _ga_36G6ML7SM8=GS2.1.s1798077016$o1$g0$t1798077019$j57$l0$h0"
    }
   },
   {
@@ -266,7 +266,7 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-24T01:21:04.058Z",
+    "event_time": "2026-12-24T01:50:31.890Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
@@ -368,8 +368,8 @@
    "detail": {
     "src": "s6-1-800.webp",
     "h1": "부산 인테리어,\n아파트·욕실 리모델링",
-    "ctaBottom": 726,
-    "priceTop": 626,
+    "ctaBottom": 746,
+    "priceTop": 646,
     "barTop": 779,
     "firstTile": "대연동 · 거실 올수리"
    }
