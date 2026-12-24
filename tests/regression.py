@@ -374,6 +374,7 @@ def main():
                 "bathroom-part.html": "부산 욕실",
                 "price.html": "정찰가",
                 "process.html": "A/S",
+                "faq.html": "자주 묻는 질문",
             }
             bad = []
             for f, kw in specs.items():
@@ -405,7 +406,27 @@ def main():
 
             sm = page.evaluate("fetch('sitemap.xml').then(r => r.text())")
             urls = sm.count("<loc>")
-            check("T14c sitemap URL(14개: leak-repair·contract-checklist 포함)", urls == 14 and "price.html" in sm and "cases-6.html" in sm and "busan-apartment.html" in sm and "leak-repair.html" in sm and "contract-checklist.html" in sm, urls)
+            check("T14c sitemap URL(15개: leak-repair·contract-checklist·faq 포함)", urls == 15 and "price.html" in sm and "cases-6.html" in sm and "busan-apartment.html" in sm and "leak-repair.html" in sm and "contract-checklist.html" in sm and "faq.html" in sm, urls)
+
+            # ---------- T14d FAQPage 구조화 데이터·질문 12개·모바일 가로 넘침 0 ----------
+            page.goto(root + "/faq.html", wait_until="load")
+            page.wait_for_timeout(300)
+            faq = page.evaluate("""() => {
+                const blocks = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent));
+                const fq = blocks.find(b => b['@type'] === 'FAQPage');
+                const bc = blocks.find(b => b['@type'] === 'BreadcrumbList');
+                const details = [...document.querySelectorAll('details.faq-q')];
+                const jsonAns = fq ? fq.mainEntity.map(q => q.acceptedAnswer.text) : [];
+                const visAns = details.map(d => (d.querySelector('p') || {}).textContent || '');
+                const match = jsonAns.length === visAns.length && jsonAns.every((t, i) => t.replace(/\\s+/g, ' ').trim() === visAns[i].replace(/\\s+/g, ' ').trim());
+                return {fq: !!fq, qn: jsonAns.length, bc: !!bc, details: details.length, match,
+                        sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth};
+            }""")
+            ok = (faq["fq"] and faq["qn"] == 12 and faq["bc"] and faq["details"] == 12
+                  and faq["match"] and faq["sw"] <= faq["cw"] + 1)
+            check("T14d FAQPage JSON-LD 12문항·본문 일치·390 가로 넘침 0", ok, faq)
+            page.goto(BASE, wait_until="load")
+            page.wait_for_timeout(300)
         except Exception as e:
             check("T14 SEO 정적 페이지", False, repr(e))
 
