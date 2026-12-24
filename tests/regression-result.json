@@ -1,7 +1,7 @@
 {
- "base": "https://kknk1234-creator.github.io/Friend-interior/index.html",
- "passed": 40,
- "total": 40,
+ "base": "http://127.0.0.1:8088/index.html",
+ "passed": 41,
+ "total": 41,
  "results": [
   {
    "test": "T1 간편견적 계산·문구 생성",
@@ -54,7 +54,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": "_ga=GA1.1.1675803780.1798078809; _ga_36G6ML7SM8=GS2.1.s1798078809$o1$g0$t1798078812$j57$l0$h0"
+    "cookies": "_ga=GA1.1.1449316598.1798107110; _ga_36G6ML7SM8=GS2.1.s1798107110$o1$g0$t1798107113$j57$l0$h0"
    }
   },
   {
@@ -266,14 +266,14 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-24T02:20:24.820Z",
+    "event_time": "2026-12-24T10:12:04.738Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
     },
     "method": "tel",
     "section": "unknown",
-    "page_path": "/Friend-interior/cases.html",
+    "page_path": "/cases.html",
     "gtm.uniqueEventId": 14
    }
   },
@@ -321,14 +321,28 @@
      "price.html",
      "leak-repair.html",
      "cases.html",
-     "process.html"
+     "process.html",
+     "faq.html"
     ]
    }
   },
   {
-   "test": "T14c sitemap URL(14개: leak-repair·contract-checklist 포함)",
+   "test": "T14c sitemap URL(15개: leak-repair·contract-checklist·faq 포함)",
    "ok": true,
-   "detail": 14
+   "detail": 15
+  },
+  {
+   "test": "T14d FAQPage JSON-LD 12문항·본문 일치·390 가로 넘침 0",
+   "ok": true,
+   "detail": {
+    "fq": true,
+    "qn": 12,
+    "bc": true,
+    "details": 12,
+    "match": true,
+    "sw": 390,
+    "cw": 390
+   }
   },
   {
    "test": "T10 외부 도메인 요청 없음(GA4 제외)",
