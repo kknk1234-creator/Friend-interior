@@ -1,5 +1,5 @@
 {
- "base": "http://127.0.0.1:8088/index.html",
+ "base": "https://kknk1234-creator.github.io/Friend-interior/index.html",
  "passed": 41,
  "total": 41,
  "results": [
@@ -54,7 +54,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": "_ga=GA1.1.2145777837.1798172189; _ga_36G6ML7SM8=GS2.1.s1798172189$o1$g0$t1798172192$j57$l0$h0"
+    "cookies": "_ga=GA1.1.1921166467.1798172283; _ga_36G6ML7SM8=GS2.1.s1798172283$o1$g0$t1798172286$j57$l0$h0"
    }
   },
   {
@@ -266,14 +266,14 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-25T04:16:43.561Z",
+    "event_time": "2026-12-25T04:18:17.840Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
     },
     "method": "tel",
     "section": "unknown",
-    "page_path": "/cases.html",
+    "page_path": "/Friend-interior/cases.html",
     "gtm.uniqueEventId": 14
    }
   },
