@@ -1,0 +1,606 @@
+{
+ "passed": 37,
+ "total": 37,
+ "results": [
+  {
+   "test": "S1 cases-index.json 153현장·샤워34·욕조19",
+   "ok": true,
+   "detail": 153
+  },
+  {
+   "test": "S2 숨고 링크·언급 0 (전 페이지·스크립트·인덱스)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "test": "S3 금지어 신규 혼입 0 (기존 페이지 대비 증가 없음, fi5s.js 0건)",
+   "ok": true,
+   "detail": {
+    "worse": {},
+    "js": {},
+    "idx_new_bad": []
+   }
+  },
+  {
+   "test": "S4 title·description·canonical·JSON-LD 블록 보존",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "test": "S5 sitemap 15 URL 그대로",
+   "ok": true,
+   "detail": 15
+  },
+  {
+   "test": "S6 전 15페이지 공통 상단 퀵 탭 삽입",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "test": "S7 cases data-wt 53건(샤워34+욕조19)",
+   "ok": true,
+   "detail": 53
+  },
+  {
+   "test": "S8 index FAQ 목록 5개 = FAQPage JSON-LD 5문항",
+   "ok": true,
+   "detail": {
+    "ld": [
+     "욕실 전체 리모델링 비용은 얼마인가요?",
+     "견적을 받은 뒤에 금액이 더 붙나요?",
+     "도기·수전만 교체해도 되나요?",
+     "시공 후 하자가 생기면 어떻게 하나요?",
+     "부산 밖도 시공하나요?"
+    ],
+    "ui": [
+     "욕실 전체 리모델링 비용은 얼마인가요?",
+     "견적을 받은 뒤에 금액이 더 붙나요?",
+     "도기·수전만 교체해도 되나요?",
+     "시공 후 하자가 생기면 어떻게 하나요?",
+     "부산 밖도 시공하나요?"
+    ]
+   }
+  },
+  {
+   "test": "B1 index.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "홈",
+    "tel": 14,
+    "sms": 7,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 cases.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "시공사례",
+    "tel": 5,
+    "sms": 1,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 cases-2.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "시공사례",
+    "tel": 3,
+    "sms": 1,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 cases-3.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "시공사례",
+    "tel": 3,
+    "sms": 1,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 cases-4.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "시공사례",
+    "tel": 3,
+    "sms": 1,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 cases-5.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "시공사례",
+    "tel": 3,
+    "sms": 1,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 cases-6.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "시공사례",
+    "tel": 3,
+    "sms": 1,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 bathroom-full.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "전체 리모델링",
+    "tel": 4,
+    "sms": 2,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 bathroom-part.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "부분·도기교체",
+    "tel": 4,
+    "sms": 2,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 price.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "정찰가",
+    "tel": 4,
+    "sms": 2,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 process.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "",
+    "tel": 4,
+    "sms": 2,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 faq.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "FAQ",
+    "tel": 4,
+    "sms": 2,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 contract-checklist.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "",
+    "tel": 1,
+    "sms": 1,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 busan-apartment.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "",
+    "tel": 3,
+    "sms": 1,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B1 leak-repair.html 200·퀵탭 6개·전화/문자 링크·가로 넘침 0·콘솔 오류 0",
+   "ok": true,
+   "detail": {
+    "nav": true,
+    "navLinks": [
+     "index.html",
+     "bathroom-full.html",
+     "bathroom-part.html",
+     "cases.html",
+     "price.html",
+     "faq.html"
+    ],
+    "on": "시공사례",
+    "tel": 3,
+    "sms": 1,
+    "sw": 390,
+    "cw": 390,
+    "status": 0,
+    "errs": []
+   }
+  },
+  {
+   "test": "B2 index 첫 화면(390×844): 2×2 메뉴·CTA가 하단바 위에 모두 보임",
+   "ok": true,
+   "detail": {
+    "qm": [
+     {
+      "href": "bathroom-full.html",
+      "t": "욕실 전체 리모델링"
+     },
+     {
+      "href": "bathroom-part.html",
+      "t": "부분·도기 교체"
+     },
+     {
+      "href": "cases.html",
+      "t": "시공사례 169현장"
+     },
+     {
+      "href": "price.html",
+      "t": "도기·수전 정찰가"
+     }
+    ],
+    "bar": {
+     "top": 779,
+     "bottom": 844
+    },
+    "qmg": {
+     "top": 532,
+     "bottom": 759
+    },
+    "cta": {
+     "top": 451,
+     "bottom": 499
+    },
+    "hdr": {
+     "top": 0,
+     "bottom": 98
+    },
+    "h1": "부산 인테리어,\n아파트·욕실 리모델링",
+    "notice": [
+     "A/S 시공 하자 방수 3년 · 그 외 시공 2년 · 제품 본체는 제조사 A/S 2026.12",
+     "상담 무료 실측 · 방문 상담 — 부산 16개 구·군 + 김해·양산 2026.12",
+     "계약 인테리어 계약 전 반드시 확인할 10가지 — 무료 체크리스트 2026.12",
+     "가격 도기·수전 정찰가 19종 공개 — 설치 포함가·자재만 2026.12",
+     "사업자 프렌드인테리어(사업자등록상 디엠세라믹) · 대표자 김원일 · 010-3980-7566 2026.12"
+    ],
+    "faqN": 5,
+    "more": true,
+    "proof": "오늘의집 ★4.8 · 실제 계약자 리뷰 58개 · 시공 하자 A/S 2년(방수 3년)"
+   }
+  },
+  {
+   "test": "B3 2×2 메뉴 사진 4장 실제 로드(깨짐 0)",
+   "ok": true,
+   "detail": [
+    {
+     "src": "t161-21073-400.webp",
+     "w": 179,
+     "alt": "부산 욕실 전체 리모델링 완공 — 연베이지 타일과 투명 유리 샤워 파티션"
+    },
+    {
+     "src": "vigo-vc1500-750.webp",
+     "w": 750,
+     "alt": "욕실 부분·도기 교체 — 치마형 양변기"
+    },
+    {
+     "src": "t154-20226-400.webp",
+     "w": 179,
+     "alt": "부산·김해·양산 욕실 시공사례 — 화이트 모자이크 타일과 신형 욕조"
+    },
+    {
+     "src": "dl-nera-600.webp",
+     "w": 600,
+     "alt": "도기·수전 정찰가 — 무광 니켈 샤워·욕조수전"
+    }
+   ]
+  },
+  {
+   "test": "B4 2×2 '시공사례' 타일 → cases.html 이동",
+   "ok": true,
+   "detail": "http://127.0.0.1:8089/cases.html"
+  },
+  {
+   "test": "B5 cases 검색 '해운대' — 현재 페이지 필터 + 전체 현장 결과 링크",
+   "ok": true,
+   "detail": {
+    "vis": 1,
+    "count": "이 페이지 1현장 · 전체 11현장",
+    "allHidden": false,
+    "allHead": "전체 현장 검색 · 11건 일치 (다른 페이지 10건)",
+    "items": [
+     "cases-2.html#work-img-t114-16232-jpg",
+     "cases-2.html#work-img-t111-15506-jpg",
+     "cases-2.html#work-img-t110-14612-jpg",
+     "cases-2.html#work-img-t109-14571-jpg",
+     "cases-2.html#work-img-t106-15364-jpg",
+     "cases-2.html#work-img-t104-15381-jpg",
+     "cases-3.html#work-img-t138-18805-jpg",
+     "cases-4.html#work-img-t112-15352-jpg",
+     "cases-6.html#work-img-hs8-a-jpg",
+     "cases-6.html#work-img-hs50-12830-jpg"
+    ],
+    "groups": 1
+   }
+  },
+  {
+   "test": "B6 전체 검색 결과 링크 → 해당 페이지 앵커 이동",
+   "ok": true,
+   "detail": {
+    "url": "http://127.0.0.1:8089/cases-2.html#work-img-t114-16232-jpg",
+    "hash": "#work-img-t114-16232-jpg",
+    "found": true,
+    "sw": 390,
+    "cw": 390
+   }
+  },
+  {
+   "test": "B7 욕실(습식) 유형 필터: 샤워형/욕조형 정확 분류·개수 표시",
+   "ok": true,
+   "detail": {
+    "shower": {
+     "vis": [
+      "shower",
+      "shower",
+      "shower",
+      "shower",
+      "shower",
+      "shower",
+      "shower",
+      "shower",
+      "shower",
+      "shower",
+      "shower",
+      "shower",
+      "shower"
+     ],
+     "count": "이 페이지 13현장 · 샤워형"
+    },
+    "tub": {
+     "vis": [
+      "tub",
+      "tub",
+      "tub",
+      "tub",
+      "tub"
+     ],
+     "count": "이 페이지 5현장 · 욕조형"
+    },
+    "all": 30
+   }
+  },
+  {
+   "test": "B8 썸네일 보기: 2열 그리드 전환, article 텍스트·ID 앵커 DOM 유지",
+   "ok": true,
+   "detail": {
+    "thumb": 2,
+    "cards": 171,
+    "cols": 2,
+    "textLen": 1296,
+    "anchors": 30
+   }
+  },
+  {
+   "test": "B9 썸네일 카드 탭 → 상세 카드로 펼침(라이트박스 안 열림)",
+   "ok": true,
+   "detail": {
+    "thumb": 0,
+    "lbOpen": false,
+    "cardOn": true
+   }
+  },
+  {
+   "test": "B10 cases 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "test": "B11 wet 없는 페이지(cases-4)는 유형 필터 숨김",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "test": "B12 faq.html: 질문 12·분류/기준일 12·공지 5줄",
+   "ok": true,
+   "detail": {
+    "q": 12,
+    "meta": 12,
+    "notice": 5,
+    "firstP": 324
+   }
+  },
+  {
+   "test": "B13 faq.html 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "test": "B14 데스크톱 1280: 가로 넘침 0·2×2 메뉴 4열",
+   "ok": true,
+   "detail": {
+    "sw": 1280,
+    "cw": 1280,
+    "qm": 4,
+    "hdr": 98
+   }
+  },
+  {
+   "test": "B15 index 콘솔 오류 0",
+   "ok": true,
+   "detail": []
+  }
+ ]
+}

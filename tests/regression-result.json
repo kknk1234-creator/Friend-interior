@@ -1,5 +1,5 @@
 {
- "base": "https://kknk1234-creator.github.io/Friend-interior/index.html",
+ "base": "http://127.0.0.1:8088/index.html",
  "passed": 41,
  "total": 41,
  "results": [
@@ -54,7 +54,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": "_ga=GA1.1.797949423.1798107262; _ga_36G6ML7SM8=GS2.1.s1798107262$o1$g0$t1798107265$j57$l0$h0"
+    "cookies": "_ga=GA1.1.2145777837.1798172189; _ga_36G6ML7SM8=GS2.1.s1798172189$o1$g0$t1798172192$j57$l0$h0"
    }
   },
   {
@@ -266,14 +266,14 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-24T10:14:37.235Z",
+    "event_time": "2026-12-25T04:16:43.561Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
     },
     "method": "tel",
     "section": "unknown",
-    "page_path": "/Friend-interior/cases.html",
+    "page_path": "/cases.html",
     "gtm.uniqueEventId": 14
    }
   },
@@ -366,10 +366,10 @@
    "test": "T12 이미지 picture·치수·지연로딩·hero 우선",
    "ok": true,
    "detail": {
-    "total": 115,
+    "total": 119,
     "noDim": 0,
     "noLazy": 0,
-    "inPicture": 115,
+    "inPicture": 119,
     "hero": {
      "fp": "high",
      "src": "s6-1-800.webp"
@@ -382,8 +382,8 @@
    "detail": {
     "src": "s6-1-800.webp",
     "h1": "부산 인테리어,\n아파트·욕실 리모델링",
-    "ctaBottom": 746,
-    "priceTop": 646,
+    "ctaBottom": 499,
+    "priceTop": 415,
     "barTop": 779,
     "firstTile": "대연동 · 거실 올수리"
    }
