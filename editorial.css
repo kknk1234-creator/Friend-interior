@@ -49,6 +49,8 @@ h1, h2, .page-h1, .gh h2, .pg-hero h1, .pg-sec h2, .award-head h2, .final h2,
 }
 h1 { font-size: 31px; line-height: 1.28; }
 h2 { font-size: 21px; line-height: 1.42; font-weight: 500; }
+/* 한글 제목이 단어 중간에서 끊기지 않게 (예: '시공사/례' 고아 글자 방지) */
+h1, h2, h3 { word-break: keep-all; overflow-wrap: break-word; }
 h1 em, h1 .thin {
   font-style: normal; font-weight: 400; color: inherit;
   box-shadow: none !important; background: none !important;
