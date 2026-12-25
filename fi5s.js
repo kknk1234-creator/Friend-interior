@@ -1,8 +1,8 @@
-/* 프렌드인테리어 5초 진입 개편 — 시공사례 검색·유형 필터·썸네일 보기 (2026-12-25)
+/* 프렌드인테리어 5초 진입 개편 — 시공사례 검색, 유형 필터, 썸네일 보기 (2026-12-25)
    - 현재 페이지 즉시 검색 + cases-index.json 로 전체 현장 검색
    - 욕실(습식) 글에 실제 근거가 있는 항목만 샤워형/욕조형으로 분류(data-wt)
    - 카드 보기 / 썸네일 보기(2열) 전환. 썸네일을 누르면 그 상세 카드로 펼침
-   기존 article.case DOM(텍스트·이미지·ID 앵커)은 지우거나 새로 만들지 않는다. */
+   기존 article.case DOM(텍스트, 이미지, ID 앵커)은 지우거나 새로 만들지 않는다. */
 (function () {
   'use strict';
   var root = document.getElementById('ctools');
@@ -85,7 +85,7 @@
     var total = hits.length + localShown;
     var head = document.createElement('p');
     head.className = 'ca-head';
-    head.textContent = '전체 현장 검색 · ' + total + '건 일치' +
+    head.textContent = '전체 현장 검색, ' + total + '건 일치' +
       (hits.length ? ' (다른 페이지 ' + hits.length + '건)' : '');
     allBox.appendChild(head);
     if (total === 0) {
@@ -104,7 +104,7 @@
       a.href = h.p + '#' + h.id;
       var meta = document.createElement('span');
       meta.className = 'ca-p';
-      meta.textContent = (pageNo(h.p) || h.p) + (h.d ? ' · ' + h.d : '');
+      meta.textContent = (pageNo(h.p) || h.p) + (h.d ? ', ' + h.d : '');
       var b = document.createElement('b');
       b.textContent = h.t;
       a.appendChild(meta);
@@ -150,7 +150,7 @@
         parts.push('이 페이지 ' + shown + '현장');
         if (state.type !== 'all') parts.push(state.type === 'shower' ? '샤워형' : '욕조형');
       }
-      countEl.textContent = parts.join(' · ');
+      countEl.textContent = parts.join(', ');
     }
     if (clearBtn) clearBtn.hidden = !state.q;
     if (tokens.length) {
@@ -169,7 +169,7 @@
       if (state.type !== 'all' && it.wt !== state.type) continue;
       if (hasAll(it.k || '', tokens)) n++;
     }
-    countEl.textContent = '이 페이지 ' + localShown + '현장 · 전체 ' + n + '현장';
+    countEl.textContent = '이 페이지 ' + localShown + '현장, 전체 ' + n + '현장';
   }
 
   var timer = null;

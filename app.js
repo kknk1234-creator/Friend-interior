@@ -3,7 +3,7 @@
   window.fiCopy = function (text, btn) {
     var idle = btn.getAttribute('data-idle') || '복사';
     var done = function () {
-      btn.textContent = '복사됨 · 붙여넣어 보내주세요';
+      btn.textContent = '복사됨, 붙여넣어 보내주세요';
       btn.classList.add('done');
       setTimeout(function () { btn.textContent = idle; btn.classList.remove('done'); }, 2400);
     };
@@ -56,7 +56,7 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // 도기·수전 정찰가 필터 (전체 / 비고 · 한샘 · 대림 · 아메리칸스탠다드 / 수전류)
+  // 도기, 수전 정찰가 필터 (전체 / 비고, 한샘, 대림, 아메리칸스탠다드 / 수전류)
   var pfTabs = Array.prototype.slice.call(document.querySelectorAll('.pf-tab'));
   var pvItems = Array.prototype.slice.call(document.querySelectorAll('.pv'));
   var pGrps = Array.prototype.slice.call(document.querySelectorAll('.pgrp'));
@@ -91,7 +91,7 @@
     b.addEventListener('click', function () { setPrice(b.getAttribute('data-p')); });
   });
 
-  // 시공 사진 갤러리 필터 (전체 / 인테리어 / 600각 포세린 / 습식 타일 / 상가·카페)
+  // 시공 사진 갤러리 필터 (전체 / 인테리어 / 600각 포세린 / 습식 타일 / 상가, 카페)
   var gBtns = Array.prototype.slice.call(document.querySelectorAll('.gf-b'));
   var gTiles = Array.prototype.slice.call(document.querySelectorAll('.ph'));
   var gNote = document.getElementById('gfNote');
@@ -186,7 +186,7 @@
   });
 
   // 문자 링크: 모바일 터치에서는 <a href="sms:010-3980-7566"> 기본 동작으로 문자 앱을 바로 연다.
-  // 데스크톱(비터치)에서는 sms: 앱이 없는 경우가 많아 번호·문구를 볼 수 있는 안내 시트를 띄운다.
+  // 데스크톱(비터치)에서는 sms: 앱이 없는 경우가 많아 번호, 문구를 볼 수 있는 안내 시트를 띄운다.
   var sheet = document.getElementById('smsSheet');
   function openSheet() {
     sheet.classList.add('open');
@@ -201,7 +201,7 @@
   var sheetTpl = sheet.querySelector('.sheet-tpl');
   var SHEET_TPL_DEFAULT = sheetTpl ? sheetTpl.innerHTML : '';
   // 문자 버튼에 상담 양식을 미리 채운다 (빈 문자창 방지)
-  var SMS_BODY = '[프렌드인테리어 상담]\n지역·아파트명: \n공사 종류(욕실 전체/부분 교체/기타): \n희망 시기: \n※ 욕실 사진을 함께 첨부해 주세요.';
+  var SMS_BODY = '[프렌드인테리어 상담]\n지역, 아파트명: \n공사 종류(욕실 전체/부분 교체/기타): \n희망 시기: \n※ 욕실 사진을 함께 첨부해 주세요.';
   document.querySelectorAll('.js-sms').forEach(function (a) {
     if (a.getAttribute('href') === 'sms:010-3980-7566') {
       var tplAttr = a.getAttribute('data-sms-tpl');
@@ -226,7 +226,7 @@
     if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
   });
 
-  // 도기·수전 카드 → 제품 상세 + 주문 신청 모달
+  // 도기, 수전 카드 → 제품 상세 + 주문 신청 모달
   var pdt = document.getElementById('pdt');
   var pdtDataEl = document.getElementById('pdtData');
   if (pdt && pdtDataEl) {
@@ -247,7 +247,7 @@
     var pdtCopy = document.getElementById('pdtCopy');
     var pdtLast = null;
     var cur = null;      // 지금 열린 제품
-    var opt = 1;         // 1 = 설치·교체 포함, 2 = 자재만
+    var opt = 1;         // 1 = 설치, 교체 포함, 2 = 자재만
     var qty = 1;
     var ticketText = '';
 
@@ -316,9 +316,9 @@
       pdtDone.hidden = true;
       pdtErr.hidden = true;
       pdtOpenForm.setAttribute('aria-expanded', 'false');
-      pdtOpenFormT.textContent = '🛒 주문 신청하기';
+      pdtOpenFormT.textContent = '주문 신청하기';
       ticketText = '';
-      pdtCopy.textContent = '📋 주문서 내용 복사';
+      pdtCopy.textContent = '주문서 내용 복사';
       pdtCopy.classList.remove('done');
       pdtSms.setAttribute('href', 'sms:010-3980-7566');
       if (pdtSmsHint) pdtSmsHint.hidden = true;
@@ -326,19 +326,19 @@
 
     function summary(o) {
       var d = cur;
-      var optTxt = opt === 1 ? d.k1 + ' (' + d.inc + ')' : '자재만 매장 직접 수령 (직배송은 별도 유료·별도 견적)';
+      var optTxt = opt === 1 ? d.k1 + ' (' + d.inc + ')' : '자재만 매장 직접 수령 (직배송은 별도 유료, 별도 견적)';
       var lines = [
         '[프렌드인테리어 주문 신청]',
-        '· 제품 : ' + d.br + ' ' + d.nm,
-        '· 유형 : ' + d.ty,
-        '· 옵션 : ' + optTxt,
-        '· 수량 : ' + qty + d.unit,
-        '· 예상 금액 : ' + won(unitPrice(d) * qty) + '원',
-        '· 성함 : ' + (o.who || '-'),
-        '· 연락처 : ' + (o.tel || '-'),
-        '· 주소 : ' + (o.addr || '-'),
-        '· 희망일 : ' + (o.day || '-'),
-        '· 요청 : ' + (o.memo || '-')
+        '- 제품 : ' + d.br + ' ' + d.nm,
+        '- 유형 : ' + d.ty,
+        '- 옵션 : ' + optTxt,
+        '- 수량 : ' + qty + d.unit,
+        '- 예상 금액 : ' + won(unitPrice(d) * qty) + '원',
+        '- 성함 : ' + (o.who || '-'),
+        '- 연락처 : ' + (o.tel || '-'),
+        '- 주소 : ' + (o.addr || '-'),
+        '- 희망일 : ' + (o.day || '-'),
+        '- 요청 : ' + (o.memo || '-')
       ];
       lines.push('※ 온라인 결제는 하지 않습니다. 현장 확인 후 계좌이체 또는 카드결제로 진행합니다.');
       return lines.join('\n');
@@ -399,7 +399,7 @@
       var open = pdtForm.hidden;
       pdtForm.hidden = !open;
       pdtOpenForm.setAttribute('aria-expanded', open ? 'true' : 'false');
-      pdtOpenFormT.textContent = open ? '주문서 접기' : '🛒 주문 신청하기';
+      pdtOpenFormT.textContent = open ? '주문서 접기' : '주문 신청하기';
       if (open) {
         pdtErr.hidden = true;
         setTimeout(function () {
@@ -422,7 +422,7 @@
       pdtForm.hidden = true;
       pdtDone.hidden = false;
       pdtOpenForm.setAttribute('aria-expanded', 'false');
-      pdtOpenFormT.textContent = '🛒 주문 신청하기';
+      pdtOpenFormT.textContent = '주문 신청하기';
       try { pdtDone.scrollIntoView({ block: 'nearest' }); } catch (err) {}
     });
     ['pdtWho', 'pdtTel'].forEach(function (id) {
@@ -435,7 +435,7 @@
       pdtOpenFormT.textContent = '주문서 접기';
     });
     function pdtSelectTicket() {
-      // 앱 화면(안드로이드 웹뷰·아이폰)에서는 클립보드 API 가 막혀 있다.
+      // 앱 화면(안드로이드 웹뷰, 아이폰)에서는 클립보드 API 가 막혀 있다.
       // 주문서 텍스트를 선택해 두면 길게 눌러 복사할 수 있다.
       try {
         var r = document.createRange();
@@ -448,7 +448,7 @@
     pdtCopy.addEventListener('click', function () {
       var text = ticketText || summary(readForm());
       var reset = function () {
-        pdtCopy.textContent = '📋 주문서 내용 복사';
+        pdtCopy.textContent = '주문서 내용 복사';
         pdtCopy.classList.remove('done');
       };
       var done = function () {
@@ -522,49 +522,49 @@
     });
   });
 
-  // 3단 패키지 간편 견적 (욕실 수 · 타입 · 철거/욕조)
+  // 3단 패키지 간편 견적 (욕실 수, 타입, 철거/욕조)
   var pick = document.getElementById('pick');
   if (pick) {
     var st = { room: '1', type: 'por', demo: 'off', sym: 'none' };
     var TYPE = {
       por: {
         t: '600×1200 포세린 프리미엄',
-        d: '대형 포세린에 정밀 졸리컷, 케라폭시 줄눈, 다단계 방수, 매립·간접조명까지 얹은 사양입니다. 등급과 면적에 따라 금액이 달라 실측 후 확정합니다.',
-        m: ['정밀 졸리컷', '케라폭시 줄눈', '매립·간접조명']
+        d: '대형 포세린에 정밀 졸리컷, 케라폭시 줄눈, 다단계 방수, 매립, 간접조명까지 얹은 사양입니다. 등급과 면적에 따라 금액이 달라 실측 후 확정합니다.',
+        m: ['정밀 졸리컷', '케라폭시 줄눈', '매립, 간접조명']
       },
       large: {
-        t: '대형 타일 · 600각·900각',
+        t: '대형 타일, 600각, 900각',
         d: '완전 철거 후 2겹 방수 위에 600각 이상 대형 타일을 깝니다. 평탄클립으로 높이를 맞추고 케라폭시 줄눈으로 마감해 이음새를 줄이는 방식입니다. 타일 등급과 면적에 따라 금액이 달라 실측 후 확정합니다.',
         m: ['600각 대형 타일', '평탄클립 시공', '케라폭시 줄눈']
       },
       mix: {
-        t: '건·습식 복합 시공',
+        t: '건, 습식 복합 시공',
         d: '벽은 판넬로 올리고 바닥은 타일로 까는 방식입니다. 물이 닿는 곳만 타일로 잡고 나머지는 판넬로 마감하니 철거와 양생 범위를 줄일 수 있습니다. 샤워부만 타일로 하고 나머지 벽은 판넬로 두는 조합도 합니다. 어느 쪽이든 방수 처리 범위가 달라지므로 실측 후 견적서로 확정합니다.',
         m: ['벽 판넬 + 바닥 타일', '샤워부 타일 + 나머지 판넬', '물 닿는 곳만 타일']
       },
       wet: {
-        t: '표준 습식 · 300×600 타일',
-        d: '완전 철거 후 2겹 방수, 300×600 국산 타일, 도기·수전 풀세트로 마감하는 기본 사양입니다. 예산을 지키면서 오래 쓰는 쪽입니다.',
-        m: ['2겹 방수', '300×600 국산 타일', '도기·수전 풀세트']
+        t: '표준 습식, 300×600 타일',
+        d: '완전 철거 후 2겹 방수, 300×600 국산 타일, 도기, 수전 풀세트로 마감하는 기본 사양입니다. 예산을 지키면서 오래 쓰는 쪽입니다.',
+        m: ['2겹 방수', '300×600 국산 타일', '도기, 수전 풀세트']
       },
       fix: {
-        t: '도기·수전만 교체',
-        d: '욕실 전체를 뜯지 않고 양변기·세면기·수전만 바꾸는 경우입니다. 아래 정찰가 19종에 부속·철거·기존 도기 수거·폐기가 다 포함되어 있습니다.',
-        m: ['정찰가 19종 적용', '철거·수거·폐기 포함', '1대 1~2시간']
+        t: '도기, 수전만 교체',
+        d: '욕실 전체를 뜯지 않고 양변기, 세면기, 수전만 바꾸는 경우입니다. 아래 정찰가 19종에 부속, 철거, 기존 도기 수거, 폐기가 다 포함되어 있습니다.',
+        m: ['정찰가 19종 적용', '철거, 수거, 폐기 포함', '1대 1~2시간']
       },
       partial: {
-        t: '표준 습식 · 부분 보수',
+        t: '표준 습식, 부분 보수',
         d: '깨졌거나 들뜬 타일만 같은 톤으로 보수하는 경우입니다. 남은 타일이 있는지, 방수증이 상했는지에 따라 범위가 달라져 실측 후 견적서로 확정합니다.',
         m: ['부분 철거', '같은 톤 타일 맞춤', '실측 후 확정']
       },
       leak: {
-        t: '누수·구조 변경 · 현장 확인 먼저',
-        d: '누수는 원인(배관·방수·배수)을 찾는 것이 먼저입니다. 구조 변경은 배관 이동과 벽체 작업이 들어가므로 실측 전에는 금액을 확정하지 않습니다.',
-        m: ['원인 확인 우선', '2겹 방수', '배관·구조 상담']
+        t: '누수, 구조 변경, 현장 확인 먼저',
+        d: '누수는 원인(배관, 방수, 배수)을 찾는 것이 먼저입니다. 구조 변경은 배관 이동과 벽체 작업이 들어가므로 실측 전에는 금액을 확정하지 않습니다.',
+        m: ['원인 확인 우선', '2겹 방수', '배관, 구조 상담']
       }
     };
-    var LAB = { wet: '표준 습식', por: '포세린 프리미엄', large: '대형 타일', mix: '건·습식 복합', fix: '도기·수전만', partial: '부분 보수', leak: '누수·구조 변경', off: '철거 필요', tub: '욕조 있음' };
-    var SYM_LAB = { none: '', fix: '도기·수전이 낡았음', tilecut: '타일 일부 깨짐', tileall: '타일 전체가 낡았음', leak: '누수·구조 변경 필요' };
+    var LAB = { wet: '표준 습식', por: '포세린 프리미엄', large: '대형 타일', mix: '건, 습식 복합', fix: '도기, 수전만', partial: '부분 보수', leak: '누수, 구조 변경', off: '철거 필요', tub: '욕조 있음' };
+    var SYM_LAB = { none: '', fix: '도기, 수전이 낡았음', tilecut: '타일 일부 깨짐', tileall: '타일 전체가 낡았음', leak: '누수, 구조 변경 필요' };
     var SYM = { none: null, fix: 'fix', tilecut: 'partial', tileall: 'por', leak: 'leak' };
     var pkT = document.getElementById('pkT');
     var pkD = document.getElementById('pkD');
@@ -577,19 +577,19 @@
     function pkText() {
       var t = TYPE[st.type] || TYPE.por;
       var lines = ['[프렌드인테리어 욕실 상담]'];
-      if (SYM_LAB[st.sym]) lines.push('· 지금 상태 : ' + SYM_LAB[st.sym]);
-      lines.push('· 욕실 수 : ' + st.room + '칸');
-      lines.push('· 방식 : ' + LAB[st.type]);
-      lines.push('· 철거·욕조 : ' + LAB[st.demo]);
-      lines.push('· 추천 : ' + t.t);
-      lines.push('※ 금액과 일정은 현장 실측 후 견적서로 확정합니다. (실측·출장비 없음)');
+      if (SYM_LAB[st.sym]) lines.push('- 지금 상태 : ' + SYM_LAB[st.sym]);
+      lines.push('- 욕실 수 : ' + st.room + '칸');
+      lines.push('- 방식 : ' + LAB[st.type]);
+      lines.push('- 철거, 욕조 : ' + LAB[st.demo]);
+      lines.push('- 추천 : ' + t.t);
+      lines.push('※ 금액과 일정은 현장 실측 후 견적서로 확정합니다. (실측, 출장비 없음)');
       return lines.join('\n');
     }
 
     function pkRender() {
       var t = TYPE[st.type] || TYPE.por;
       var meta = [st.room === '2' ? '욕실 2칸' : '욕실 1칸'];
-      if (st.demo === 'tub') meta.push('욕조 철거 · 젠다이 협의');
+      if (st.demo === 'tub') meta.push('욕조 철거, 젠다이 협의');
       meta = meta.concat(t.m);
       pkT.textContent = t.t;
       pkD.textContent = t.d;
@@ -599,7 +599,7 @@
         s.textContent = x;
         pkM.appendChild(s);
       });
-      pkSay.textContent = '욕실 ' + st.room + '칸 · ' + LAB[st.type] + ' · ' + LAB[st.demo];
+      pkSay.textContent = '욕실 ' + st.room + '칸, ' + LAB[st.type] + ', ' + LAB[st.demo];
       var txt = pkText();
       if (pkTicket) pkTicket.textContent = txt;
       if (pkSms) pkSms.setAttribute('href', 'sms:010-3980-7566?body=' + encodeURIComponent(txt));
@@ -662,9 +662,9 @@
       { pid: 'dl-6a10', cat: 'faucet', br: '대림', nm: '6A10 크롬 원홀 세면수전', pr: 46000 },
       { pid: 'dl-l2310', cat: 'faucet', br: '대림', nm: 'DL-L2310SN 무광니켈 원홀 세면수전', pr: 48000 },
       { pid: 'as-fa1614', cat: 'faucet', br: 'AS', nm: '리비어 FA1614 사틴무광 세면수전', pr: 75000 },
-      { pid: 'dl-yb6a13', cat: 'faucet', br: '대림', nm: 'DL-YB6A13 크롬 샤워·욕조수전', pr: 70000 },
-      { pid: 'dl-nera', cat: 'faucet', br: '대림', nm: '네라 니켈 무광 샤워·욕조수전', pr: 104000 },
-      { pid: 'as-fb2615', cat: 'faucet', br: 'AS', nm: '스텔라 FB2615 무광 샤워·욕조수전', pr: 173000 },
+      { pid: 'dl-yb6a13', cat: 'faucet', br: '대림', nm: 'DL-YB6A13 크롬 샤워, 욕조수전', pr: 70000 },
+      { pid: 'dl-nera', cat: 'faucet', br: '대림', nm: '네라 니켈 무광 샤워, 욕조수전', pr: 104000 },
+      { pid: 'as-fb2615', cat: 'faucet', br: 'AS', nm: '스텔라 FB2615 무광 샤워, 욕조수전', pr: 173000 },
       { pid: 'hsb-cello', cat: 'faucet', br: '한샘', nm: '첼로 선반형 해바라기 샤워수전', pr: 204000 },
       { pid: 'common-gun', cat: 'faucet', br: '공용', nm: '무광 스텐 스프레이건(청소건) 세트', pr: 25000 }
     ];
@@ -710,7 +710,7 @@
         b.appendChild(br);
         b.appendChild(document.createTextNode(it.nm));
         var sp = document.createElement('span');
-        sp.textContent = won(it.pr) + '원' + (q > 0 ? ' · 소계 ' + won(it.pr * q) + '원' : '');
+        sp.textContent = won(it.pr) + '원' + (q > 0 ? ', 소계 ' + won(it.pr * q) + '원' : '');
         nm.appendChild(b);
         nm.appendChild(sp);
 
@@ -756,10 +756,10 @@
       lines.push('');
       lines.push('[요청 품목]');
       if (!items.length) {
-        lines.push('· (품목을 담아 주세요)');
+        lines.push('- (품목을 담아 주세요)');
       } else {
         items.forEach(function (it) {
-          lines.push('· ' + it.br + ' ' + it.nm + ' × ' + qty[it.pid] + ' = ' + won(it.pr * qty[it.pid]) + '원');
+          lines.push('- ' + it.br + ' ' + it.nm + ' × ' + qty[it.pid] + ' = ' + won(it.pr * qty[it.pid]) + '원');
         });
         var vat = Math.round(s * 0.1);
         lines.push('');
@@ -768,8 +768,8 @@
         lines.push('합계: ' + won(s + vat) + '원');
       }
       lines.push('');
-      lines.push('출고 가능 여부와 납품일 확인 부탁드립니다. (금액은 자재 기준가·VAT 별도)');
-      lines.push('디엠세라믹 · 프렌드인테리어 010-3980-7566');
+      lines.push('출고 가능 여부와 납품일 확인 부탁드립니다. (금액은 자재 기준가, VAT 별도)');
+      lines.push('디엠세라믹, 프렌드인테리어 010-3980-7566');
       return lines.join('\n');
     }
 

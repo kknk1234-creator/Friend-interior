@@ -483,7 +483,7 @@ def main():
                         priceTop: pr ? Math.round(pr.top) : -1, barTop: Math.round(bar.top),
                         firstTile: (document.querySelector('.ph figcaption') || {}).textContent || ''};
             }""")
-            ok = ("s6-1" in hero["src"] and "아파트·욕실" in hero["h1"] and "리모델링" in hero["h1"] and hero["priceTop"] > 0
+            ok = ("s6-1" in hero["src"] and "아파트와 욕실" in hero["h1"] and "리모델링" in hero["h1"] and hero["priceTop"] > 0
                   and hero["ctaBottom"] <= hero["barTop"] and "대연동" in hero["firstTile"])
             check("T15 사진 우선 히어로·접힘 위 전화/문자/정찰가", ok, hero)
         except Exception as e:
