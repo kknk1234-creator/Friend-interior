@@ -1,0 +1,17 @@
+/* 프렌드인테리어 — 에디토리얼 갤러리 웹폰트 (자체 호스팅 · 외부 요청 0)
+   Noto Serif KR (가변, 200–900) — 제목 / Pretendard (가변, 45–930) — 본문·숫자
+   사이트 15개 페이지 전체 문자를 서브셋으로 포함했다. */
+@font-face {
+  font-family: 'Noto Serif KR';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('noto-serif-kr.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-style: normal;
+  font-weight: 45 930;
+  font-display: swap;
+  src: url('pretendard.woff2') format('woff2');
+}
