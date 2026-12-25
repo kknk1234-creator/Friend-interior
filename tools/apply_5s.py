@@ -256,9 +256,9 @@ QUICKMENU = """  <!-- 5S QUICK MENU: 2×2 사진 메뉴 -->
         <span class="qm-b"><b>부분·도기 교체</b><i>양변기·세면기·수전만</i></span>
       </a>
       <a class="qm" href="cases.html">
-        <span class="qm-tag">169현장</span>
+        <span class="qm-tag">153현장</span>
         <picture><source type="image/webp" srcset="img/w/t154-20226-400.webp 400w, img/w/t154-20226-750.webp 750w" sizes="(max-width: 460px) 46vw, 200px"><img src="img/t154-20226.jpg" alt="부산·김해·양산 욕실 시공사례 — 화이트 모자이크 타일과 신형 욕조" width="750" height="1000" loading="lazy" decoding="async"></picture>
-        <span class="qm-b"><b>시공사례 169현장</b><i>지역·자재로 검색</i></span>
+        <span class="qm-b"><b>시공사례 153현장</b><i>지역·자재로 검색</i></span>
       </a>
       <a class="qm" href="price.html">
         <span class="qm-tag">19종</span>

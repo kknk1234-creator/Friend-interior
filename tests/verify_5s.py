@@ -218,7 +218,7 @@ def run_browser():
         pg.click('#quickmenu .qm[href="cases.html"]')
         pg.wait_for_load_state("load")
         pg.wait_for_timeout(400)
-        check("B4 01~04 '시공사례 169현장' 행 → cases.html 이동", pg.url.endswith("/cases.html"), pg.url)
+        check("B4 01~04 '시공사례 153현장' 행 → cases.html 이동", pg.url.endswith("/cases.html"), pg.url)
 
         # ---------- cases 검색·필터·썸네일 ----------
         errs2 = []

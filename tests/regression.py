@@ -246,10 +246,10 @@ def main():
             for n in navs[1:]:
                 d = "".join(ch for ch in n["n"] if ch.isdigit())
                 nums.append(int(d) if d else 0)
-            ok = (tiles >= 60 and sum(nums) == 169 and all(catcount.get(k, 0) > 0 for k in ("all", "interior", "porcelain", "wet", "commercial"))
+            ok = (tiles >= 60 and sum(nums) == 153 and all(catcount.get(k, 0) > 0 for k in ("all", "interior", "porcelain", "wet", "commercial"))
                   and catcount.get("interior", 0) >= 10 and catcount.get("porcelain", 0) >= 10 and catcount.get("all") == tiles)
-            check("T6 index 시공 사진 갤러리 필터 + 분야 합계 169", ok, {"tiles": tiles, "cats": catcount, "sum": sum(nums), "navs": navs})
-            check("T6a 전체 169현장 보기 링크", page.eval_on_selector_all('a[href="cases.html"]', "els => els.length") >= 2, "")
+            check("T6 index 시공 사진 갤러리 필터 + 분야 합계 153", ok, {"tiles": tiles, "cats": catcount, "sum": sum(nums), "navs": navs})
+            check("T6a 전체 153현장 보기 링크", page.eval_on_selector_all('a[href="cases.html"]', "els => els.length") >= 2, "")
             bad = []
             for n in navs[1:]:
                 target, _, anchor = n["href"].partition("#")
