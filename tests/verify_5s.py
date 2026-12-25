@@ -88,6 +88,12 @@ def static_checks():
           {"worse": worse, "js": js_hits, "idx_new_bad": idx_new_bad})
 
     # 4) title·description·canonical·JSON-LD 블록 수 보존
+    # 2026-12-26 '직영' 79건 정리에서 bathroom-full.html description의 '대표 직영 시공'을
+    # 자연어로 바꾼 1건만 의도된 변경으로 허용한다. title·canonical은 백업과 그대로여야 하고,
+    # 나머지 페이지 description 및 그 외 문구 변경은 계속 실패로 잡는다.
+    desc_updates = {
+        "bathroom-full.html": "부산 화장실 리모델링 및 욕실 전체 교체. 철거와 폐기물 처리, 2겹 방수, 타일, 도기, 수전까지 대표가 직접 맡습니다. 표준 습식과 대형 타일, 600×1200 포세린 사양과 기간, 계약 전에 확인할 것과 A/S 기준도 정리했습니다. 실측과 출장비는 없습니다.",
+    }
     changed = {}
     for fn in ALL:
         cur = open(os.path.join(ROOT, fn), encoding="utf-8").read()
@@ -97,7 +103,9 @@ def static_checks():
             d = re.search(r'<meta name="description" content="([^"]*)"', s)
             c = re.search(r'<link rel="canonical" href="([^"]*)"', s)
             return (t.group(1) if t else "", d.group(1) if d else "", c.group(1) if c else "")
-        if grab(cur) != grab(old):
+        gc, go = grab(cur), grab(old)
+        desc_ok = gc[1] == go[1] or (fn in desc_updates and gc[1] == desc_updates[fn])
+        if gc != go and not (gc[0] == go[0] and gc[2] == go[2] and desc_ok):
             changed[fn] = "meta"
         n_old = len(re.findall(r'<script type="application/ld\+json">', old))
         n_cur = len(re.findall(r'<script type="application/ld\+json">', cur))
