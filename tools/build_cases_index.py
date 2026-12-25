@@ -47,7 +47,7 @@ def classify_wet(title, chips, body, tag, alts):
     full = head + " " + body
     result_alts = " ".join(a for a in alts if not any(b in a for b in RESULT_ALT_BAD))
     # '욕실 2칸'처럼 욕조형·파티션형이 섞인 사례는 구분 불가 → ''
-    if re.search(r"욕조형\s*·\s*파티션형|파티션형\s*·\s*욕조형|욕조형[^ ]*\s*파티션형", full + " " + result_alts):
+    if re.search(r"욕조형\s*[·,]\s*파티션형|파티션형\s*[·,]\s*욕조형|욕조형[^ ]*\s*파티션형", full + " " + result_alts):
         return ""
     if re.search(r"욕조\s*없이", full):
         return "shower"
@@ -100,7 +100,7 @@ def main():
     ids = [x["id"] for x in items]
     dup = sorted({i for i in ids if ids.count(i) > 1})
     out = {
-        "updated": "2026-12-25",
+        "updated": "2026-12-26",
         "total": len(items),
         "pages": PAGES,
         "items": items,
