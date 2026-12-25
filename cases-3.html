@@ -273,7 +273,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .rv-btn .out { font-size: 12px; opacity: .8; }
 
   /* award section */
-  .award { scroll-margin-top: 60px; }
+  .award { scroll-margin-top: 106px; }
   .award-card {
     margin-top: 14px;
     padding: 7px;
@@ -484,7 +484,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
 
   /* work field filter */
   .wf {
-    position: sticky; top: 52px; z-index: 30;
+    position: sticky; top: 98px; z-index: 30;
     margin: 0 -20px; padding: 8px 20px 9px;
     background: rgba(10, 20, 34, 0.94);
     -webkit-backdrop-filter: blur(12px) saturate(120%); backdrop-filter: blur(12px) saturate(120%);
@@ -594,8 +594,8 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .area.gold { color: var(--gold); border-color: rgba(216, 182, 127, 0.34); background: rgba(216, 182, 127, 0.07); }
 
   /* ---------- 정찰가 (도기·수전) ---------- */
-  #price { scroll-margin-top: 62px; }
-  #work { scroll-margin-top: 62px; }
+  #price { scroll-margin-top: 108px; }
+  #work { scroll-margin-top: 108px; }
   .jump { display: flex; gap: 5px; margin: 12px 0 -12px; overflow-x: auto; scrollbar-width: none; }
   .jump::-webkit-scrollbar { display: none; }
   .jump a {
@@ -628,7 +628,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .mg-t span { display: block; margin-top: 1px; font-size: 10px; color: var(--muted); line-height: 1.35; }
 
   .pf {
-    position: sticky; top: 52px; z-index: 30;
+    position: sticky; top: 98px; z-index: 30;
     margin: 18px -20px 0; padding: 8px 20px 9px;
     background: rgba(10, 20, 34, 0.94);
     -webkit-backdrop-filter: blur(12px) saturate(120%); backdrop-filter: blur(12px) saturate(120%);
@@ -684,7 +684,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .pnotes li::before { content: "·"; position: absolute; left: 0; color: var(--gold); }
 
   /* ---------- 3단 패키지 · 간편 견적 ---------- */
-  #price, #pkg, #b2b { scroll-margin-top: 62px; }
+  #price, #pkg, #b2b { scroll-margin-top: 108px; }
 
   .pkg-stair { display: grid; gap: 8px; margin-top: 15px; }
   .pkg-card {
@@ -1194,7 +1194,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .sheet-actions .btn { flex: 1; min-height: 46px; font-size: 14px; }
 
   /* ---------- FAQ ---------- */
-  #faq { scroll-margin-top: 62px; }
+  #faq { scroll-margin-top: 108px; }
   .faq-list { margin-top: 16px; border-top: 1px solid var(--line); }
   .faq-q { border-bottom: 1px solid var(--line-2); }
   .faq-q summary {
@@ -1278,7 +1278,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .as-points span { font-size: 10.5px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-2); background: rgba(255,255,255,0.025); }
 
   /* ---------- 원스톱 케어 (입주·이사 부대 직영·직발주) ---------- */
-  #care { scroll-margin-top: 62px; }
+  #care { scroll-margin-top: 108px; }
   .care-sheet {
     border: 1px solid rgba(216, 182, 127, 0.32); border-radius: var(--radius); overflow: hidden;
     background:
@@ -1447,6 +1447,131 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   ]
 }
 </script>
+
+<style id="fi5s-style">
+  /* ===== 5초 진입 개편 (2026-12-25): 상단 퀵 탭 ===== */
+  .qnav { border-top: 1px solid var(--line-2); }
+  .qnav-in { max-width: 430px; margin: 0 auto; padding: 0 12px; display: flex; align-items: stretch; gap: 2px;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .qnav-in::-webkit-scrollbar { display: none; }
+  .qnav a { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    padding: 0 12px; font-size: 13px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-2);
+    white-space: nowrap; border-bottom: 2px solid transparent; }
+  .qnav a.on { color: var(--gold); border-bottom-color: var(--gold); }
+  .qnav a:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+  @media (min-width: 900px) { .qnav-in { max-width: 780px; padding: 0 32px; } .qnav a { padding: 0 16px; } }
+
+  /* ===== 5초 진입 개편: 2×2 사진 메뉴 ===== */
+  .qmenu { margin: 10px 0 2px; padding: 0; }
+  .qm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .qm { position: relative; display: block; aspect-ratio: 1 / 0.64; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--card); }
+  .qm picture { position: absolute; inset: 0; display: block; }
+  .qm img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qm::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(6, 12, 21, 0.96) 0%, rgba(6, 12, 21, 0.62) 42%, rgba(6, 12, 21, 0.06) 82%); }
+  .qm-b { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: block; padding: 8px 10px 9px; }
+  .qm-b b { display: block; font-size: 14px; font-weight: 700; color: #F5F7FA; letter-spacing: -0.03em; line-height: 1.28; }
+  .qm-b i { display: block; font-style: normal; margin-top: 2px; font-size: 10.5px; color: var(--gold); line-height: 1.3; }
+  .qm-tag { position: absolute; top: 8px; left: 8px; z-index: 1; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em; padding: 2px 6px; border-radius: 2px;
+    background: rgba(10, 20, 34, 0.74); border: 1px solid rgba(216, 182, 127, 0.34); color: var(--gold); }
+  .qm:active { transform: scale(0.99); }
+  @media (min-width: 900px) { .qm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  /* ===== 5초 진입 개편: 공지·안내 목록 ===== */
+  .nlist { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .nlist li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: baseline; gap: 8px;
+    padding: 11px 0; border-bottom: 1px solid var(--line-2); }
+  .nlist .n-cat { font-size: 10.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.03em; }
+  .nlist a, .nlist .n-t { font-size: 12.8px; color: var(--text); line-height: 1.5; word-break: keep-all; }
+  .nlist a { border-bottom: 1px solid transparent; }
+  .nlist a:active { border-bottom-color: var(--gold); }
+  .nlist time { font-family: 'Barlow Condensed', sans-serif; font-size: 10.5px; letter-spacing: 0.08em;
+    color: var(--muted); white-space: nowrap; }
+
+  /* ===== 5초 진입 개편: FAQ 목록 ===== */
+  .faq-more { display: flex; align-items: center; min-height: 46px; padding: 8px 0; font-size: 12.6px;
+    font-weight: 700; color: var(--gold); border-bottom: 1px solid var(--line-2); letter-spacing: -0.01em; }
+  .faq-q summary { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 30px 12px 0; }
+  .faq-q summary::after { top: 12px; right: 4px; font-size: 19px; }
+  .fq-m { display: inline-flex; align-items: center; gap: 6px; }
+  .fq-m b { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; color: var(--gold);
+    border: 1px solid rgba(216, 182, 127, 0.34); border-radius: 2px; padding: 1px 5px; }
+  .fq-m i { font-style: normal; font-family: 'Barlow Condensed', sans-serif; font-size: 10.5px;
+    letter-spacing: 0.08em; color: var(--muted); }
+
+  /* ===== 5초 진입 개편: index 첫 화면 압축 ===== */
+  .hero-v2 { padding: 8px 0 2px; }
+  .hero-v2 .hero-frame img { aspect-ratio: 16 / 9; object-position: 50% 62%; }
+  .hero-v2 .hero-body { margin-top: 9px; }
+  .hero-v2 .rule { margin-bottom: 4px; font-size: 10px; }
+  .hero-v2 h1 { font-size: 23px; line-height: 1.2; margin-bottom: 3px; }
+  .hero-v2 .lead { font-size: 12px; line-height: 1.5; }
+  .hero-v2 .price-line { margin-top: 6px; padding: 5px 8px; font-size: 11px; }
+  .hero-v2 .cta-pair { margin-top: 7px; }
+  .hero-v2 .btn-hero, .hero-v2 .btn-sms { min-height: 48px; }
+  .hero-v2 .btn-hero .bh-t { font-size: 13px; }
+  .hero-v2 .btn-hero .bh-n { font-size: 11.5px; }
+  .hero-v2 .btn-sms { font-size: 12.5px; }
+  .hero-proof { margin-top: 5px; font-size: 10px; }
+  @media (min-width: 900px) {
+    .hero-v2 { padding: 18px 0 8px; }
+    .hero-v2 .hero-frame img { aspect-ratio: 3 / 4; object-position: 50% 50%; }
+    .hero-v2 .hero-body { margin-top: 0; }
+    .hero-v2 h1 { font-size: 34px; }
+    .hero-v2 .lead { font-size: 14px; }
+    .hero-v2 .btn-hero, .hero-v2 .btn-sms { min-height: 50px; }
+  }
+
+  /* ===== 5초 진입 개편: 시공사례 검색·유형·보기 도구 ===== */
+  .ctools { margin: 12px 0 2px; }
+  .c-search { position: relative; display: flex; align-items: center; gap: 8px; min-height: 46px;
+    padding: 0 10px 0 36px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
+  .c-search .c-ico { position: absolute; left: 11px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%);
+    color: var(--gold); pointer-events: none; }
+  .c-search input { flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; background: none;
+    color: var(--text); font: inherit; font-size: 13.5px; letter-spacing: -0.01em; }
+  .c-search input::placeholder { color: var(--muted); opacity: 0.9; }
+  .c-search input::-webkit-search-cancel-button { display: none; }
+  .c-search button { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; color: var(--text-2);
+    background: rgba(255, 255, 255, 0.07); font-size: 13px; line-height: 1; }
+  .c-search button[hidden] { display: none; }
+  .c-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .c-type, .c-view { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--line-2); border-radius: 8px; }
+  .c-type[hidden] { display: none; }
+  .ct-b, .cv-b { min-height: 38px; padding: 0 11px; border-radius: 6px; font-size: 12.2px; font-weight: 700;
+    color: var(--text-2); white-space: nowrap; }
+  .ct-b.on, .cv-b.on { background: rgba(216, 182, 127, 0.16); color: var(--gold); box-shadow: inset 0 0 0 1px rgba(216, 182, 127, 0.45); }
+  .c-count { margin-top: 8px; font-size: 11px; color: var(--muted); letter-spacing: -0.01em; }
+  .c-empty { margin-top: 6px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 6px;
+    font-size: 12px; color: var(--text-2); line-height: 1.55; word-break: keep-all; }
+  .c-empty[hidden], .c-all[hidden] { display: none; }
+  .c-all { margin-top: 8px; padding: 4px 10px 8px; border: 1px solid var(--line); border-radius: 8px;
+    background: rgba(216, 182, 127, 0.05); }
+  .ca-head { padding: 7px 0 5px; font-size: 11.5px; font-weight: 700; color: var(--gold); letter-spacing: -0.01em; }
+  .ca-none, .ca-more { padding: 4px 0; font-size: 11.5px; color: var(--text-2); }
+  .ca-item { display: flex; flex-direction: column; gap: 1px; padding: 9px 0; border-top: 1px solid var(--line-2); }
+  .ca-item .ca-p { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; letter-spacing: 0.08em; color: var(--muted); }
+  .ca-item b { font-size: 12.6px; font-weight: 600; color: var(--text); line-height: 1.45; word-break: keep-all; }
+  .ca-item:active b { color: var(--gold); }
+  .case.cv-flash { box-shadow: 0 0 0 2px var(--gold); }
+  .case:target { box-shadow: 0 0 0 2px rgba(216, 182, 127, 0.8); }
+  article.case[hidden] { display: none !important; }
+
+  /* ===== 5초 진입 개편: 2열 썸네일 보기 ===== */
+  .cases.cv-thumb { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .cv-thumb .case { border-radius: 6px; box-shadow: none; }
+  .cv-thumb .case-lead img { aspect-ratio: 1 / 1; object-fit: cover; height: auto; }
+  .cv-thumb .case-tag { display: none; }
+  .cv-thumb .case-body { padding: 7px 8px 8px; }
+  .cv-thumb .case-top { display: block; }
+  .cv-thumb .case-date { display: block; font-size: 9.5px; }
+  .cv-thumb .case h3 { margin-top: 1px; font-size: 11.2px; line-height: 1.38; letter-spacing: -0.02em;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cv-thumb .case p, .cv-thumb .case .chips, .cv-thumb .case .case-strip, .cv-thumb .case .case-gal { display: none; }
+  @media (min-width: 900px) { .cases.cv-thumb { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
 </head>
 <body>
 
@@ -1462,6 +1587,16 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
       010-3980-7566
     </a>
   </div>
+  <nav class="qnav" aria-label="빠른 메뉴">
+    <div class="qnav-in">
+      <a href="index.html">홈</a>
+      <a href="bathroom-full.html">전체 리모델링</a>
+      <a href="bathroom-part.html">부분·도기교체</a>
+      <a href="cases.html" class="on" aria-current="page">시공사례</a>
+      <a href="price.html">정찰가</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </nav>
 </header>
 
 <main class="wrap">
@@ -1493,6 +1628,29 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
         </div>
       </div>
 
+            <!-- 5S TOOLS: 검색·유형 필터·보기 전환 -->
+      <div class="ctools" id="ctools">
+        <div class="c-search">
+          <svg class="c-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+          <input id="cSearch" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="지역·아파트명·자재 검색 (예: 해운대, 포세린)" aria-label="시공사례 검색">
+          <button type="button" id="cSearchClear" aria-label="검색어 지우기" hidden>✕</button>
+        </div>
+        <div class="c-row">
+          <div class="c-type" role="group" aria-label="욕실(습식) 유형">
+            <button type="button" class="ct-b on" data-t="all" aria-pressed="true">전체</button>
+            <button type="button" class="ct-b" data-t="shower" aria-pressed="false">샤워형</button>
+            <button type="button" class="ct-b" data-t="tub" aria-pressed="false">욕조형</button>
+          </div>
+          <div class="c-view" role="group" aria-label="보기 방식">
+            <button type="button" class="cv-b on" data-v="card" aria-pressed="true">카드</button>
+            <button type="button" class="cv-b" data-v="thumb" aria-pressed="false">썸네일</button>
+          </div>
+        </div>
+        <p class="c-count" id="cCount" aria-live="polite"></p>
+        <p class="c-empty" id="cEmpty" hidden>이 페이지에는 검색 결과가 없습니다. 아래 전체 현장 검색 결과를 확인해 보세요.</p>
+        <div class="c-all" id="cAll" hidden></div>
+      </div>
+
       <nav class="pager" aria-label="시공사례 페이지">
         <a class="pager-nav" href="cases-2.html" >이전</a>
         <a href="cases.html">1</a>
@@ -1511,7 +1669,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
         <div class="g-txt"><h3>욕실(습식) 이어서 <span class="g-n">21</span></h3><p>앞 페이지에서 이어지는 현장입니다.</p></div>
       </div>
       <div class="cases">
-<article class="case" id="work-img-t97-14497-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t97-14497-jpg" data-wt="tub" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="완공 · 베이지 타일과 은경 슬라이딩장 크게 보기" data-full="img/t97-14497.jpg" data-cap="완공 · 베이지 타일과 은경 슬라이딩장">
             <picture><source type="image/webp" srcset="img/w/t97-14497-400.webp 400w, img/w/t97-14497-800.webp 800w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t97-14497.jpg" data-webp="1"  alt="완공 · 베이지 타일과 은경 슬라이딩장" loading="lazy" width="1000" height="1000"></picture>
             <span class="case-tag">베이지</span>
@@ -1533,7 +1691,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 6장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-t96-14650-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t96-14650-jpg" data-wt="tub" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="완공 · LED 수전과 샤워기 크게 보기" data-full="img/t96-14650.jpg" data-cap="완공 · LED 수전과 샤워기">
             <picture><source type="image/webp" srcset="img/w/t96-14650-400.webp 400w, img/w/t96-14650-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t96-14650.jpg" data-webp="1"  alt="완공 · LED 수전과 샤워기" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">습식 타일</span>
@@ -1556,7 +1714,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 6장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-t95-14775-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t95-14775-jpg" data-wt="shower" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="완공 · 샤워 공간 전체 크게 보기" data-full="img/t95-14775.jpg" data-cap="완공 · 샤워 공간 전체">
             <picture><source type="image/webp" srcset="img/w/t95-14775-400.webp 400w, img/w/t95-14775-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t95-14775.jpg" data-webp="1"  alt="완공 · 샤워 공간 전체" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">습식 타일</span>
@@ -1579,7 +1737,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 5장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-t94-14346-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t94-14346-jpg" data-wt="shower" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 투톤 그레이 샤워형 완공 크게 보기" data-full="img/t94-14346.jpg" data-cap="부산 아파트 · 투톤 그레이 샤워형 완공">
             <picture><source type="image/webp" srcset="img/w/t94-14346-400.webp 400w, img/w/t94-14346-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t94-14346.jpg" data-webp="1"  alt="부산 아파트 · 투톤 그레이 샤워형 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">습식 타일</span>
@@ -1602,7 +1760,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 5장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-t93-14212-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t93-14212-jpg" data-wt="tub" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 투톤 그레이 욕조형 완공 크게 보기" data-full="img/t93-14212.jpg" data-cap="부산 아파트 · 투톤 그레이 욕조형 완공">
             <picture><source type="image/webp" srcset="img/w/t93-14212-400.webp 400w, img/w/t93-14212-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t93-14212.jpg" data-webp="1"  alt="부산 아파트 · 투톤 그레이 욕조형 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">습식 타일</span>
@@ -1625,7 +1783,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 5장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-t91-14191-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t91-14191-jpg" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 라이트 베이지 타일과 네이비 팔각거울 완공 크게 보기" data-full="img/t91-14191.jpg" data-cap="부산 아파트 · 라이트 베이지 타일과 네이비 팔각거울 완공">
             <picture><source type="image/webp" srcset="img/w/t91-14191-400.webp 400w, img/w/t91-14191-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t91-14191.jpg" data-webp="1"  alt="부산 아파트 · 라이트 베이지 타일과 네이비 팔각거울 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">습식 타일</span>
@@ -1646,7 +1804,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 5장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-t90-14402-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t90-14402-jpg" data-wt="shower" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 화이트 격자 타일과 우드 선반 거울장 완공 크게 보기" data-full="img/t90-14402.jpg" data-cap="부산 아파트 · 화이트 격자 타일과 우드 선반 거울장 완공">
             <picture><source type="image/webp" srcset="img/w/t90-14402-400.webp 400w, img/w/t90-14402-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t90-14402.jpg" data-webp="1"  alt="부산 아파트 · 화이트 격자 타일과 우드 선반 거울장 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">습식 타일</span>
@@ -1665,7 +1823,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 3장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-t89-13935-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t89-13935-jpg" data-wt="tub" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 매립형 욕조와 라이트그레이 타일 완공 크게 보기" data-full="img/t89-13935.jpg" data-cap="부산 아파트 · 매립형 욕조와 라이트그레이 타일 완공">
             <picture><source type="image/webp" srcset="img/w/t89-13935-400.webp 400w, img/w/t89-13935-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t89-13935.jpg" data-webp="1"  alt="부산 아파트 · 매립형 욕조와 라이트그레이 타일 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">습식 타일</span>
@@ -1686,7 +1844,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 5장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-t88-13941-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t88-13941-jpg" data-wt="shower" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 그레이 타일과 블랙 팔각거울·격자 파티션 완공 크게 보기" data-full="img/t88-13941.jpg" data-cap="부산 아파트 · 그레이 타일과 블랙 팔각거울·격자 파티션 완공">
             <picture><source type="image/webp" srcset="img/w/t88-13941-400.webp 400w, img/w/t88-13941-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t88-13941.jpg" data-webp="1"  alt="부산 아파트 · 그레이 타일과 블랙 팔각거울·격자 파티션 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">습식 타일</span>
@@ -1705,7 +1863,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 3장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-t87-13900-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t87-13900-jpg" data-wt="shower" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 모카·브라운 질감 타일과 브론즈 파티션 완공 크게 보기" data-full="img/t87-13900.jpg" data-cap="부산 아파트 · 모카·브라운 질감 타일과 브론즈 파티션 완공">
             <picture><source type="image/webp" srcset="img/w/t87-13900-400.webp 400w, img/w/t87-13900-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t87-13900.jpg" data-webp="1"  alt="부산 아파트 · 모카·브라운 질감 타일과 브론즈 파티션 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">습식 타일</span>
@@ -1727,7 +1885,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 4장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-hs53-c-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-hs53-c-jpg" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 그레이 스톤 타일 욕실 완공, 다크그레이 바닥과 천장 돔 크게 보기" data-full="img/hs53-c.jpg" data-cap="부산 아파트 · 그레이 마블 벽타일과 다크그레이 바닥타일, 천장 돔 간접등 완공">
             <picture><source type="image/webp" srcset="img/w/hs53-c-400.webp 400w, img/w/hs53-c-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/hs53-c.jpg" data-webp="1"  alt="부산 아파트 그레이 스톤 타일 욕실 리모델링 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">습식 타일</span>
@@ -1748,7 +1906,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 3장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-ws1-13216-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-ws1-13216-jpg" data-wt="shower" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="전원주택 창문형 욕실 · 화이트 300각 타일과 우드 오픈 거울장 완공 크게 보기" data-full="img/ws1-13216.jpg" data-cap="전원주택 창문형 욕실 · 화이트 300각 타일과 우드 오픈 거울장 완공">
             <picture><source type="image/webp" srcset="img/w/ws1-13216-400.webp 400w, img/w/ws1-13216-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/ws1-13216.jpg" data-webp="1"  alt="전원주택 단독주택 창문형 습식 타일 욕실 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">습식 300각 타일</span>
@@ -1770,7 +1928,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 2장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-ws2-13221-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-ws2-13221-jpg" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="투톤 그레이·화이트 젠다이 습식 타일 욕실 완공 크게 보기" data-full="img/ws2-13221.jpg" data-cap="투톤 그레이·화이트 젠다이 습식 타일 욕실 완공">
             <picture><source type="image/webp" srcset="img/w/ws2-13221-400.webp 400w, img/w/ws2-13221-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/ws2-13221.jpg" data-webp="1"  alt="부산 아파트 투톤 그레이 화이트 젠다이 습식 타일 욕실 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">습식 젠다이</span>
@@ -1791,7 +1949,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 2장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-ws4-12963-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-ws4-12963-jpg" data-wt="shower" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="그레이·화이트 모던 습식 타일 욕실 시공 크게 보기" data-full="img/ws4-12963.jpg" data-cap="그레이·화이트 모던 습식 타일 욕실 시공">
             <picture><source type="image/webp" srcset="img/w/ws4-12963-400.webp 400w, img/w/ws4-12963-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/ws4-12963.jpg" data-webp="1"  alt="부산 아파트 그레이 화이트 모던 습식 타일 욕실" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">습식 타일</span>
@@ -1813,7 +1971,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 4장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-hs57-13382-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-hs57-13382-jpg" data-wt="shower" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 다크그레이 대형 타일과 브론즈 파티션, 해바라기 수전 완공 크게 보기" data-full="img/hs57-13382.jpg" data-cap="부산 아파트 · 다크그레이 대형 타일과 브론즈 파티션, 해바라기 수전 완공">
             <picture><source type="image/webp" srcset="img/w/hs57-13382-400.webp 400w, img/w/hs57-13382-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/hs57-13382.jpg" data-webp="1"  alt="부산 아파트 다크그레이 타일 브론즈 파티션 습식 욕실 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">다크그레이 타일</span>
@@ -1837,7 +1995,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 5장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-hs59-13636-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-hs59-13636-jpg" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 젠다이 하부 간접조명과 다크그레이 모던 타일 완공 크게 보기" data-full="img/hs59-13636.jpg" data-cap="부산 아파트 · 젠다이 하부 간접조명과 다크그레이 모던 타일 완공">
             <picture><source type="image/webp" srcset="img/w/hs59-13636-400.webp 400w, img/w/hs59-13636-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/hs59-13636.jpg" data-webp="1"  alt="부산 아파트 젠다이 하부 간접조명 습식 타일 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">젠다이 간접조명</span>
@@ -1861,7 +2019,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 5장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-hs60-13640-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-hs60-13640-jpg" data-wt="shower" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 레이저 수평 정밀 시공, 그레이 타일과 타원형 거울 완공 크게 보기" data-full="img/hs60-13640.jpg" data-cap="부산 아파트 · 레이저 수평 정밀 시공, 그레이 타일과 타원형 거울 완공">
             <picture><source type="image/webp" srcset="img/w/hs60-13640-400.webp 400w, img/w/hs60-13640-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/hs60-13640.jpg" data-webp="1"  alt="부산 아파트 레이저 수평 그레이 타일 타원 거울 습식 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">레이저 수평</span>
@@ -1886,7 +2044,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 6장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-hs61-13532-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-hs61-13532-jpg" data-wt="tub" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="부산 아파트 · 비앙코 마블 300×600 풀타일 욕실 완공 크게 보기" data-full="img/hs61-13532.jpg" data-cap="부산 아파트 · 비앙코 마블 300×600 풀타일 욕실 완공">
             <picture><source type="image/webp" srcset="img/w/hs61-13532-400.webp 400w, img/w/hs61-13532-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/hs61-13532.jpg" data-webp="1"  alt="부산 아파트 비앙코 마블 300x600 풀타일 욕실 완공" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">보양·정밀실측</span>
@@ -1912,7 +2070,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 7장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-k2-1-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-k2-1-jpg" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="김해 아파트 거실 욕실 욕조형 완공 크게 보기" data-full="img/k2-1.jpg" data-cap="김해 아파트 · 거실 욕실(욕조형) 완공 — 화이트 마블 벽타일·테라조 바닥·욕조·해바라기 수전">
             <picture><source type="image/webp" srcset="img/w/k2-1-400.webp 400w, img/w/k2-1-800.webp 800w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/k2-1.jpg" data-webp="1"  alt="김해 아파트 욕실 리모델링 거실 욕실 욕조형 완공" loading="lazy" width="1000" height="1333"></picture>
             <span class="case-tag">아파트 욕실 2칸</span>
@@ -1933,7 +2091,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             </div>
           </div>
         </article>
-<article class="case" id="work-img-gj-1-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-gj-1-jpg" data-wt="shower" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="금정구 빌라 실속 욕실 완공 정면 크게 보기" data-full="img/gj-1.jpg" data-cap="부산 금정구 빌라 · 전세·임대용 실속 욕실 2일 완성">
             <picture><source type="image/webp" srcset="img/w/gj-1-400.webp 400w, img/w/gj-1-800.webp 800w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/gj-1.jpg" data-webp="1"  alt="부산 금정구 빌라 실속형 욕실 리모델링 완성 사진" loading="lazy" width="1000" height="750"></picture>
             <span class="case-tag">빌라 욕실 기본공사</span>
@@ -1954,7 +2112,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             </div>
           </div>
         </article>
-<article class="case" id="work-img-s6-1-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-s6-1-jpg" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="서면6차 욕실 완공 전경 크게 보기" data-full="img/s6-1.jpg" data-cap="부산진구 범천동 · 서면6차 아파트 욕실 전체 리모델링 완공">
             <picture><source type="image/webp" srcset="img/w/s6-1-400.webp 400w, img/w/s6-1-800.webp 800w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/s6-1.jpg" data-webp="1"  alt="부산진구 범천동 서면6차 아파트 욕실 리모델링 완성 사진" loading="lazy" width="1000" height="1333"></picture>
             <span class="case-tag">아파트 욕실 전체</span>
@@ -1986,7 +2144,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
         </div>
       </div>
       <div class="cases">
-<article class="case" id="work-img-t149-19976-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t149-19976-jpg" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="완공 · 600각 유광 마블 타일 현관 바닥 크게 보기" data-full="img/t149-19976.jpg" data-cap="완공 · 600각 유광 마블 타일 현관 바닥">
             <picture><source type="image/webp" srcset="img/w/t149-19976-400.webp 400w, img/w/t149-19976-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t149-19976.jpg" data-webp="1"  alt="완공 · 600각 유광 마블 타일 현관 바닥" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">현관 바닥·유광 마블</span>
@@ -2004,7 +2162,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 1장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-t138-18805-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t138-18805-jpg" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="완공 · 폴딩도어와 비앙코 마블 바닥 크게 보기" data-full="img/t138-18805.jpg" data-cap="완공 · 폴딩도어와 비앙코 마블 바닥">
             <picture><source type="image/webp" srcset="img/w/t138-18805-400.webp 400w, img/w/t138-18805-800.webp 800w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t138-18805.jpg" data-webp="1"  alt="완공 · 폴딩도어와 비앙코 마블 바닥" loading="lazy" width="1000" height="750"></picture>
             <span class="case-tag">해운대 마리나·폴딩도어</span>
@@ -2026,7 +2184,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 5장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-t137-18478-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t137-18478-jpg" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="완공 · 청록 우드 쪽마루 타일 크게 보기" data-full="img/t137-18478.jpg" data-cap="완공 · 청록 우드 쪽마루 타일">
             <picture><source type="image/webp" srcset="img/w/t137-18478-400.webp 400w, img/w/t137-18478-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t137-18478.jpg" data-webp="1"  alt="완공 · 청록 우드 쪽마루 타일" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">청록 쪽마루</span>
@@ -2042,7 +2200,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 1장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-t133-18372-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t133-18372-jpg" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="완공 · 비앙코 마블 바닥과 큐브 벽타일 크게 보기" data-full="img/t133-18372.jpg" data-cap="완공 · 비앙코 마블 바닥과 큐브 벽타일">
             <picture><source type="image/webp" srcset="img/w/t133-18372-400.webp 400w, img/w/t133-18372-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t133-18372.jpg" data-webp="1"  alt="완공 · 비앙코 마블 바닥과 큐브 벽타일" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">베란다·3D 큐브 타일</span>
@@ -2064,7 +2222,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
             <p class="gal-hint">사진 6장 · 옆으로 넘기거나 눌러 크게 보세요</p>
           </div>
         </article>
-<article class="case" id="work-img-t123-17313-jpg" style="scroll-margin-top:84px">
+<article class="case" id="work-img-t123-17313-jpg" style="scroll-margin-top:130px">
           <figure class="case-lead" role="button" tabindex="0" aria-label="완공 · 다크그레이 타일 크게 보기" data-full="img/t123-17313.jpg" data-cap="완공 · 다크그레이 타일">
             <picture><source type="image/webp" srcset="img/w/t123-17313-400.webp 400w, img/w/t123-17313-750.webp 750w" sizes="(max-width: 460px) 100vw, 390px"><img src="img/t123-17313.jpg" data-webp="1"  alt="완공 · 다크그레이 타일" loading="lazy" width="750" height="1000"></picture>
             <span class="case-tag">베란다 다크그레이</span>
@@ -2115,7 +2273,6 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
       <a href="index.html#privacy">개인정보 처리 안내</a>
       <a href="https://o2o.ohou.se/partner/myhome/17275987">오늘의집</a>
       <a href="https://m.place.naver.com/place/2094208508/home">네이버 플레이스</a>
-      <a href="https://soomgo.com/profile/users/9651738">숨고</a>
     </div>
   </footer>
 
@@ -2158,6 +2315,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
 </div>
 
 <script src="app.js" defer></script>
+<script src="fi5s.js" defer></script>
 <script src="analytics.js" defer></script>
 </body>
 </html>

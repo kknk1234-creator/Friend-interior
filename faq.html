@@ -273,7 +273,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .rv-btn .out { font-size: 12px; opacity: .8; }
 
   /* award section */
-  .award { scroll-margin-top: 60px; }
+  .award { scroll-margin-top: 106px; }
   .award-card {
     margin-top: 14px;
     padding: 7px;
@@ -484,7 +484,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
 
   /* work field filter */
   .wf {
-    position: sticky; top: 52px; z-index: 30;
+    position: sticky; top: 98px; z-index: 30;
     margin: 0 -20px; padding: 8px 20px 9px;
     background: rgba(10, 20, 34, 0.94);
     -webkit-backdrop-filter: blur(12px) saturate(120%); backdrop-filter: blur(12px) saturate(120%);
@@ -594,8 +594,8 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .area.gold { color: var(--gold); border-color: rgba(216, 182, 127, 0.34); background: rgba(216, 182, 127, 0.07); }
 
   /* ---------- 정찰가 (도기·수전) ---------- */
-  #price { scroll-margin-top: 62px; }
-  #work { scroll-margin-top: 62px; }
+  #price { scroll-margin-top: 108px; }
+  #work { scroll-margin-top: 108px; }
   .jump { display: flex; gap: 5px; margin: 12px 0 -12px; overflow-x: auto; scrollbar-width: none; }
   .jump::-webkit-scrollbar { display: none; }
   .jump a {
@@ -628,7 +628,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .mg-t span { display: block; margin-top: 1px; font-size: 10px; color: var(--muted); line-height: 1.35; }
 
   .pf {
-    position: sticky; top: 52px; z-index: 30;
+    position: sticky; top: 98px; z-index: 30;
     margin: 18px -20px 0; padding: 8px 20px 9px;
     background: rgba(10, 20, 34, 0.94);
     -webkit-backdrop-filter: blur(12px) saturate(120%); backdrop-filter: blur(12px) saturate(120%);
@@ -684,7 +684,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .pnotes li::before { content: "·"; position: absolute; left: 0; color: var(--gold); }
 
   /* ---------- 3단 패키지 · 간편 견적 ---------- */
-  #price, #pkg, #b2b { scroll-margin-top: 62px; }
+  #price, #pkg, #b2b { scroll-margin-top: 108px; }
 
   .pkg-stair { display: grid; gap: 8px; margin-top: 15px; }
   .pkg-card {
@@ -1194,7 +1194,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .sheet-actions .btn { flex: 1; min-height: 46px; font-size: 14px; }
 
   /* ---------- FAQ ---------- */
-  #faq { scroll-margin-top: 62px; }
+  #faq { scroll-margin-top: 108px; }
   .faq-list { margin-top: 16px; border-top: 1px solid var(--line); }
   .faq-q { border-bottom: 1px solid var(--line-2); }
   .faq-q summary {
@@ -1278,7 +1278,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .as-points span { font-size: 10.5px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-2); background: rgba(255,255,255,0.025); }
 
   /* ---------- 원스톱 케어 (입주·이사 부대 직영·직발주) ---------- */
-  #care { scroll-margin-top: 62px; }
+  #care { scroll-margin-top: 108px; }
   .care-sheet {
     border: 1px solid rgba(216, 182, 127, 0.32); border-radius: var(--radius); overflow: hidden;
     background:
@@ -1626,7 +1626,6 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   "sameAs": [
     "https://m.place.naver.com/place/2094208508/home",
     "https://o2o.ohou.se/partner/myhome/17275987",
-    "https://soomgo.com/profile/users/9651738",
     "https://friendinterior-busan.blogspot.com",
     "https://www.daangn.com/kr/local-profile/%ED%94%84%EB%A0%8C%EB%93%9C%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4-f7rxqjo8zanu/"
   ]
@@ -1784,6 +1783,83 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   ]
 }
 </script>
+
+<style id="fi5s-style">
+  /* ===== 5초 진입 개편 (2026-12-25): 상단 퀵 탭 ===== */
+  .qnav { border-top: 1px solid var(--line-2); }
+  .qnav-in { max-width: 430px; margin: 0 auto; padding: 0 12px; display: flex; align-items: stretch; gap: 2px;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .qnav-in::-webkit-scrollbar { display: none; }
+  .qnav a { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    padding: 0 12px; font-size: 13px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-2);
+    white-space: nowrap; border-bottom: 2px solid transparent; }
+  .qnav a.on { color: var(--gold); border-bottom-color: var(--gold); }
+  .qnav a:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+  @media (min-width: 900px) { .qnav-in { max-width: 780px; padding: 0 32px; } .qnav a { padding: 0 16px; } }
+
+  /* ===== 5초 진입 개편: 2×2 사진 메뉴 ===== */
+  .qmenu { margin: 10px 0 2px; padding: 0; }
+  .qm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .qm { position: relative; display: block; aspect-ratio: 1 / 0.64; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--card); }
+  .qm picture { position: absolute; inset: 0; display: block; }
+  .qm img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qm::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(6, 12, 21, 0.96) 0%, rgba(6, 12, 21, 0.62) 42%, rgba(6, 12, 21, 0.06) 82%); }
+  .qm-b { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: block; padding: 8px 10px 9px; }
+  .qm-b b { display: block; font-size: 14px; font-weight: 700; color: #F5F7FA; letter-spacing: -0.03em; line-height: 1.28; }
+  .qm-b i { display: block; font-style: normal; margin-top: 2px; font-size: 10.5px; color: var(--gold); line-height: 1.3; }
+  .qm-tag { position: absolute; top: 8px; left: 8px; z-index: 1; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em; padding: 2px 6px; border-radius: 2px;
+    background: rgba(10, 20, 34, 0.74); border: 1px solid rgba(216, 182, 127, 0.34); color: var(--gold); }
+  .qm:active { transform: scale(0.99); }
+  @media (min-width: 900px) { .qm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  /* ===== 5초 진입 개편: 공지·안내 목록 ===== */
+  .nlist { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .nlist li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: baseline; gap: 8px;
+    padding: 11px 0; border-bottom: 1px solid var(--line-2); }
+  .nlist .n-cat { font-size: 10.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.03em; }
+  .nlist a, .nlist .n-t { font-size: 12.8px; color: var(--text); line-height: 1.5; word-break: keep-all; }
+  .nlist a { border-bottom: 1px solid transparent; }
+  .nlist a:active { border-bottom-color: var(--gold); }
+  .nlist time { font-family: 'Barlow Condensed', sans-serif; font-size: 10.5px; letter-spacing: 0.08em;
+    color: var(--muted); white-space: nowrap; }
+
+  /* ===== 5초 진입 개편: FAQ 목록 ===== */
+  .faq-more { display: flex; align-items: center; min-height: 46px; padding: 8px 0; font-size: 12.6px;
+    font-weight: 700; color: var(--gold); border-bottom: 1px solid var(--line-2); letter-spacing: -0.01em; }
+  .faq-q summary { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 30px 12px 0; }
+  .faq-q summary::after { top: 12px; right: 4px; font-size: 19px; }
+  .fq-m { display: inline-flex; align-items: center; gap: 6px; }
+  .fq-m b { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; color: var(--gold);
+    border: 1px solid rgba(216, 182, 127, 0.34); border-radius: 2px; padding: 1px 5px; }
+  .fq-m i { font-style: normal; font-family: 'Barlow Condensed', sans-serif; font-size: 10.5px;
+    letter-spacing: 0.08em; color: var(--muted); }
+
+  /* ===== 5초 진입 개편: index 첫 화면 압축 ===== */
+  .hero-v2 { padding: 8px 0 2px; }
+  .hero-v2 .hero-frame img { aspect-ratio: 16 / 9; object-position: 50% 62%; }
+  .hero-v2 .hero-body { margin-top: 9px; }
+  .hero-v2 .rule { margin-bottom: 4px; font-size: 10px; }
+  .hero-v2 h1 { font-size: 23px; line-height: 1.2; margin-bottom: 3px; }
+  .hero-v2 .lead { font-size: 12px; line-height: 1.5; }
+  .hero-v2 .price-line { margin-top: 6px; padding: 5px 8px; font-size: 11px; }
+  .hero-v2 .cta-pair { margin-top: 7px; }
+  .hero-v2 .btn-hero, .hero-v2 .btn-sms { min-height: 48px; }
+  .hero-v2 .btn-hero .bh-t { font-size: 13px; }
+  .hero-v2 .btn-hero .bh-n { font-size: 11.5px; }
+  .hero-v2 .btn-sms { font-size: 12.5px; }
+  .hero-proof { margin-top: 5px; font-size: 10px; }
+  @media (min-width: 900px) {
+    .hero-v2 { padding: 18px 0 8px; }
+    .hero-v2 .hero-frame img { aspect-ratio: 3 / 4; object-position: 50% 50%; }
+    .hero-v2 .hero-body { margin-top: 0; }
+    .hero-v2 h1 { font-size: 34px; }
+    .hero-v2 .lead { font-size: 14px; }
+    .hero-v2 .btn-hero, .hero-v2 .btn-sms { min-height: 50px; }
+  }
+</style>
 </head>
 <body>
 
@@ -1799,6 +1875,16 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
       010-3980-7566
     </a>
   </div>
+  <nav class="qnav" aria-label="빠른 메뉴">
+    <div class="qnav-in">
+      <a href="index.html">홈</a>
+      <a href="bathroom-full.html">전체 리모델링</a>
+      <a href="bathroom-part.html">부분·도기교체</a>
+      <a href="cases.html">시공사례</a>
+      <a href="price.html">정찰가</a>
+      <a href="faq.html" class="on" aria-current="page">FAQ</a>
+    </div>
+  </nav>
 </header>
 
 <main class="wrap">
@@ -1813,19 +1899,30 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   <section class="pg-sec" id="faq">
     <p>부산에서 욕실 리모델링과 도기·수전 교체를 상담하실 때 가장 많이 받는 질문 12가지를 정리했습니다. 질문을 누르면 답이 열립니다. 금액은 홈페이지에 공개한 정찰가와 실제 시공 기준만 적었고, 현장마다 달라지는 부분은 실측 후 견적서로 안내합니다.</p>
     <div class="faq-list">
-      <details class="faq-q"><summary>Q1. 부산 욕실 리모델링 비용은 얼마인가요?</summary><p>욕실 전체 리모델링은 한 가지 금액으로 정해 두지 않습니다. 욕실 칸수와 면적, 철거 범위, 타일 규격, 도기·수전 사양에 따라 달라지고, 현장 실측 후 항목별 견적서로 금액을 확정합니다. 실측·출장비는 받지 않습니다. 홈페이지에 공개한 도기·수전 정찰가 19종의 설치 포함가는 양변기 <b>300,000원~490,000원</b>, 세면기 <b>270,000원~320,000원</b>, 세면수전 <b>95,000원~125,000원</b>, 샤워·욕조수전 <b>120,000원~270,000원</b>, 무광 스텐 스프레이건 <b>55,000원</b>이고, 자재만 구매할 때는 25,000원~355,000원입니다. 표시 금액은 부가세 포함입니다.</p></details>
-      <details class="faq-q"><summary>Q2. 도기·수전만 단품으로 교체할 수 있나요? 가격 기준은 어떻게 되나요?</summary><p>됩니다. 양변기·세면기·수전은 한 품목만 교체합니다. 설치 포함가에는 기존 도기·수전 탈거, 수거·폐기, 볼탑·플렉시블·앵글밸브 같은 부속, 실리콘 마감, 시공비가 들어갑니다. 작업 시간은 양변기 1~2시간, 세면기 2~3시간, 수전 1시간 안팎입니다. 배관 위치를 옮기거나 타일을 철거해야 하면 실측 후 견적서로 금액을 확정합니다. 자재만 구매하실 때는 매장 직접 수령 기준이고 배송은 별도 유료(별도 견적)이며, 기존 도기 수거는 포함되지 않습니다.</p></details>
-      <details class="faq-q"><summary>Q3. 600각 포세린 타일은 어떤 순서로 시공하나요?</summary><p>기존 타일·도기를 철거하고 폐기물을 반출한 뒤, 도막방수 1차와 미장방수 2차로 방수를 하고 경화 후 담수 테스트로 누수를 확인합니다. 그 다음 600각 포세린을 평탄클립으로 수평을 잡아 붙이고, 줄눈은 케라폭시로 마감합니다. 샤워 자리 바닥은 배수구 방향으로 경사를 잡고, 마지막에 도기·수전 설치와 실리콘 마감, 검수를 합니다.</p></details>
-      <details class="faq-q"><summary>Q4. 600각 포세린 시공에서 확인해야 하는 점은 무엇인가요?</summary><p>배수구와 바닥 경사, 타일 수평, 줄눈 폭과 케라폭시 마감 상태, 모서리·배수구 주변 방수 보강, 철거 후 기존 배관 상태입니다. 저희는 방수를 바탕 정리, 모서리·배수구 보강, 수용성 아스팔트 도막방수 1차, 미장방수 2차, 담수 테스트, 타일 시공 전 바탕 정리 순서로 합니다. 욕실 1칸·철거 포함 기준으로 대형 타일(600각·900각)은 4~5일, 600×1200 포세린은 5~6일 정도 걸리고, 배관 이동이 들어가면 기간이 늘어납니다.</p></details>
-      <details class="faq-q"><summary>Q5. 시공 후 A/S 기준은 어떻게 되나요?</summary><p>시공 하자는 <b>방수 3년</b>, <b>그 외 시공 2년</b>입니다. 급배수·설비, 타일·도배·도장·마루·장판·목공, 창호(유리 제외), 전기·조명이 포함됩니다. 도기·수전·조명·환풍기 같은 <b>제품 본체는 제조사 A/S</b> 기간을 따르고, 접수와 일정 조율은 저희가 대행합니다. 소모품(실리콘·코킹·줄눈 보수·전구·패킹 등), 사용자 과실, 기존 설비 문제, 외부 요인에 의한 하자는 무상 범위에서 빠집니다. 하자 접수는 증상과 사진을 010-3980-7566으로 문자 주시면 대표가 확인합니다.</p></details>
-      <details class="faq-q"><summary>Q6. 대표가 직접 시공하나요? 어떤 경력이 있나요?</summary><p>욕실 리모델링과 타일·도기·수전 교체는 대표 김원일이 실측부터 시공, 검수, A/S 접수까지 직접 맡습니다. 대표는 한샘 바스(BB테크 소속) 시공자 출신으로, 2019년 한샘 고객감동스타 표창장((주)한샘 대표이사, 2019.11.04)을 받았습니다. 표창장 실물 사진도 홈페이지에 올려 두었습니다.</p></details>
-      <details class="faq-q"><summary>Q7. 계약 전에 꼭 확인해야 할 항목은 무엇인가요?</summary><p>홈페이지의 무료 체크리스트 「인테리어 계약 전 반드시 확인할 10가지」에 정리해 두었습니다. 계약 상대와 책임자, 철거·폐기물 처리, 배관·전기·부대공사, 방수 방식과 검수, 자재 브랜드·모델·수량, 총액·인건비·부가세, 추가금 발생 조건, 공사기간·지연 대응, 결제와 공정 기록, 하자보수·사후관리입니다. 저희에게 공사를 맡기지 않으셔도 되고, 스마트폰 이미지와 인쇄용 PDF로 무료로 저장할 수 있습니다.</p></details>
-      <details class="faq-q"><summary>Q8. 부산 어디까지 출장·실측이 가능한가요? 상담은 어떻게 하나요?</summary><p>부산 16개 구·군 전 지역과 김해·양산 인근을 방문합니다. 실측과 출장비는 받지 않습니다. 전화 010-3980-7566으로 주시거나, 같은 번호로 지역과 원하는 공사, 욕실 사진 두세 장을 문자로 보내주시면 가능한 범위와 금액대를 회신드립니다. 영업시간은 매일 07:00~20:00입니다.</p></details>
-      <details class="faq-q"><summary>Q9. 아파트 전체 올수리나 상가 공사도 직접 계약할 수 있나요?</summary><p>프렌드인테리어는 욕실 리모델링, 타일 시공, 도기·수전 교체, 부분 보수 범위를 중심으로 시공합니다. 아파트 전체 올수리나 상가 전체 공사처럼 건설업 등록이 필요한 공사는 프렌드인테리어가 직접 도급·시공 계약을 하지 않고, 적법한 건설업 등록업체와 고객님 간 직접 계약 방식으로 안내해 드립니다. 상담과 현장 확인, 공사 범위 정리는 그대로 도와드리며, 등록 기준을 피하기 위한 계약 분할이나 명의대여는 하지 않습니다.</p></details>
-      <details class="faq-q"><summary>Q10. 욕실 전체 리모델링은 며칠 걸리나요?</summary><p>욕실 1칸·철거 포함 기준으로 표준 습식(300×600 국산 타일)은 3~4일, 대형 타일(600각·900각)은 4~5일, 600×1200 포세린은 5~6일 정도 걸립니다. 배관 이동이나 구조 변경이 들어가면 늘어납니다. 작업 시간은 09:00~16:30입니다.</p></details>
-      <details class="faq-q"><summary>Q11. 견적 범위 밖 추가 공사가 생기면 어떻게 하나요?</summary><p>철거 후 기존 배관 누수나 바탕 손상이 나오거나, 고객님이 공사 범위를 바꾸시는 경우에는 바로 진행하지 않습니다. 사진과 비용, 일정을 먼저 안내하고 문자·카톡 등 서면으로 동의를 받은 뒤에 진행합니다. 견적서에 적은 범위와 금액은 그대로 진행합니다.</p></details>
-      <details class="faq-q"><summary>Q12. 프렌드인테리어 사업자 정보와 연락처는 어떻게 되나요?</summary><p>상호는 프렌드인테리어(사업자등록상 상호 디엠세라믹), 대표자 김원일, 사업자등록번호 432-50-00745입니다. 주소는 부산광역시 동래구 서동중심로7번길 7 1층(명장동)이고, 전화는 010-3980-7566, 네이버 안심번호는 0507-1334-7566입니다. 영업시간은 매일 07:00~20:00이며, 실측·출장비는 받지 않습니다.</p></details>
+      <details class="faq-q"><summary>Q1. 부산 욕실 리모델링 비용은 얼마인가요?<span class="fq-m"><b>비용</b><i>2026.12</i></span></summary><p>욕실 전체 리모델링은 한 가지 금액으로 정해 두지 않습니다. 욕실 칸수와 면적, 철거 범위, 타일 규격, 도기·수전 사양에 따라 달라지고, 현장 실측 후 항목별 견적서로 금액을 확정합니다. 실측·출장비는 받지 않습니다. 홈페이지에 공개한 도기·수전 정찰가 19종의 설치 포함가는 양변기 <b>300,000원~490,000원</b>, 세면기 <b>270,000원~320,000원</b>, 세면수전 <b>95,000원~125,000원</b>, 샤워·욕조수전 <b>120,000원~270,000원</b>, 무광 스텐 스프레이건 <b>55,000원</b>이고, 자재만 구매할 때는 25,000원~355,000원입니다. 표시 금액은 부가세 포함입니다.</p></details>
+      <details class="faq-q"><summary>Q2. 도기·수전만 단품으로 교체할 수 있나요? 가격 기준은 어떻게 되나요?<span class="fq-m"><b>가격</b><i>2026.12</i></span></summary><p>됩니다. 양변기·세면기·수전은 한 품목만 교체합니다. 설치 포함가에는 기존 도기·수전 탈거, 수거·폐기, 볼탑·플렉시블·앵글밸브 같은 부속, 실리콘 마감, 시공비가 들어갑니다. 작업 시간은 양변기 1~2시간, 세면기 2~3시간, 수전 1시간 안팎입니다. 배관 위치를 옮기거나 타일을 철거해야 하면 실측 후 견적서로 금액을 확정합니다. 자재만 구매하실 때는 매장 직접 수령 기준이고 배송은 별도 유료(별도 견적)이며, 기존 도기 수거는 포함되지 않습니다.</p></details>
+      <details class="faq-q"><summary>Q3. 600각 포세린 타일은 어떤 순서로 시공하나요?<span class="fq-m"><b>시공</b><i>2026.12</i></span></summary><p>기존 타일·도기를 철거하고 폐기물을 반출한 뒤, 도막방수 1차와 미장방수 2차로 방수를 하고 경화 후 담수 테스트로 누수를 확인합니다. 그 다음 600각 포세린을 평탄클립으로 수평을 잡아 붙이고, 줄눈은 케라폭시로 마감합니다. 샤워 자리 바닥은 배수구 방향으로 경사를 잡고, 마지막에 도기·수전 설치와 실리콘 마감, 검수를 합니다.</p></details>
+      <details class="faq-q"><summary>Q4. 600각 포세린 시공에서 확인해야 하는 점은 무엇인가요?<span class="fq-m"><b>시공</b><i>2026.12</i></span></summary><p>배수구와 바닥 경사, 타일 수평, 줄눈 폭과 케라폭시 마감 상태, 모서리·배수구 주변 방수 보강, 철거 후 기존 배관 상태입니다. 저희는 방수를 바탕 정리, 모서리·배수구 보강, 수용성 아스팔트 도막방수 1차, 미장방수 2차, 담수 테스트, 타일 시공 전 바탕 정리 순서로 합니다. 욕실 1칸·철거 포함 기준으로 대형 타일(600각·900각)은 4~5일, 600×1200 포세린은 5~6일 정도 걸리고, 배관 이동이 들어가면 기간이 늘어납니다.</p></details>
+      <details class="faq-q"><summary>Q5. 시공 후 A/S 기준은 어떻게 되나요?<span class="fq-m"><b>A/S</b><i>2026.12</i></span></summary><p>시공 하자는 <b>방수 3년</b>, <b>그 외 시공 2년</b>입니다. 급배수·설비, 타일·도배·도장·마루·장판·목공, 창호(유리 제외), 전기·조명이 포함됩니다. 도기·수전·조명·환풍기 같은 <b>제품 본체는 제조사 A/S</b> 기간을 따르고, 접수와 일정 조율은 저희가 대행합니다. 소모품(실리콘·코킹·줄눈 보수·전구·패킹 등), 사용자 과실, 기존 설비 문제, 외부 요인에 의한 하자는 무상 범위에서 빠집니다. 하자 접수는 증상과 사진을 010-3980-7566으로 문자 주시면 대표가 확인합니다.</p></details>
+      <details class="faq-q"><summary>Q6. 대표가 직접 시공하나요? 어떤 경력이 있나요?<span class="fq-m"><b>경력</b><i>2026.12</i></span></summary><p>욕실 리모델링과 타일·도기·수전 교체는 대표 김원일이 실측부터 시공, 검수, A/S 접수까지 직접 맡습니다. 대표는 한샘 바스(BB테크 소속) 시공자 출신으로, 2019년 한샘 고객감동스타 표창장((주)한샘 대표이사, 2019.11.04)을 받았습니다. 표창장 실물 사진도 홈페이지에 올려 두었습니다.</p></details>
+      <details class="faq-q"><summary>Q7. 계약 전에 꼭 확인해야 할 항목은 무엇인가요?<span class="fq-m"><b>계약</b><i>2026.12</i></span></summary><p>홈페이지의 무료 체크리스트 「인테리어 계약 전 반드시 확인할 10가지」에 정리해 두었습니다. 계약 상대와 책임자, 철거·폐기물 처리, 배관·전기·부대공사, 방수 방식과 검수, 자재 브랜드·모델·수량, 총액·인건비·부가세, 추가금 발생 조건, 공사기간·지연 대응, 결제와 공정 기록, 하자보수·사후관리입니다. 저희에게 공사를 맡기지 않으셔도 되고, 스마트폰 이미지와 인쇄용 PDF로 무료로 저장할 수 있습니다.</p></details>
+      <details class="faq-q"><summary>Q8. 부산 어디까지 출장·실측이 가능한가요? 상담은 어떻게 하나요?<span class="fq-m"><b>상담</b><i>2026.12</i></span></summary><p>부산 16개 구·군 전 지역과 김해·양산 인근을 방문합니다. 실측과 출장비는 받지 않습니다. 전화 010-3980-7566으로 주시거나, 같은 번호로 지역과 원하는 공사, 욕실 사진 두세 장을 문자로 보내주시면 가능한 범위와 금액대를 회신드립니다. 영업시간은 매일 07:00~20:00입니다.</p></details>
+      <details class="faq-q"><summary>Q9. 아파트 전체 올수리나 상가 공사도 직접 계약할 수 있나요?<span class="fq-m"><b>공사 범위</b><i>2026.12</i></span></summary><p>프렌드인테리어는 욕실 리모델링, 타일 시공, 도기·수전 교체, 부분 보수 범위를 중심으로 시공합니다. 아파트 전체 올수리나 상가 전체 공사처럼 건설업 등록이 필요한 공사는 프렌드인테리어가 직접 도급·시공 계약을 하지 않고, 적법한 건설업 등록업체와 고객님 간 직접 계약 방식으로 안내해 드립니다. 상담과 현장 확인, 공사 범위 정리는 그대로 도와드리며, 등록 기준을 피하기 위한 계약 분할이나 명의대여는 하지 않습니다.</p></details>
+      <details class="faq-q"><summary>Q10. 욕실 전체 리모델링은 며칠 걸리나요?<span class="fq-m"><b>기간</b><i>2026.12</i></span></summary><p>욕실 1칸·철거 포함 기준으로 표준 습식(300×600 국산 타일)은 3~4일, 대형 타일(600각·900각)은 4~5일, 600×1200 포세린은 5~6일 정도 걸립니다. 배관 이동이나 구조 변경이 들어가면 늘어납니다. 작업 시간은 09:00~16:30입니다.</p></details>
+      <details class="faq-q"><summary>Q11. 견적 범위 밖 추가 공사가 생기면 어떻게 하나요?<span class="fq-m"><b>계약</b><i>2026.12</i></span></summary><p>철거 후 기존 배관 누수나 바탕 손상이 나오거나, 고객님이 공사 범위를 바꾸시는 경우에는 바로 진행하지 않습니다. 사진과 비용, 일정을 먼저 안내하고 문자·카톡 등 서면으로 동의를 받은 뒤에 진행합니다. 견적서에 적은 범위와 금액은 그대로 진행합니다.</p></details>
+      <details class="faq-q"><summary>Q12. 프렌드인테리어 사업자 정보와 연락처는 어떻게 되나요?<span class="fq-m"><b>사업자</b><i>2026.12</i></span></summary><p>상호는 프렌드인테리어(사업자등록상 상호 디엠세라믹), 대표자 김원일, 사업자등록번호 432-50-00745입니다. 주소는 부산광역시 동래구 서동중심로7번길 7 1층(명장동)이고, 전화는 010-3980-7566, 네이버 안심번호는 0507-1334-7566입니다. 영업시간은 매일 07:00~20:00이며, 실측·출장비는 받지 않습니다.</p></details>
     </div>
+  </section>
+
+  <section class="pg-sec" id="notice">
+    <h2>공지 <span>· 안내</span></h2>
+    <ul class="nlist">
+      <li><span class="n-cat">A/S</span><a href="process.html">시공 하자 방수 3년 · 그 외 시공 2년 · 제품 본체는 제조사 A/S</a><time datetime="2026-12">2026.12</time></li>
+      <li><span class="n-cat">상담</span><a href="process.html">무료 실측 · 방문 상담 — 부산 16개 구·군 + 김해·양산</a><time datetime="2026-12">2026.12</time></li>
+      <li><span class="n-cat">계약</span><a href="contract-checklist.html">인테리어 계약 전 반드시 확인할 10가지 — 무료 체크리스트</a><time datetime="2026-12">2026.12</time></li>
+      <li><span class="n-cat">가격</span><a href="price.html">도기·수전 정찰가 19종 공개 — 설치 포함가·자재만</a><time datetime="2026-12">2026.12</time></li>
+      <li><span class="n-cat">사업자</span><span class="n-t">프렌드인테리어(사업자등록상 디엠세라믹) · 대표자 김원일 · 010-3980-7566</span><time datetime="2026-12">2026.12</time></li>
+    </ul>
   </section>
 
   <section class="pg-sec">
@@ -1861,7 +1958,6 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
       <a href="index.html#privacy">개인정보 처리 안내</a>
       <a href="https://o2o.ohou.se/partner/myhome/17275987">오늘의집</a>
       <a href="https://m.place.naver.com/place/2094208508/home">네이버 플레이스</a>
-      <a href="https://soomgo.com/profile/users/9651738">숨고</a>
     </div>
   </footer>
 
@@ -1904,6 +2000,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
 </div>
 
 <script src="app.js" defer></script>
+<script src="fi5s.js" defer></script>
 <script src="analytics.js" defer></script>
 </body>
 </html>
