@@ -418,12 +418,12 @@
      "bottom": 844
     },
     "qmg": {
-     "top": 532,
-     "bottom": 759
+     "top": 550,
+     "bottom": 777
     },
     "cta": {
-     "top": 451,
-     "bottom": 499
+     "top": 472,
+     "bottom": 520
     },
     "hdr": {
      "top": 0,
@@ -579,7 +579,7 @@
     "q": 12,
     "meta": 12,
     "notice": 5,
-    "firstP": 324
+    "firstP": 337
    }
   },
   {

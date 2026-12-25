@@ -200,7 +200,14 @@
     ('ontouchstart' in window && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent));
   var sheetTpl = sheet.querySelector('.sheet-tpl');
   var SHEET_TPL_DEFAULT = sheetTpl ? sheetTpl.innerHTML : '';
+  // 문자 버튼에 상담 양식을 미리 채운다 (빈 문자창 방지)
+  var SMS_BODY = '[프렌드인테리어 상담]\n지역·아파트명: \n공사 종류(욕실 전체/부분 교체/기타): \n희망 시기: \n※ 욕실 사진을 함께 첨부해 주세요.';
   document.querySelectorAll('.js-sms').forEach(function (a) {
+    if (a.getAttribute('href') === 'sms:010-3980-7566') {
+      var tplAttr = a.getAttribute('data-sms-tpl');
+      var body = tplAttr ? tplAttr.replace(/<br\s*\/?>/gi, '\n') : SMS_BODY;
+      a.setAttribute('href', 'sms:010-3980-7566?body=' + encodeURIComponent(body));
+    }
     a.addEventListener('click', function (e) {
       var isSmsLink = a.getAttribute('href') && a.getAttribute('href').indexOf('sms:') === 0;
       if (TOUCH_MOBILE && isSmsLink) return;  // 모바일: 문자 앱 직행 (기본 동작 유지)

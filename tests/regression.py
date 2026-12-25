@@ -198,7 +198,15 @@ def main():
             page.eval_on_selector("body", "el => window.scrollTo(0,0)")
             sms_links = page.eval_on_selector_all(
                 ".js-sms", "els => els.map(e => ({tag: e.tagName, href: e.getAttribute('href'), txt: (e.innerText||'').trim()}))")
-            ok_direct = (len(sms_links) >= 2 and all(x["tag"] == "A" and x["href"] == "sms:" + PHONE for x in sms_links)
+            from urllib.parse import unquote
+            def _sms_direct(h):
+                if not h or not h.startswith("sms:" + PHONE):
+                    return False
+                if h == "sms:" + PHONE:
+                    return True
+                return "?body=" in h and "프렌드인테리어" in unquote(h.split("body=", 1)[1])
+            ok_direct = (len(sms_links) >= 2 and all(x["tag"] == "A" and _sms_direct(x["href"]) for x in sms_links)
+                         and any(x["href"].startswith("sms:" + PHONE + "?body=") for x in sms_links)
                          and any("사진 보내고 문자 상담" in x["txt"] for x in sms_links)
                          and any(x["txt"] == "문자" for x in sms_links))
             check("T5 문자 버튼 sms: 직행 링크(히어로·하단바)", ok_direct, sms_links[:5])
