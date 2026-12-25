@@ -199,7 +199,7 @@ NEW_FIRST_SCREEN = """  <!-- HERO — 01 에디토리얼 갤러리 (순백 · �
     <div class="qm-grid">
       <a class="qm" href="bathroom-full.html"><span class="no">01</span><span class="qm-b"><b>욕실 전체 리모델링</b></span><svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
       <a class="qm" href="bathroom-part.html"><span class="no">02</span><span class="qm-b"><b>부분·도기 교체</b></span><svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
-      <a class="qm" href="cases.html"><span class="no">03</span><span class="qm-b"><b>시공사례 169현장</b></span><svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
+      <a class="qm" href="cases.html"><span class="no">03</span><span class="qm-b"><b>시공사례 153현장</b></span><svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
       <a class="qm" href="price.html"><span class="no">04</span><span class="qm-b"><b>도기·수전 정찰가</b></span><svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
     </div>
     <a class="apt-line" href="busan-apartment.html" aria-label="아파트 전체 인테리어 올수리 안내 보기">아파트 전체 인테리어 · 올수리 안내 보기 →</a>

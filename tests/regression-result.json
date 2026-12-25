@@ -1,5 +1,5 @@
 {
- "base": "https://kknk1234-creator.github.io/Friend-interior/index.html",
+ "base": "http://127.0.0.1:8088/index.html",
  "passed": 41,
  "total": 41,
  "results": [
@@ -54,7 +54,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": "_ga=GA1.1.581217886.1798209133; _ga_36G6ML7SM8=GS2.1.s1798209132$o1$g0$t1798209135$j57$l0$h0"
+    "cookies": "_ga=GA1.1.2127665591.1798232005; _ga_36G6ML7SM8=GS2.1.s1798232004$o1$g0$t1798232008$j56$l0$h0"
    }
   },
   {
@@ -120,7 +120,7 @@
    "detail": true
   },
   {
-   "test": "T6 index 시공 사진 갤러리 필터 + 분야 합계 169",
+   "test": "T6 index 시공 사진 갤러리 필터 + 분야 합계 153",
    "ok": true,
    "detail": {
     "tiles": 110,
@@ -131,11 +131,11 @@
      "wet": 51,
      "commercial": 9
     },
-    "sum": 169,
+    "sum": 153,
     "navs": [
      {
       "href": "cases.html",
-      "n": "169현장"
+      "n": "153현장"
      },
      {
       "href": "cases.html#g-interior",
@@ -143,29 +143,29 @@
      },
      {
       "href": "cases.html#g-wet",
-      "n": "79현장"
+      "n": "73현장"
      },
      {
       "href": "cases-6.html#g-commercial",
-      "n": "4현장"
+      "n": "2현장"
      },
      {
       "href": "cases-3.html#g-etc",
-      "n": "12현장"
+      "n": "11현장"
      },
      {
       "href": "cases-4.html#g-dry",
-      "n": "68현장"
+      "n": "62현장"
      },
      {
       "href": "cases-6.html#g-combo",
-      "n": "2현장"
+      "n": "1현장"
      }
     ]
    }
   },
   {
-   "test": "T6a 전체 169현장 보기 링크",
+   "test": "T6a 전체 153현장 보기 링크",
    "ok": true,
    "detail": ""
   },
@@ -266,14 +266,14 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-25T14:32:29.287Z",
+    "event_time": "2026-12-25T20:53:40.825Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
     },
     "method": "tel",
     "section": "unknown",
-    "page_path": "/Friend-interior/cases.html",
+    "page_path": "/cases.html",
     "gtm.uniqueEventId": 14
    }
   },
