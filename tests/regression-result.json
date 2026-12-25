@@ -54,7 +54,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": "_ga=GA1.1.1614305515.1798204380; _ga_36G6ML7SM8=GS2.1.s1798204380$o1$g0$t1798204383$j57$l0$h0"
+    "cookies": "_ga=GA1.1.626946376.1798206992; _ga_36G6ML7SM8=GS2.1.s1798206991$o1$g0$t1798206995$j56$l0$h0"
    }
   },
   {
@@ -266,7 +266,7 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-25T13:13:15.178Z",
+    "event_time": "2026-12-25T13:56:46.266Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
@@ -366,10 +366,10 @@
    "test": "T12 이미지 picture·치수·지연로딩·hero 우선",
    "ok": true,
    "detail": {
-    "total": 119,
+    "total": 115,
     "noDim": 0,
     "noLazy": 0,
-    "inPicture": 119,
+    "inPicture": 115,
     "hero": {
      "fp": "high",
      "src": "s6-1-800.webp"
@@ -382,8 +382,8 @@
    "detail": {
     "src": "s6-1-800.webp",
     "h1": "부산 인테리어,\n아파트·욕실 리모델링",
-    "ctaBottom": 520,
-    "priceTop": 404,
+    "ctaBottom": 586,
+    "priceTop": 471,
     "barTop": 779,
     "firstTile": "대연동 · 거실 올수리"
    }

@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""5초 진입 개편 검증 (2026-12-25). 로컬 서버에서 Playwright headless Chrome 390×844."""
+"""5초 진입 개편 검증 (2026-12-25). 로컬 서버에서 Playwright headless Chrome 390×844.
+
+2026-12-25 '01 Editorial Gallery' 디자인 전면 전환 반영 메모:
+  · index 첫 화면의 2×2 사진 메뉴가 01~04 번호 인덱스 목록으로 바뀌어
+    B3(사진 4장 로드)을 목록 구성 검사(번호 01~04·라벨·화살표·행 높이 36)로 현실화했다.
+    기능 기준(첫 화면에서 메뉴·CTA가 하단바 위에 모두 보임, 탭 시 해당 페이지 이동,
+    데스크톱 4열, 가로 넘침 0, 콘솔 오류 0)은 그대로 유지한다.
+"""
 import json
 import os
 import re
@@ -190,22 +197,28 @@ def run_browser():
         ok = (len(r["qm"]) == 4 and [x["href"] for x in r["qm"]] == ["bathroom-full.html", "bathroom-part.html", "cases.html", "price.html"]
               and r["qmg"]["bottom"] <= r["bar"]["top"] and r["cta"]["bottom"] <= r["bar"]["top"]
               and "아파트·욕실" in r["h1"] and "리모델링" in r["h1"] and r["hdr"]["bottom"] == 98)
-        check("B2 index 첫 화면(390×844): 2×2 메뉴·CTA가 하단바 위에 모두 보임", ok, r)
+        check("B2 index 첫 화면(390×844): 01~04 인덱스 메뉴·CTA가 하단바 위에 모두 보임", ok, r)
 
-        # 2x2 이미지 로드 확인
+        # 2026-12-25 '01 Editorial Gallery' 디자인 전환으로 첫 화면 2×2 사진 메뉴가
+        # 번호(01~04) 매긴 얇은 구분선 목록으로 바뀌었다. 사진 깨짐 검사 대신
+        # 목록 구성(번호 4개·라벨 4개·화살표 4개·순서 01~04)을 검사한다.
         pg.evaluate("document.querySelector('#quickmenu').scrollIntoView()")
         pg.wait_for_timeout(400)
-        img = pg.evaluate("""async () => {
-            await Promise.all([...document.querySelectorAll('#quickmenu img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
-            return [...document.querySelectorAll('#quickmenu img')].map(i => ({src: i.currentSrc.split('/').pop(), w: i.naturalWidth, alt: i.alt}));
-        }""")
-        check("B3 2×2 메뉴 사진 4장 실제 로드(깨짐 0)", len(img) == 4 and all(x["w"] > 0 for x in img), img)
+        rows = pg.evaluate("""() => [...document.querySelectorAll('#quickmenu .qm')].map(a => ({
+            no: (a.querySelector('.no') || {}).textContent || '',
+            t: (a.querySelector('.qm-b b') || {}).textContent || '',
+            arr: !!a.querySelector('svg.arr'),
+            h: Math.round(a.getBoundingClientRect().height)
+        }))""")
+        check("B3 01~04 인덱스 목록 4행(번호·라벨·화살표·행 높이 36)",
+              len(rows) == 4 and [x["no"] for x in rows] == ["01", "02", "03", "04"]
+              and all(x["t"].strip() and x["arr"] and x["h"] == 36 for x in rows), rows)
         pg.evaluate("window.scrollTo(0, 0)")
         pg.wait_for_timeout(200)
         pg.click('#quickmenu .qm[href="cases.html"]')
         pg.wait_for_load_state("load")
         pg.wait_for_timeout(400)
-        check("B4 2×2 '시공사례' 타일 → cases.html 이동", pg.url.endswith("/cases.html"), pg.url)
+        check("B4 01~04 '시공사례 169현장' 행 → cases.html 이동", pg.url.endswith("/cases.html"), pg.url)
 
         # ---------- cases 검색·필터·썸네일 ----------
         errs2 = []
@@ -343,7 +356,7 @@ def run_browser():
         dm = dp.evaluate("""() => ({sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
             qm: getComputedStyle(document.querySelector('.qm-grid')).gridTemplateColumns.split(' ').length,
             hdr: document.querySelector('.topbar').getBoundingClientRect().height})""")
-        check("B14 데스크톱 1280: 가로 넘침 0·2×2 메뉴 4열", dm["sw"] <= dm["cw"] + 1 and dm["qm"] == 4 and not derr, dm)
+        check("B14 데스크톱 1280: 가로 넘침 0·인덱스 메뉴 4열", dm["sw"] <= dm["cw"] + 1 and dm["qm"] == 4 and not derr, dm)
         dctx.close()
         b.close()
     srv.shutdown()
