@@ -5,9 +5,16 @@
 결과: JSON + 사람이 읽는 요약을 stdout 출력. 실패가 있으면 exit code 1.
 검사 항목: 견적 계산(간편 견적·제품 주문·B2B 카트), tel:, sms:, 복사, 시공사례 필터,
           상품 정찰가 일치, 모바일 레이아웃, 개인정보 표기, 외부 요청 없음.
+          2026-12-27 추가: 가격 요약 통일(pdtData 최저/최고 ↔ 공개 페이지·JSON-LD·메타),
+          '수전 포함 설치'·옛 가격 요약 잔존 0, 가운뎃점·금지어 0, 내부 원가/공급처/개인정보 혼입 0,
+          조건 선택기 기본값(상담 후 결정·철거 여부 확인 필요), 라이트박스, 문자 내용 복사, 해시 앵커 가림.
 """
+import glob
+import html as _html
 import json
 import os
+import re
+import subprocess
 import sys
 import threading
 from functools import partial
@@ -74,7 +81,168 @@ def check(name, ok, detail=""):
     print(("PASS " if ok else "FAIL ") + name + ("  " + str(detail) if detail and not ok else ""))
 
 
+# ---------- 2026-12-27 정적 검사: 가격 통일·구조화 데이터·내부정보 노출 ----------
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PRICE_PAGES = ["index.html", "faq.html", "bathroom-part.html", "price.html"]
+STALE_PRICE = [
+    "수전 포함 설치", "수전 포함", "27만", "30만원대", "19종",
+    "300,000원~490,000원", "270,000원~320,000원", "95,000원~125,000원", "120,000원~270,000원",
+    "25,000원~355,000원", "300,000–490,000", "270,000–320,000", "122,000–353,000",
+    "VC-7200 변기 30만 원", "PB-166 세면기 27만 원",
+]
+SECRET_WORDS = ["우성바스젠", "매입가", "매입원가", "pricing-sources", "build_faucet_"]
+LEGACY_OK = {"건식": 151, "휴판넬": 185}  # 기존 시공사례 원문에만 남은 수(신규 추가 금지)
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+
+def _src(fn):
+    with open(os.path.join(REPO, fn), encoding="utf-8") as f:
+        return f.read()
+
+
+def _site_files():
+    return sorted(os.path.relpath(x, REPO) for x in glob.glob(os.path.join(REPO, "*.html")) + glob.glob(os.path.join(REPO, "*.js")))
+
+
+def _visible_text(s):
+    s = re.sub(r"<script\b[^>]*>.*?</script>", " ", s, flags=re.S | re.I)
+    s = re.sub(r"<style\b[^>]*>.*?</style>", " ", s, flags=re.S | re.I)
+    s = re.sub(r"<[^>]+>", "", s)
+    return re.sub(r"\s+", " ", _html.unescape(s))
+
+
+def _price_truth():
+    idx = _src("index.html")
+    data = json.loads(re.search(r'<script[^>]*id="pdtData"[^>]*>(.*?)</script>', idx, re.S).group(1))
+    cat = dict(re.findall(r'class="pv" data-pid="([^"]+)" data-b="[^"]+" data-c="([^"]+)"', idx))
+    by = {}
+    for pid, c in cat.items():
+        if pid in data:
+            by.setdefault(c, []).append(data[pid])
+    toilet, basin, faucet = by["toilet"], by["basin"], by["faucet"]
+    one_hole = [d for d in faucet if "원홀" in d["ty"]]
+    shower_tub = [d for d in faucet if ("샤워" in d["ty"] or "욕조" in d["ty"]) and "원홀" not in d["ty"]]
+    spray = [d for d in faucet if "스프레이" in d["nm"]]
+    rng = lambda xs: "%s~%s원" % (format(min(x["v1"] for x in xs), ","), format(max(x["v1"] for x in xs), ","))
+    return {
+        "n": len(data),
+        "toilet": rng(toilet),
+        "basin": rng(basin),
+        "one_hole_from": "%s원부터" % format(min(x["v1"] for x in one_hole), ","),
+        "shower_tub": rng(shower_tub),
+        "spray": "%s원" % format(min(x["v1"] for x in spray), ","),
+        "material": "%s~%s원" % (format(min(x["v2"] for x in data.values()), ","), format(max(x["v2"] for x in data.values()), ",")),
+    }
+
+
+def static_checks():
+    truth = _price_truth()
+    if truth["n"] != 34:
+        check("T17 정찰가 34종 기준가 대조", False, truth)
+        return
+    # T17 공개 페이지 요약 가격 = pdtData 실제 최저/최고
+    need = [
+        ("양변기", truth["toilet"], r"양변기[^0-9]{0,8}" + re.escape(truth["toilet"])),
+        ("세면기", truth["basin"], r"세면기[^0-9]{0,8}" + re.escape(truth["basin"])),
+        ("원홀 세면수전", truth["one_hole_from"], r"원홀 세면수전[^0-9]{0,8}" + re.escape(truth["one_hole_from"])),
+        ("새 수전 별도", "세면기 교체 시 새 수전 별도", re.escape("세면기 교체 시 새 수전 별도")),
+    ]
+    bad = []
+    for fn in PRICE_PAGES:
+        t = _visible_text(_src(fn))
+        for label, val, rx in need:
+            if not re.search(rx, t):
+                bad.append({"file": fn, "need": label, "value": val})
+    check("T17 가격 요약 통일(pdtData 최저/최고 ↔ index·faq·bathroom-part·price)",
+          not bad, {"bad": bad, "truth": truth})
+
+    # T17a 옛 가격 요약·오표기 잔존 0 (전 HTML·JS)
+    hits = {}
+    for fn in _site_files():
+        s = _src(fn)
+        for w in STALE_PRICE:
+            if w in s:
+                hits.setdefault(fn, []).append(w)
+    check("T17a 옛 가격 요약·'수전 포함 설치' 잔존 0 (전 HTML·JS)", not hits, hits)
+
+    # T17b 가운뎃점·금지어 0건 유지
+    middot = {fn: _src(fn).count("·") for fn in _site_files() if "·" in _src(fn)}
+    forbid = ["직영", "100% 직영", "하청 없음", "한샘바스", "169현장", "169곳", "A/S 2년"]
+    f_hits, over = {}, {}
+    counts = {}
+    for fn in _site_files():
+        s = _src(fn)
+        for w in forbid:
+            if w in s:
+                f_hits.setdefault(fn, []).append(w)
+        for w in LEGACY_OK:
+            counts[w] = counts.get(w, 0) + s.count(w)
+    for w, lim in LEGACY_OK.items():
+        if counts[w] > lim:
+            over[w] = (lim, counts[w])
+    check("T17b 가운뎃점 0건·금지어 0건 유지(직영·한샘바스·169현장 등)", not middot and not f_hits and not over,
+          {"middot": middot, "forbid": f_hits, "legacy_over": over, "legacy": counts})
+
+    # T18 구조화 데이터(JSON-LD)·메타 description 가격 통일
+    ld_bad, meta_bad = [], []
+    faq_ld = None
+    for fn in [f for f in _site_files() if f.endswith(".html")]:
+        s = _src(fn)
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+        for b in blocks:
+            try:
+                d = json.loads(b)
+            except Exception as e:
+                ld_bad.append({"file": fn, "json": str(e)})
+                continue
+            txt = json.dumps(d, ensure_ascii=False)
+            for w in STALE_PRICE:
+                if w in txt:
+                    ld_bad.append({"file": fn, "word": w, "type": d.get("@type")})
+            if fn == "faq.html" and d.get("@type") == "FAQPage":
+                faq_ld = d
+        metas = re.findall(r'<meta\s+(?:name="description"|property="og:description"|name="twitter:description")\s+content="([^"]*)"', s)
+        for m in metas:
+            for w in STALE_PRICE:
+                if w in m:
+                    meta_bad.append({"file": fn, "word": w})
+    need_ld = [truth["toilet"], truth["basin"], truth["one_hole_from"], truth["shower_tub"], truth["spray"], truth["material"], "세면기 교체 시 새 수전 별도"]
+    faq_txt = json.dumps(faq_ld, ensure_ascii=False) if faq_ld else ""
+    ld_missing = [x for x in need_ld if x not in faq_txt]
+    check("T18 구조화 데이터·메타 description 가격 통일(옛 숫자 0, FAQPage=pdtData)",
+          not ld_bad and not meta_bad and not ld_missing,
+          {"ld_bad": ld_bad[:5], "meta_bad": meta_bad[:5], "faq_missing": ld_missing})
+
+    # T18b 내부 원가·공급처·개인정보 노출 0
+    ext_hits, email_hits, phone_hits = {}, {}, {}
+    scan = [fn for fn in _site_files()] + ["cases-index.json", "sitemap.xml", "robots.txt", "README.md", "ANALYTICS-GUIDE.md"]
+    web_scan = set(_site_files()) | {"cases-index.json", "sitemap.xml", "robots.txt"}
+    for fn in scan:
+        path = os.path.join(REPO, fn)
+        if not os.path.exists(path):
+            continue
+        s = open(path, encoding="utf-8", errors="ignore").read()
+        for w in SECRET_WORDS:
+            if w in s:
+                ext_hits.setdefault(fn, []).append(w)
+        if fn in web_scan:  # 이메일·전화번호는 공개 HTML/JS/JSON/XML 에서만 찾는다
+            for e in EMAIL_RE.findall(s):
+                email_hits.setdefault(fn, []).append(e)
+            for ph in re.findall(r"01[016789]-\d{3,4}-\d{4}", s):
+                if ph not in ("010-3980-7566", "010-0000-0000"):
+                    phone_hits.setdefault(fn, []).append(ph)
+    try:
+        tracked = subprocess.run(["git", "-C", REPO, "ls-files"], capture_output=True, text=True).stdout.splitlines()
+    except Exception:
+        tracked = []
+    bad_files = [t for t in tracked if re.search(r"pricing-sources|build_faucet_|\.patch$|매입|원가", t)]
+    check("T18b 내부 원가·공급처·개인정보 혼입 0 (추적 파일 포함)",
+          not ext_hits and not email_hits and not phone_hits and not bad_files,
+          {"words": ext_hits, "emails": email_hits, "phones": phone_hits, "files": bad_files[:5]})
+
+
 def main():
+    static_checks()
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2,
@@ -531,6 +699,150 @@ def main():
             check("T16a leak-repair.html 200·사진 12장·가로 넘침 0", ok, lk)
         except Exception as e:
             check("T16 index 갤러리 대연동·사하구 배치, 누수 분리, 제외 사진 0", False, repr(e))
+
+        # ---------- T17c 조건 선택기: 상담 후 결정·철거 여부 확인 필요 + 고급형 기본 선택 없음 ----------
+        try:
+            page.goto(BASE, wait_until="load")
+            page.wait_for_timeout(500)
+            pick = page.evaluate("""() => {
+                const rows = {};
+                document.querySelectorAll('#pick .pick-row').forEach(r => {
+                    const g = r.getAttribute('data-g');
+                    const on = r.querySelector('.po.on');
+                    rows[g] = {on: on ? on.getAttribute('data-v') : null,
+                               labels: [...r.querySelectorAll('.po')].map(b => b.textContent.trim())};
+                });
+                return {rows, t: document.getElementById('pkT').textContent, d: document.getElementById('pkD').textContent,
+                        ticket: document.getElementById('pkTicket').textContent, sms: document.getElementById('pkSms').getAttribute('href'),
+                        say: document.getElementById('pkSay').textContent};
+            }""")
+            tr, dr = pick["rows"]["type"], pick["rows"]["demo"]
+            ok = (tr["on"] == "undecided" and "상담 후 결정" in tr["labels"]
+                  and dr["on"] == "check" and "철거 여부 확인 필요" in dr["labels"]
+                  and pick["t"].strip() == "상담 후 결정" and "철거 여부 확인 필요" in pick["ticket"]
+                  and "실측 후 확정" in pick["d"] and "포세린" not in pick["t"])
+            check("T17c 조건 선택기 기본값: 상담 후 결정·철거 여부 확인 필요(고급형 강제 없음)", ok,
+                  {"type": tr, "demo": dr, "t": pick["t"], "ticket": pick["ticket"][:160]})
+            # 직접 고르고 되돌리기
+            page.click('.pick-row[data-g="type"] .po[data-v="por"]')
+            page.wait_for_timeout(150)
+            t_por = page.inner_text("#pkT")
+            page.click('.pick-row[data-g="type"] .po[data-v="undecided"]')
+            page.wait_for_timeout(150)
+            t_un = page.inner_text("#pkT")
+            page.click('.pick-row[data-g="demo"] .po[data-v="off"]')
+            page.wait_for_timeout(150)
+            tk_off = page.inner_text("#pkTicket")
+            page.click('.pick-row[data-g="demo"] .po[data-v="check"]')
+            page.wait_for_timeout(150)
+            tk_chk = page.inner_text("#pkTicket")
+            d_chk = page.inner_text("#pkD")
+            ok = ("포세린" in t_por and t_un.strip() == "상담 후 결정" and "철거 필요" in tk_off
+                  and "철거 여부 확인 필요" in tk_chk and "실측 후 확정" in d_chk)
+            check("T17d 조건 선택기: 고급형 수동 선택·상담 후 결정 되돌림·철거 확인 필요 안내", ok,
+                  {"t_por": t_por, "t_un": t_un, "tk_off": tk_off[:120], "d_chk": d_chk[:80]})
+            from urllib.parse import unquote as _unq
+            body = _unq(pick["sms"].split("body=", 1)[1]) if "body=" in pick["sms"] else ""
+            ok = all(x in body for x in ("지역(동네)", "희망 시기", "전체 사진", "근접 사진"))
+            check("T17e 견적 문자 자동입력: 지역(동네)·희망 시기·전체/근접 사진", ok, body[:160])
+            page.click('.pick-row[data-g="sym"] .po[data-v="none"]')
+            page.wait_for_timeout(150)
+            check("T17f '잘 모르겠어요' 선택 시 고급형 대신 상담 후 결정", page.inner_text("#pkT").strip() == "상담 후 결정",
+                  page.inner_text("#pkT"))
+        except Exception as e:
+            check("T17c 조건 선택기 기본값", False, repr(e))
+
+        # ---------- T18 사진 라이트박스(확대·다음·닫기) ----------
+        try:
+            page.goto(BASE, wait_until="load")
+            page.wait_for_timeout(500)
+            page.click(".ph")
+            page.wait_for_timeout(350)
+            lb1 = page.evaluate("""() => ({open: document.getElementById('lb').classList.contains('open'),
+                src: document.getElementById('lbImg').getAttribute('src') || '',
+                count: document.getElementById('lbCount').textContent})""")
+            page.click("#lbNext")
+            page.wait_for_timeout(250)
+            lb2 = page.evaluate("() => document.getElementById('lbCount').textContent")
+            page.click("#lbX")
+            page.wait_for_timeout(250)
+            lb3 = page.evaluate("() => document.getElementById('lb').classList.contains('open')")
+            ok = lb1["open"] and lb1["src"] and " / " in lb1["count"] and lb2 != lb1["count"] and not lb3
+            check("T18 사진 라이트박스 확대·다음·닫기(390x844)", ok, {"lb1": lb1, "lb2": lb2, "closed": not lb3})
+        except Exception as e:
+            check("T18 사진 라이트박스 확대·다음·닫기(390x844)", False, repr(e))
+
+        # ---------- T19 문자 상담: 자동입력·복사 버튼·tel/sms 유효성(주요 페이지) ----------
+        try:
+            from urllib.parse import unquote as _unq2
+            root = BASE.rsplit("/", 1)[0]
+            bad = []
+            for fn in ["index.html", "faq.html", "bathroom-part.html", "price.html", "cases.html"]:
+                page.goto(root + "/" + fn, wait_until="load")
+                page.wait_for_timeout(350)
+                r = page.evaluate("""() => {
+                    const telBad = [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.getAttribute('href'))
+                        .filter(h => h.replace('tel:', '').replace(/-/g, '') !== '01039807566');
+                    const sms = [...document.querySelectorAll('.js-sms')].map(a => a.getAttribute('href') || '');
+                    const smsBad = sms.filter(h => !h.startsWith('sms:010-3980-7566'));
+                    const bodies = sms.map(h => decodeURIComponent((h.split('body=')[1] || '')));
+                    const bodyBad = bodies.map((b, i) => (!b.includes('지역(동네)') || !b.includes('희망 시기') || !b.includes('근접 사진') || !b.includes('전체')) ? (i + ':' + b.slice(0, 60)) : '').filter(Boolean);
+                    return {telBad, smsN: sms.length, smsBad, bodyBad,
+                            cp: document.querySelectorAll('[data-sms-copy]').length};
+                }""")
+                if r["telBad"] or r["smsBad"] or r["bodyBad"] or r["smsN"] < 1 or r["cp"] < 1:
+                    bad.append({"file": fn, **r})
+            check("T19 tel:·sms: 유효 + 문자 본문(지역(동네)·희망 시기·전체/근접 사진) + 문자 내용 복사 버튼", not bad, bad[:3])
+            # 복사 버튼 동작 (faq.html)
+            page.goto(root + "/faq.html", wait_until="load")
+            page.wait_for_timeout(400)
+            btn = page.locator("[data-sms-copy]").first
+            btn.click()
+            page.wait_for_timeout(350)
+            txt = btn.inner_text()
+            check("T19a '문자 내용 복사' 버튼 동작(클립보드 또는 폴백)", "복사됨" in txt or "길게" in txt, txt)
+            # 데스크톱 안내 시트에도 복사 버튼 자동 생성
+            dctx2 = browser.new_context(viewport={"width": 1280, "height": 900}, has_touch=False, locale="ko-KR")
+            dp2 = dctx2.new_page()
+            dp2.goto(root + "/cases.html", wait_until="load")
+            dp2.wait_for_timeout(400)
+            dp2.click(".js-sms")
+            dp2.wait_for_timeout(300)
+            sheet_cp = dp2.evaluate("""() => { const s = document.getElementById('smsSheet');
+                const b = s.querySelector('[data-sms-copy]');
+                return {open: s.classList.contains('open'), btn: b ? b.textContent.trim() : ''}; }""")
+            dctx2.close()
+            check("T19b 문자 안내 시트(smsSheet)에 복사 버튼 생성", sheet_cp["open"] and sheet_cp["btn"] == "문자 내용 복사", sheet_cp)
+        except Exception as e:
+            check("T19 문자 상담 자동입력·복사", False, repr(e))
+
+        # ---------- T20 해시 앵커 이동 시 고정 상단바·필터바에 가리지 않음 ----------
+        try:
+            root = BASE.rsplit("/", 1)[0]
+            page.goto(root + "/cases.html", wait_until="load")
+            page.wait_for_timeout(400)
+            cid = page.evaluate("() => (document.querySelector('article.case[id]') || {}).id || ''")
+            anchor_bad = []
+            for fn, a in [("index.html", "work"), ("index.html", "price"), ("cases.html", cid)]:
+                if not a:
+                    anchor_bad.append({"file": fn, "anchor": a})
+                    continue
+                page.goto(root + "/" + fn + "#" + a, wait_until="load")
+                page.wait_for_timeout(2400)
+                r = page.evaluate("""(a) => {
+                    const el = document.getElementById(a); if (!el) return null;
+                    const top = el.getBoundingClientRect().top;
+                    const bars = [...document.querySelectorAll('.topbar,.wf,.pf')].filter(e => {
+                        const s = getComputedStyle(e); const b = e.getBoundingClientRect();
+                        return (s.position === 'sticky' || s.position === 'fixed') && b.height > 0 && b.bottom > 0 && b.top < 300;
+                    }).map(e => Math.round(e.getBoundingClientRect().bottom));
+                    return {top: Math.round(top), cover: bars.length ? Math.max(...bars) : 0};
+                }""", a)
+                if not r or r["top"] < r["cover"] + 4:
+                    anchor_bad.append({"file": fn, "anchor": a, **(r or {})})
+            check("T20 해시 앵커(#work·#price·현장 #work-img) 상단 가림 없음", not anchor_bad, anchor_bad)
+        except Exception as e:
+            check("T20 해시 앵커 상단 가림 없음", False, repr(e))
 
         browser.close()
 

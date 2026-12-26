@@ -201,7 +201,7 @@
   var sheetTpl = sheet.querySelector('.sheet-tpl');
   var SHEET_TPL_DEFAULT = sheetTpl ? sheetTpl.innerHTML : '';
   // 문자 버튼에 상담 양식을 미리 채운다 (빈 문자창 방지)
-  var SMS_BODY = '[프렌드인테리어 상담]\n지역, 아파트명: \n공사 종류(욕실 전체/부분 교체/기타): \n희망 시기: \n※ 욕실 사진을 함께 첨부해 주세요.';
+  var SMS_BODY = '[프렌드인테리어 상담]\n지역(동네): \n공사 종류(욕실 전체/부분 교체/기타): \n희망 시기: \n연락처: \n※ 욕실 전체 사진과 가까이 찍은 근접 사진을 함께 보내주세요.';
   document.querySelectorAll('.js-sms').forEach(function (a) {
     if (a.getAttribute('href') === 'sms:010-3980-7566') {
       var tplAttr = a.getAttribute('data-sms-tpl');
@@ -218,6 +218,35 @@
         sheetTpl.innerHTML = tpl || SHEET_TPL_DEFAULT;
       }
       openSheet();
+    });
+  });
+  // 문자 내용 복사: 문자 앱이 열리지 않는 기기나 PC에서도 같은 상담 양식을 바로 붙여넣게 한다.
+  // 안내 시트(smsSheet)에는 복사 버튼을 자동으로 넣어 모든 페이지에서 쓸 수 있게 한다.
+  var sheetActions = sheet.querySelector('.sheet-actions');
+  if (sheetActions && !sheetActions.querySelector('[data-sms-copy]')) {
+    var smsCopyBtn = document.createElement('button');
+    smsCopyBtn.type = 'button';
+    smsCopyBtn.className = 'btn btn-ghost';
+    smsCopyBtn.setAttribute('data-sms-copy', 'sheet');
+    smsCopyBtn.setAttribute('data-idle', '문자 내용 복사');
+    smsCopyBtn.style.flex = '0 0 100%';
+    smsCopyBtn.textContent = '문자 내용 복사';
+    sheetActions.style.flexWrap = 'wrap';
+    sheetActions.appendChild(smsCopyBtn);
+  }
+  function smsTplText(html) {
+    return String(html || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim();
+  }
+  document.querySelectorAll('[data-sms-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var tpl = b.getAttribute('data-sms-tpl') || '';
+      if (b.getAttribute('data-sms-copy') === 'sheet' && sheetTpl) tpl = sheetTpl.innerHTML;
+      if (!tpl && b.parentNode) {
+        var sib = b.parentNode.querySelector('.js-sms[data-sms-tpl]');
+        if (sib) tpl = sib.getAttribute('data-sms-tpl') || '';
+      }
+      var body = tpl ? smsTplText(tpl) : SMS_BODY;
+      if (window.fiCopy) window.fiCopy(body, b);
     });
   });
   document.getElementById('smsX').addEventListener('click', closeSheet);
@@ -525,8 +554,13 @@
   // 3단 패키지 간편 견적 (욕실 수, 타입, 철거/욕조)
   var pick = document.getElementById('pick');
   if (pick) {
-    var st = { room: '1', type: 'por', demo: 'off', sym: 'none' };
+    var st = { room: '1', type: 'undecided', demo: 'check', sym: 'none' };
     var TYPE = {
+      undecided: {
+        t: '상담 후 결정',
+        d: '시공 방식을 아직 정하지 않으셔도 됩니다. 욕실 1칸 기준 250만~800만 원(부가세 포함) 선에서 범위를 먼저 안내드리고, 사진이나 실측으로 현장 상태를 확인한 뒤 맞는 방식으로 견적서를 드립니다. 욕실 2칸은 같은 기준으로 따로 안내드리며, 금액은 실측 후 확정합니다.',
+        m: ['상담 후 방식 결정', '실측 후 확정']
+      },
       por: {
         t: '600×1200 포세린 프리미엄',
         d: '대형 포세린에 정밀 졸리컷, 케라폭시 줄눈, 다단계 방수, 매립, 간접조명까지 얹은 사양입니다. 등급과 면적에 따라 금액이 달라 실측 후 확정합니다.',
@@ -563,9 +597,9 @@
         m: ['원인 확인 우선', '2겹 방수', '배관, 구조 상담']
       }
     };
-    var LAB = { wet: '표준 습식', por: '포세린 프리미엄', large: '대형 타일', mix: '건, 습식 복합', fix: '도기, 수전만', partial: '부분 보수', leak: '누수, 구조 변경', off: '철거 필요', tub: '욕조 있음' };
+    var LAB = { undecided: '상담 후 결정', wet: '표준 습식', por: '포세린 프리미엄', large: '대형 타일', mix: '건, 습식 복합', fix: '도기, 수전만', partial: '부분 보수', leak: '누수, 구조 변경', off: '철거 필요', tub: '욕조 있음', check: '철거 여부 확인 필요' };
     var SYM_LAB = { none: '', fix: '도기, 수전이 낡았음', tilecut: '타일 일부 깨짐', tileall: '타일 전체가 낡았음', leak: '누수, 구조 변경 필요' };
-    var SYM = { none: null, fix: 'fix', tilecut: 'partial', tileall: 'por', leak: 'leak' };
+    var SYM = { none: 'undecided', fix: 'fix', tilecut: 'partial', tileall: 'por', leak: 'leak' };
     var pkT = document.getElementById('pkT');
     var pkD = document.getElementById('pkD');
     var pkM = document.getElementById('pkM');
@@ -575,21 +609,25 @@
     var pkCopy = document.getElementById('pkCopy');
 
     function pkText() {
-      var t = TYPE[st.type] || TYPE.por;
+      var t = TYPE[st.type] || TYPE.undecided;
       var lines = ['[프렌드인테리어 욕실 상담]'];
       if (SYM_LAB[st.sym]) lines.push('- 지금 상태 : ' + SYM_LAB[st.sym]);
       lines.push('- 욕실 수 : ' + st.room + '칸');
       lines.push('- 방식 : ' + LAB[st.type]);
       lines.push('- 철거, 욕조 : ' + LAB[st.demo]);
       lines.push('- 추천 : ' + t.t);
+      lines.push('지역(동네) : ');
+      lines.push('희망 시기 : ');
+      lines.push('※ 욕실 전체 사진과 가까이 찍은 근접 사진을 함께 보내주세요.');
       lines.push('※ 금액과 일정은 현장 실측 후 견적서로 확정합니다. (실측, 출장비 없음)');
       return lines.join('\n');
     }
 
     function pkRender() {
-      var t = TYPE[st.type] || TYPE.por;
+      var t = TYPE[st.type] || TYPE.undecided;
       var meta = [st.room === '2' ? '욕실 2칸' : '욕실 1칸'];
       if (st.demo === 'tub') meta.push('욕조 철거, 젠다이 협의');
+      if (st.demo === 'check') meta.push('철거 여부는 실측 확인');
       meta = meta.concat(t.m);
       pkT.textContent = t.t;
       pkD.textContent = t.d;
