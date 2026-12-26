@@ -56,7 +56,7 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // 도기, 수전 정찰가 필터 (전체 / 비고, 한샘, 대림, 아메리칸스탠다드 / 수전류)
+  // 도기, 수전 정찰가 필터 (전체 / 도기 4개 브랜드, 수전 3개 브랜드 / 수전류)
   var pfTabs = Array.prototype.slice.call(document.querySelectorAll('.pf-tab'));
   var pvItems = Array.prototype.slice.call(document.querySelectorAll('.pv'));
   var pGrps = Array.prototype.slice.call(document.querySelectorAll('.pgrp'));
@@ -549,8 +549,8 @@
       },
       fix: {
         t: '도기, 수전만 교체',
-        d: '욕실 전체를 뜯지 않고 양변기, 세면기, 수전만 바꾸는 경우입니다. 아래 정찰가 19종에 부속, 철거, 기존 도기 수거, 폐기가 다 포함되어 있습니다.',
-        m: ['정찰가 19종 적용', '철거, 수거, 폐기 포함', '1대 1~2시간']
+        d: '욕실 전체를 뜯지 않고 양변기, 세면기, 수전만 바꾸는 경우입니다. 아래 정찰가 34종에 부속, 철거, 기존 도기 수거, 폐기가 다 포함되어 있습니다.',
+        m: ['정찰가 34종 적용', '철거, 수거, 폐기 포함', '1대 1~2시간']
       },
       partial: {
         t: '표준 습식, 부분 보수',
@@ -648,25 +648,40 @@
   var listEl = document.getElementById('bcList');
   if (listEl) {
     var ITEMS = [
-      { pid: 'vigo-vc1500', cat: 'toilet', br: 'VIGO', nm: 'VC1500 치마형 투피스 양변기', pr: 170000 },
-      { pid: 'vigo-vc7200', cat: 'toilet', br: 'VIGO', nm: 'VC-7200 사각 치마형 투피스 양변기', pr: 170000 },
-      { pid: 'hsb-wb3000', cat: 'toilet', br: '한샘', nm: 'WB-3000 치마형 투피스 양변기', pr: 195000 },
-      { pid: 'hsb-hsb600', cat: 'toilet', br: '한샘', nm: 'HSB-600 원피스 치마형 양변기', pr: 255000 },
-      { pid: 'dl-cc724', cat: 'toilet', br: '대림', nm: 'CC-724 치마형 투피스 양변기', pr: 295000 },
-      { pid: 'dl-cc735', cat: 'toilet', br: '대림', nm: 'CC-735 림리스 치마형 투피스 양변기', pr: 315000 },
-      { pid: 'dl-cc282', cat: 'toilet', br: '대림', nm: 'CC-282 원피스 치마형 양변기', pr: 355000 },
-      { pid: 'as-wave', cat: 'toilet', br: 'AS', nm: '웨이브 R/S 투피스 양변기', pr: 305000 },
-      { pid: 'hsb-pb166', cat: 'basin', br: '한샘', nm: 'PB-166 반다리 일체형 세면기', pr: 145000 },
-      { pid: 'dl-cl359', cat: 'basin', br: '대림', nm: 'CL-359 아르노S 반다리 일체형 세면기', pr: 165000 },
-      { pid: 'as-flat', cat: 'basin', br: 'AS', nm: '플랫 내추럴S 반다리 일체형 세면기', pr: 190000 },
-      { pid: 'dl-6a10', cat: 'faucet', br: '대림', nm: '6A10 크롬 원홀 세면수전', pr: 46000 },
-      { pid: 'dl-l2310', cat: 'faucet', br: '대림', nm: 'DL-L2310SN 무광니켈 원홀 세면수전', pr: 48000 },
-      { pid: 'as-fa1614', cat: 'faucet', br: 'AS', nm: '리비어 FA1614 사틴무광 세면수전', pr: 75000 },
-      { pid: 'dl-yb6a13', cat: 'faucet', br: '대림', nm: 'DL-YB6A13 크롬 샤워, 욕조수전', pr: 70000 },
-      { pid: 'dl-nera', cat: 'faucet', br: '대림', nm: '네라 니켈 무광 샤워, 욕조수전', pr: 104000 },
-      { pid: 'as-fb2615', cat: 'faucet', br: 'AS', nm: '스텔라 FB2615 무광 샤워, 욕조수전', pr: 173000 },
-      { pid: 'hsb-cello', cat: 'faucet', br: '한샘', nm: '첼로 선반형 해바라기 샤워수전', pr: 204000 },
-      { pid: 'common-gun', cat: 'faucet', br: '공용', nm: '무광 스텐 스프레이건(청소건) 세트', pr: 25000 }
+      { pid: 'vigo-vc1500', cat: 'toilet', br: 'VIGO 비고', nm: 'VC1500 치마형 투피스', pr: 170000 },
+      { pid: 'vigo-vc7200', cat: 'toilet', br: 'VIGO 비고', nm: 'VC-7200 사각 치마형 투피스', pr: 170000 },
+      { pid: 'vigo-vc8200', cat: 'toilet', br: 'VIGO 비고', nm: 'VC-8200 원피스 림리스', pr: 253000 },
+      { pid: 'hsb-wb3000', cat: 'toilet', br: '한샘', nm: 'WB-3000 치마형 투피스', pr: 195000 },
+      { pid: 'hsb-hsb600', cat: 'toilet', br: '한샘', nm: 'HSB-600 원피스 치마형', pr: 255000 },
+      { pid: 'hsb-hsb3000', cat: 'toilet', br: '한샘', nm: 'HSB-3000 치마형 투피스', pr: 210000 },
+      { pid: 'dl-cc724', cat: 'toilet', br: '대림바스', nm: 'CC-724 치마형 투피스', pr: 295000 },
+      { pid: 'dl-cc735', cat: 'toilet', br: '대림바스', nm: 'CC-735 림리스 치마형 투피스', pr: 315000 },
+      { pid: 'dl-cc282', cat: 'toilet', br: '대림바스', nm: 'CC-282 원피스 치마형', pr: 355000 },
+      { pid: 'dl-cc283', cat: 'toilet', br: '대림바스', nm: 'CC-283 원피스 림리스', pr: 387000 },
+      { pid: 'as-wave', cat: 'toilet', br: '아메리칸스탠다드', nm: '웨이브R/S 투피스', pr: 305000 },
+      { pid: 'as-wave-square', cat: 'toilet', br: '아메리칸스탠다드', nm: '웨이브스퀘어 투피스', pr: 304000 },
+      { pid: 'hsb-pb166', cat: 'basin', br: '한샘', nm: 'PB-166 반다리 일체형', pr: 145000 },
+      { pid: 'hsb-pb191', cat: 'basin', br: '한샘', nm: 'PB-191 반다리 일체형', pr: 143000 },
+      { pid: 'dl-cl359', cat: 'basin', br: '대림바스', nm: 'CL-359 / 아르노S 반다리 일체형', pr: 165000 },
+      { pid: 'dl-cl370', cat: 'basin', br: '대림바스', nm: 'CL-370 반다리 일체형', pr: 182000 },
+      { pid: 'as-flat', cat: 'basin', br: '아메리칸스탠다드', nm: '플랫 내추럴S 반다리 일체형', pr: 190000 },
+      { pid: 'as-wave-r', cat: 'basin', br: '아메리칸스탠다드', nm: '웨이브R 반다리 일체형', pr: 205000 },
+      { pid: 'vigo-vl40', cat: 'basin', br: 'VIGO 비고', nm: 'VL-40 사각 반다리 일체형', pr: 125000 },
+      { pid: 'bs-bsl7001', cat: 'faucet', br: '베르사츠', nm: 'BSL-7001 무광 니켈 원홀 세면수전', pr: 72000 },
+      { pid: 'bs-bsl7004', cat: 'faucet', br: '베르사츠', nm: 'BSL-7004 무광 니켈 원홀 샤워겸용', pr: 95000 },
+      { pid: 'bs-bsb7005', cat: 'faucet', br: '베르사츠', nm: 'BSB-7005 무광 니켈 샤워, 욕조수전', pr: 126000 },
+      { pid: 'bs-bsl4201', cat: 'faucet', br: '베르사츠', nm: 'BSL-4201 무광 니켈 원홀 세면수전', pr: 87000 },
+      { pid: 'bs-bsb3005', cat: 'faucet', br: '베르사츠', nm: 'BSB-3005 SS 무광 욕조샤워수전', pr: 131000 },
+      { pid: 'bs-bsb4005', cat: 'faucet', br: '베르사츠', nm: 'BSB-4005SS 무광 샤워수전', pr: 118000 },
+      { pid: 'be-lt340', cat: 'faucet', br: '비엔트', nm: 'LT-340 NI 사틴 니켈 원홀 세면수전', pr: 76000 },
+      { pid: 'be-lt6000', cat: 'faucet', br: '비엔트', nm: 'LT-6000 NB 사틴 니켈 욕조샤워수전', pr: 135000 },
+      { pid: 'vi-rf340', cat: 'faucet', br: '비반트', nm: 'RF340(BS) 무광 실버 원홀 세면수전', pr: 150000 },
+      { pid: 'vi-xb340', cat: 'faucet', br: '비반트', nm: 'XB340MS 매트실버 원홀 세면수전', pr: 140000 },
+      { pid: 'vi-var340', cat: 'faucet', br: '비반트', nm: 'VAR340(MG) 매트그레이 원홀 세면수전', pr: 86000 },
+      { pid: 'vi-va360', cat: 'faucet', br: '비반트', nm: 'VA360(MS) 무광 스텐 샤워겸용 수전', pr: 198000 },
+      { pid: 'vi-ra4001', cat: 'faucet', br: '비반트', nm: 'RA4001(MS) 무광 해바라기 레인 샤워수전', pr: 283000 },
+      { pid: 'dot-n4001', cat: 'faucet', br: '도트 DOT', nm: 'N-4001MS 무광 해바라기 샤워수전', pr: 139000 },
+      { pid: 'vigo-g100', cat: 'faucet', br: 'VIGO 비고', nm: 'G-100 무광 메탈 스프레이건 세트', pr: 15000 }
     ];
     var qty = {};
     var cat = 'all';
