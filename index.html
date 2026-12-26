@@ -206,7 +206,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
     font-size: 12px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.5;
     color: var(--text-2); text-align: center; word-break: keep-all;
   }
-  #pick { scroll-margin-top: 110px; }
+  #pick { scroll-margin-top: 122px; }
   .price-line:active { border-color: var(--gold); background: rgba(20, 20, 20, 0.12); }
 
 
@@ -283,7 +283,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .rv-btn .out { font-size: 12px; opacity: .8; }
 
   /* award section */
-  .award { scroll-margin-top: 106px; }
+  .award, #award { scroll-margin-top: 122px; }
   .award-card {
     margin-top: 14px;
     padding: 7px;
@@ -604,8 +604,8 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .area.gold { color: var(--gold); border-color: rgba(20, 20, 20, 0.34); background: rgba(20, 20, 20, 0.07); }
 
   /* ---------- 정찰가 (도기, 수전) ---------- */
-  #price { scroll-margin-top: 108px; }
-  #work { scroll-margin-top: 108px; }
+  #price { scroll-margin-top: 122px; }
+  #work { scroll-margin-top: 122px; }
   .jump { display: flex; gap: 5px; margin: 12px 0 -12px; overflow-x: auto; scrollbar-width: none; }
   .jump::-webkit-scrollbar { display: none; }
   .jump a {
@@ -694,7 +694,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .pnotes li::before { content: "-"; position: absolute; left: 0; color: var(--gold); }
 
   /* ---------- 3단 패키지, 간편 견적 ---------- */
-  #price, #pkg, #b2b { scroll-margin-top: 108px; }
+  #price, #pkg, #b2b, #notice, #process, #as, #privacy, #services, #guide, #quickmenu, section[id] { scroll-margin-top: 122px; }
 
   .pkg-stair { display: grid; gap: 8px; margin-top: 15px; }
   .pkg-card {
@@ -794,7 +794,9 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .pick-sym .po { flex: 0 1 auto; padding: 8px 9px; font-size: 11.2px; }
   .pick-sym-note { margin-top: 7px; font-size: 10.6px; color: var(--muted); line-height: 1.62; word-break: keep-all; }
   .pick-types .pick-opts { flex-wrap: wrap; }
-  .pick-types .po { flex: 1 1 calc(25% - 6px); min-width: 70px; }
+  .pick-types .po { flex: 1 1 calc(33.33% - 4px); min-width: 76px; }
+  .pick-row[data-g="demo"] .pick-opts { flex-wrap: wrap; }
+  .pick-row[data-g="demo"] .po { flex: 0 1 auto; padding: 8px 9px; }
   .pk-ticket {
     margin-top: 10px; padding: 10px 11px; border: 1px solid var(--line-2); border-radius: 2px;
     background: rgba(20, 20, 20, 0.06); font-size: 11.4px; line-height: 1.74; color: var(--text-2);
@@ -1204,7 +1206,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .sheet-actions .btn { flex: 1; min-height: 46px; font-size: 14px; }
 
   /* ---------- FAQ ---------- */
-  #faq { scroll-margin-top: 108px; }
+  #faq { scroll-margin-top: 122px; }
   .faq-list { margin-top: 16px; border-top: 1px solid var(--line); }
   .faq-q { border-bottom: 1px solid var(--line-2); }
   .faq-q summary {
@@ -1347,7 +1349,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
   .as-points span { font-size: 10.5px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-2); background: rgba(20, 20, 20, 0.025); }
 
   /* ---------- 원스톱 케어 (줄눈, 입주청소, 코킹, 블라인드) ---------- */
-  #care { scroll-margin-top: 108px; }
+  #care { scroll-margin-top: 122px; }
   .care-sheet {
     border: 1px solid rgba(20, 20, 20, 0.32); border-radius: var(--radius); overflow: hidden;
     background:
@@ -1728,7 +1730,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
       "name": "도기, 수전만 교체해도 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "됩니다. 정찰가 34종에서 모델과 금액을 보시고 지역과 연락처만 문자로 보내주시면 됩니다. 자재만 구매하실 때는 매장 직접 수령 기준이며, 배송은 별도 유료(별도 견적)입니다."
+        "text": "됩니다. 정찰가 34종에서 모델과 금액을 보시고 지역(동네), 희망 시기, 전체 사진과 가까이 찍은 근접 사진을 문자로 보내주시면 됩니다. 자재만 구매하실 때는 매장 직접 수령 기준이며, 배송은 별도 유료(별도 견적)입니다."
       }
     },
     {
@@ -1929,7 +1931,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
       </details>
       <details class="faq-q">
         <summary>도기, 수전만 교체해도 되나요?</summary>
-        <p>됩니다. 위 <b>정찰가 34종</b>에서 모델과 금액을 보시고 지역과 연락처만 문자로 보내주시면 됩니다. 자재만 구매하실 때는 매장 직접 수령 기준이며, 배송은 별도 유료(별도 견적)입니다.</p>
+        <p>됩니다. <b>정찰가 34종</b>에서 모델과 금액을 보시고 지역(동네), 희망 시기, 전체 사진과 가까이 찍은 근접 사진을 문자로 보내주시면 됩니다. 자재만 구매하실 때는 매장 직접 수령 기준이며, 배송은 별도 유료(별도 견적)입니다.</p>
       </details>
       <details class="faq-q">
         <summary>시공 후 하자가 생기면 어떻게 하나요?</summary>
@@ -2466,11 +2468,11 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
         </div>
         <h3>도기, 수전만 <em>바꿔도</em> 됩니다<small>타일과 줄눈은 그대로 두고, 낡은 것만 새것으로.</small></h3>
         <ul class="pkg-list">
-          <li><span>양변기 교체</span><b>300,000–490,000<small>원</small></b></li>
-          <li><span>세면기 교체</span><b>270,000–320,000<small>원</small></b></li>
-          <li><span>세면, 샤워수전</span><b>122,000–353,000<small>원</small></b></li>
+          <li><span>양변기 교체</span><b>300,000~517,000<small>원</small></b></li>
+          <li><span>세면기 교체</span><b>250,000~330,000<small>원</small></b></li>
+          <li><span>원홀 세면수전</span><b>122,000<small>원</small>부터</b></li>
         </ul>
-        <p class="pkg-note">자재 + 정품 부속 + 기존 제품 수거, 폐기 + 직접 설치까지 포함한 금액입니다. 모델별 단가는 아래 정찰가 34종에 있습니다.</p>
+        <p class="pkg-note">자재 + 정품 부속 + 기존 제품 수거, 폐기 + 직접 설치까지 포함한 금액입니다. 세면기 교체 시 새 수전 별도입니다. 모델별 단가는 아래 정찰가 34종에 있습니다.</p>
         <a class="pkg-link" href="#price">정찰가 34종 보기 ›</a>
       </article>
 
@@ -2501,7 +2503,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
           <button class="po" type="button" data-v="tileall" aria-pressed="false">타일 전체가 낡음</button>
           <button class="po" type="button" data-v="leak" aria-pressed="false">누수, 구조 변경</button>
         </div>
-        <p class="pick-sym-note">포세린, 대형, 복합을 모르셔도 됩니다. 상태를 고르면 그에 맞는 방식을 먼저 잡고, 아래에서 바꾸실 수 있습니다. 복합은 벽은 판넬로 두고 바닥만 타일로 깔거나 샤워부만 타일로 하는 건, 습식 혼합 시공입니다.</p>
+        <p class="pick-sym-note">포세린, 대형, 복합을 모르셔도 됩니다. 상태를 고르면 그에 맞는 방식을 먼저 잡고, 아래에서 바꾸실 수 있습니다. 모르시면 타입은 상담 후 결정으로 두시면 됩니다. 복합은 벽은 판넬로 두고 바닥만 타일로 깔거나 샤워부만 타일로 하는 건, 습식 혼합 시공입니다.</p>
       </div>
 
       <div class="pick-row" data-g="room">
@@ -2514,7 +2516,8 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
       <div class="pick-row pick-types" data-g="type">
         <span class="pick-l">타입</span>
         <div class="pick-opts" role="group" aria-label="시공 타입">
-          <button class="po on" type="button" data-v="por" aria-pressed="true">포세린</button>
+          <button class="po on" type="button" data-v="undecided" aria-pressed="true">상담 후 결정</button>
+          <button class="po" type="button" data-v="por" aria-pressed="false">포세린</button>
           <button class="po" type="button" data-v="large" aria-pressed="false">대형 타일</button>
           <button class="po" type="button" data-v="mix" aria-pressed="false">복합</button>
           <button class="po" type="button" data-v="wet" aria-pressed="false">표준 습식</button>
@@ -2523,7 +2526,8 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
       <div class="pick-row" data-g="demo">
         <span class="pick-l">철거, 욕조</span>
         <div class="pick-opts" role="group" aria-label="철거와 욕조">
-          <button class="po on" type="button" data-v="off" aria-pressed="true">철거 필요</button>
+          <button class="po on" type="button" data-v="check" aria-pressed="true">철거 여부 확인 필요</button>
+          <button class="po" type="button" data-v="off" aria-pressed="false">철거 필요</button>
           <button class="po" type="button" data-v="tub" aria-pressed="false">욕조 있음</button>
         </div>
       </div>
@@ -2559,7 +2563,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
         <div>
           <div class="step5-t">상담 접수</div>
           <div class="step5-cols">
-            <div><b>고객님이 하실 일</b><p>지역과 원하는 작업을 문자, 전화로 알려주세요. 욕실 사진 한 장이면 더 정확합니다.</p></div>
+            <div><b>고객님이 하실 일</b><p>지역(동네), 희망 시기, 원하는 작업을 문자, 전화로 알려주세요. 욕실 전체 사진과 가까이 찍은 근접 사진을 함께 보내주시면 더 정확합니다.</p></div>
             <div class="me"><b>저희가 할 일</b><p>사진과 내용을 보고 가능한 범위와 금액대를 바로 회신합니다. 그 자리에서 안 되는 건 안 된다고 말씀드립니다.</p></div>
           </div>
         </div>
@@ -3197,12 +3201,12 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
         원스톱 견적 전화
       </a>
-      <a class="btn btn-sms js-sms" href="sms:010-3980-7566" data-sms-tpl="프렌드인테리어 원스톱 문의<br>지역: <br>희망 작업: 줄눈 / 입주청소 / 블라인드, 커튼 / 코킹<br>연락처: " aria-label="원스톱 케어 문자 문의">
+      <a class="btn btn-sms js-sms" href="sms:010-3980-7566" data-sms-tpl="프렌드인테리어 원스톱 문의<br>지역(동네): <br>희망 시기: <br>희망 작업: 줄눈 / 입주청소 / 블라인드, 커튼 / 코킹<br>연락처: <br>(작업할 곳 전체 사진과 가까이 찍은 근접 사진 첨부)" aria-label="원스톱 케어 문자 문의">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 4 11.5a8.4 8.4 0 0 1 8.5-8.4 8.4 8.4 0 0 1 8.5 8.4Z"/></svg>
         문자로 견적
       </a>
     </div>
-    <p class="cta-note">통화가 어려우시면 지역과 원하는 작업 이름만 문자로 보내주세요.</p>
+    <p class="cta-note">통화가 어려우시면 지역(동네), 희망 시기, 원하는 작업과 전체, 근접 사진을 문자로 보내주세요.</p>
   </section>
 
   <!-- PROMISE -->
@@ -3651,7 +3655,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
     <div class="final">
       <span class="lbl">Free On-site Measure</span>
       <h2>오늘 전화하면,<br>오늘 실측합니다</h2>
-      <p class="final-sub">지역과 시공 범위만 알려주시면 됩니다.</p>
+      <p class="final-sub">지역(동네), 희망 시기, 전체 사진과 가까이 찍은 근접 사진을 보내주시면 됩니다.</p>
       <a class="final-tel" href="tel:010-3980-7566">010-3980-7566</a>
       <div class="cta-pair" style="margin-top:0;">
         <a class="btn btn-call" href="tel:010-3980-7566">
@@ -3662,6 +3666,7 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 4 11.5a8.4 8.4 0 0 1 8.5-8.4 8.4 8.4 0 0 1 8.5 8.4Z"/></svg>
           문자 상담
         </a>
+        <button class="btn btn-ghost" type="button" data-sms-copy="page" data-idle="문자 내용 복사">문자 내용 복사</button>
       </div>
       <div class="final-hours">매일 07:00 – 20:00, 연중무휴</div>
       <p class="cta-note" style="margin-top:10px;"><a href="contract-checklist.html" style="color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:1px;">알고 맡기세요, 인테리어 계약 전 반드시 확인할 10가지</a></p>
@@ -5022,9 +5027,9 @@ window.FI_CONFIG = { ga4Id: "G-36G6ML7SM8", clarityId: "" };</script>
     <button class="sheet-x" id="smsX" aria-label="닫기">✕</button>
     <span class="lbl">Text Message</span>
     <h3>사진 보내고 문자 상담</h3>
-    <p>공사 예정 공간 사진과 아래 내용을 010-3980-7566으로 보내주세요. 사진은 문자 앱에서 첨부하시면 됩니다. 번호와 양식은 길게 눌러 복사할 수 있습니다.</p>
+    <p>공사 예정 공간의 전체 사진과 가까이 찍은 근접 사진, 아래 내용을 010-3980-7566으로 보내주세요. 사진은 문자 앱에서 첨부하시면 됩니다. 번호와 양식은 길게 눌러 복사할 수 있습니다.</p>
     <p class="sheet-tel">010-3980-7566</p>
-    <div class="sheet-tpl">프렌드인테리어 상담 문의<br>지역: <br>공사 종류: 아파트 전체 / 욕실 / 상가 / 기타<br>평수, 희망 시기: <br>희망 작업: <br>연락처: <br>(공사 예정 공간 사진 첨부)</div>
+    <div class="sheet-tpl">프렌드인테리어 상담 문의<br>지역(동네): <br>공사 종류: 아파트 전체 / 욕실 / 상가 / 기타<br>평수: <br>희망 시기: <br>희망 작업: <br>연락처: <br>(전체 사진과 가까이 찍은 근접 사진 첨부)</div>
     <p class="sheet-sel">위 내용을 복사해 사진과 함께 보내주시면 확인 후 바로 회신드립니다. 아파트 전체 올수리, 대형 상업시설 등 건설업 등록이 필요한 공사는 적법한 등록업체와 직접 계약으로 안내합니다.</p>
     <div class="sheet-actions">
       <a class="btn btn-call" href="tel:010-3980-7566">전화가 더 빠릅니다</a>
