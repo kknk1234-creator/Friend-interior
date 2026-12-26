@@ -2,3 +2,7 @@
 tests/shots/
 __pycache__/
 *.pyc
+
+# 내부 원가·공급처·마진·공임 자료 — 공개 저장소에 올리지 않는다 (2026-12-26)
+pricing-sources-*.md
+tools/build_faucet_*.py
