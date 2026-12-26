@@ -27,35 +27,41 @@
   };
 
 /* 해시 앵커(#work-img-...)로 들어오면 웹폰트 로드로 위쪽 높이가 달라져 목표 위치가 어긋난다.
-   폰트 준비가 끝난 뒤 한 번 다시 맞춰서 사진, 제목 윗부분이 고정 상단바와 필터바에 가리지 않게 한다. */
+   게다가 브라우저의 부드러운 스크롤이 폰트 교체와 겹치면 목표를 지나친다.
+   폰트 준비가 끝난 뒤 몇 번 더 맞춰서 사진, 제목 윗부분이 고정 상단바와 필터바에 가리지 않게 한다. */
   (function () {
     if (!location.hash || location.hash.length < 2) return;
-    var realignHash = function () {
+    var root = document.documentElement;
+    root.style.scrollBehavior = 'auto';
+    var last = false;
+    var realignHash = function (isLast) {
       var id = location.hash.slice(1);
       var t = null;
       try { t = document.getElementById(decodeURIComponent(id)); } catch (e) { t = null; }
-      if (!t) return;
-      var sm = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
-      var want = t.getBoundingClientRect().top + window.pageYOffset - sm;
-      if (want < 0) want = 0;
-      if (Math.abs(want - window.pageYOffset) > 2) {
-        var root = document.documentElement;
-        var prev = root.style.scrollBehavior;
-        root.style.scrollBehavior = 'auto';
-        window.scrollTo(0, want);
-        root.style.scrollBehavior = prev;
+      if (t) {
+        var sm = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+        var want = t.getBoundingClientRect().top + window.pageYOffset - sm;
+        if (want < 0) want = 0;
+        if (Math.abs(want - window.pageYOffset) > 2) window.scrollTo(0, want);
       }
+      if (isLast) root.style.scrollBehavior = '';
     };
     window.addEventListener('load', function () {
+      var go = function () {
+        [0, 250, 600, 1000].forEach(function (ms, i, arr) {
+          var isLast = i === arr.length - 1;
+          setTimeout(function () { realignHash(isLast); }, ms);
+        });
+      };
       if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
-        document.fonts.ready.then(function () { setTimeout(realignHash, 0); }, function () { setTimeout(realignHash, 0); });
+        document.fonts.ready.then(go, go);
       } else {
-        setTimeout(realignHash, 0);
+        go();
       }
     });
   })();
 
-(function () {
+  (function () {
   // award chip → award section
   var chip = document.getElementById('awardChip');
   var awardSec = document.getElementById('award');
