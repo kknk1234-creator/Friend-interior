@@ -828,16 +828,21 @@ def main():
                     anchor_bad.append({"file": fn, "anchor": a})
                     continue
                 page.goto(root + "/" + fn + "#" + a, wait_until="load")
-                page.wait_for_timeout(2400)
-                r = page.evaluate("""(a) => {
-                    const el = document.getElementById(a); if (!el) return null;
-                    const top = el.getBoundingClientRect().top;
-                    const bars = [...document.querySelectorAll('.topbar,.wf,.pf')].filter(e => {
-                        const s = getComputedStyle(e); const b = e.getBoundingClientRect();
-                        return (s.position === 'sticky' || s.position === 'fixed') && b.height > 0 && b.bottom > 0 && b.top < 300;
-                    }).map(e => Math.round(e.getBoundingClientRect().bottom));
-                    return {top: Math.round(top), cover: bars.length ? Math.max(...bars) : 0};
-                }""", a)
+                r = None
+                # 부드러운 스크롤이 끝날 때까지 최대 6초 기다린다(원격은 로드가 느려 중간값이 잡힌다)
+                for _ in range(12):
+                    page.wait_for_timeout(500)
+                    r = page.evaluate("""(a) => {
+                        const el = document.getElementById(a); if (!el) return null;
+                        const top = el.getBoundingClientRect().top;
+                        const bars = [...document.querySelectorAll('.topbar,.wf,.pf')].filter(e => {
+                            const s = getComputedStyle(e); const b = e.getBoundingClientRect();
+                            return (s.position === 'sticky' || s.position === 'fixed') && b.height > 0 && b.bottom > 0 && b.top < 300;
+                        }).map(e => Math.round(e.getBoundingClientRect().bottom));
+                        return {top: Math.round(top), cover: bars.length ? Math.max(...bars) : 0};
+                    }""", a)
+                    if r and r["top"] >= r["cover"] + 4:
+                        break
                 if not r or r["top"] < r["cover"] + 4:
                     anchor_bad.append({"file": fn, "anchor": a, **(r or {})})
             check("T20 해시 앵커(#work·#price·현장 #work-img) 상단 가림 없음", not anchor_bad, anchor_bad)
