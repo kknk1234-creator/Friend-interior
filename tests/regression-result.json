@@ -1,20 +1,73 @@
 {
  "base": "https://kknk1234-creator.github.io/Friend-interior/index.html",
- "passed": 41,
- "total": 41,
+ "passed": 55,
+ "total": 55,
  "results": [
+  {
+   "test": "T17 가격 요약 통일(pdtData 최저/최고 ↔ index·faq·bathroom-part·price)",
+   "ok": true,
+   "detail": {
+    "bad": [],
+    "truth": {
+     "n": 34,
+     "toilet": "300,000~517,000원",
+     "basin": "250,000~330,000원",
+     "one_hole_from": "122,000원부터",
+     "shower_tub": "173,000~353,000원",
+     "spray": "45,000원",
+     "material": "15,000~387,000원"
+    }
+   }
+  },
+  {
+   "test": "T17a 옛 가격 요약·'수전 포함 설치' 잔존 0 (전 HTML·JS)",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "test": "T17b 가운뎃점 0건·금지어 0건 유지(직영·한샘바스·169현장 등)",
+   "ok": true,
+   "detail": {
+    "middot": {},
+    "forbid": {},
+    "legacy_over": {},
+    "legacy": {
+     "건식": 151,
+     "휴판넬": 185
+    }
+   }
+  },
+  {
+   "test": "T18 구조화 데이터·메타 description 가격 통일(옛 숫자 0, FAQPage=pdtData)",
+   "ok": true,
+   "detail": {
+    "ld_bad": [],
+    "meta_bad": [],
+    "faq_missing": []
+   }
+  },
+  {
+   "test": "T18b 내부 원가·공급처·개인정보 혼입 0 (추적 파일 포함)",
+   "ok": true,
+   "detail": {
+    "words": {},
+    "emails": {},
+    "phones": {},
+    "files": []
+   }
+  },
   {
    "test": "T1 간편견적 계산·문구 생성",
    "ok": true,
    "detail": {
     "추천": "600×1200 포세린 프리미엄",
-    "ticket": "[프렌드인테리어 욕실 상담]\n- 지금 상태 : 타일 전체가 낡았음\n- 욕실 수 : 1칸\n- 방식 : 포세린 프리미엄\n- 철거, 욕조 : 철거 필"
+    "ticket": "[프렌드인테리어 욕실 상담]\n- 지금 상태 : 타일 전체가 낡았음\n- 욕실 수 : 1칸\n- 방식 : 포세린 프리미엄\n- 철거, 욕조 : 철거 여"
    }
   },
   {
    "test": "T1b 간편견적 욕실 수 반영",
    "ok": true,
-   "detail": "[프렌드인테리어 욕실 상담]\n- 지금 상태 : 타일 전체가 낡았음\n- 욕실 수 : 2칸\n- 방식 : 포세린 프리미엄\n- 철거, 욕조 : 철거 필"
+   "detail": "[프렌드인테리어 욕실 상담]\n- 지금 상태 : 타일 전체가 낡았음\n- 욕실 수 : 2칸\n- 방식 : 포세린 프리미엄\n- 철거, 욕조 : 철거 여"
   },
   {
    "test": "T1c 상담문구 복사 버튼 동작",
@@ -54,7 +107,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": "_ga=GA1.1.1910571144.1798293291; _ga_36G6ML7SM8=GS2.1.s1798293290$o1$g0$t1798293293$j57$l0$h0"
+    "cookies": "_ga=GA1.1.1106012984.1798302355; _ga_36G6ML7SM8=GS2.1.s1798302354$o1$g0$t1798302358$j56$l0$h0"
    }
   },
   {
@@ -89,22 +142,22 @@
    "detail": [
     {
      "tag": "A",
-     "href": "sms:010-3980-7566?body=%5B%ED%94%84%EB%A0%8C%EB%93%9C%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4%20%EC%83%81%EB%8B%B4%5D%0A%EC%A7%80%EC%97%AD%2C%20%EC%95%84%ED%8C%8C%ED%8A%B8%EB%AA%85%3A%20%0A%EA%B3%B5%EC%82%AC%20%EC%A2%85%EB%A5%98(%EC%9A%95%EC%8B%A4%20%EC%A0%84%EC%B2%B4%2F%EB%B6%80%EB%B6%84%20%EA%B5%90%EC%B2%B4%2F%EA%B8%B0%ED%83%80)%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B8%B0%3A%20%0A%E2%80%BB%20%EC%9A%95%EC%8B%A4%20%EC%82%AC%EC%A7%84%EC%9D%84%20%ED%95%A8%EA%BB%98%20%EC%B2%A8%EB%B6%80%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.",
+     "href": "sms:010-3980-7566?body=%5B%ED%94%84%EB%A0%8C%EB%93%9C%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4%20%EC%83%81%EB%8B%B4%5D%0A%EC%A7%80%EC%97%AD(%EB%8F%99%EB%84%A4)%3A%20%0A%EA%B3%B5%EC%82%AC%20%EC%A2%85%EB%A5%98(%EC%9A%95%EC%8B%A4%20%EC%A0%84%EC%B2%B4%2F%EB%B6%80%EB%B6%84%20%EA%B5%90%EC%B2%B4%2F%EA%B8%B0%ED%83%80)%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B8%B0%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%E2%80%BB%20%EC%9A%95%EC%8B%A4%20%EC%A0%84%EC%B2%B4%20%EC%82%AC%EC%A7%84%EA%B3%BC%20%EA%B0%80%EA%B9%8C%EC%9D%B4%20%EC%B0%8D%EC%9D%80%20%EA%B7%BC%EC%A0%91%20%EC%82%AC%EC%A7%84%EC%9D%84%20%ED%95%A8%EA%BB%98%20%EB%B3%B4%EB%82%B4%EC%A3%BC%EC%84%B8%EC%9A%94.",
      "txt": "사진 보내고 문자 상담"
     },
     {
      "tag": "A",
-     "href": "sms:010-3980-7566?body=%ED%94%84%EB%A0%8C%EB%93%9C%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4%20%EC%9B%90%EC%8A%A4%ED%86%B1%20%EB%AC%B8%EC%9D%98%0A%EC%A7%80%EC%97%AD%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%9E%91%EC%97%85%3A%20%EC%A4%84%EB%88%88%20%2F%20%EC%9E%85%EC%A3%BC%EC%B2%AD%EC%86%8C%20%2F%20%EB%B8%94%EB%9D%BC%EC%9D%B8%EB%93%9C%2C%20%EC%BB%A4%ED%8A%BC%20%2F%20%EC%BD%94%ED%82%B9%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20",
+     "href": "sms:010-3980-7566?body=%ED%94%84%EB%A0%8C%EB%93%9C%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4%20%EC%9B%90%EC%8A%A4%ED%86%B1%20%EB%AC%B8%EC%9D%98%0A%EC%A7%80%EC%97%AD(%EB%8F%99%EB%84%A4)%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B8%B0%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%9E%91%EC%97%85%3A%20%EC%A4%84%EB%88%88%20%2F%20%EC%9E%85%EC%A3%BC%EC%B2%AD%EC%86%8C%20%2F%20%EB%B8%94%EB%9D%BC%EC%9D%B8%EB%93%9C%2C%20%EC%BB%A4%ED%8A%BC%20%2F%20%EC%BD%94%ED%82%B9%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A(%EC%9E%91%EC%97%85%ED%95%A0%20%EA%B3%B3%20%EC%A0%84%EC%B2%B4%20%EC%82%AC%EC%A7%84%EA%B3%BC%20%EA%B0%80%EA%B9%8C%EC%9D%B4%20%EC%B0%8D%EC%9D%80%20%EA%B7%BC%EC%A0%91%20%EC%82%AC%EC%A7%84%20%EC%B2%A8%EB%B6%80)",
      "txt": "문자로 견적"
     },
     {
      "tag": "A",
-     "href": "sms:010-3980-7566?body=%5B%ED%94%84%EB%A0%8C%EB%93%9C%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4%20%EC%83%81%EB%8B%B4%5D%0A%EC%A7%80%EC%97%AD%2C%20%EC%95%84%ED%8C%8C%ED%8A%B8%EB%AA%85%3A%20%0A%EA%B3%B5%EC%82%AC%20%EC%A2%85%EB%A5%98(%EC%9A%95%EC%8B%A4%20%EC%A0%84%EC%B2%B4%2F%EB%B6%80%EB%B6%84%20%EA%B5%90%EC%B2%B4%2F%EA%B8%B0%ED%83%80)%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B8%B0%3A%20%0A%E2%80%BB%20%EC%9A%95%EC%8B%A4%20%EC%82%AC%EC%A7%84%EC%9D%84%20%ED%95%A8%EA%BB%98%20%EC%B2%A8%EB%B6%80%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.",
+     "href": "sms:010-3980-7566?body=%5B%ED%94%84%EB%A0%8C%EB%93%9C%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4%20%EC%83%81%EB%8B%B4%5D%0A%EC%A7%80%EC%97%AD(%EB%8F%99%EB%84%A4)%3A%20%0A%EA%B3%B5%EC%82%AC%20%EC%A2%85%EB%A5%98(%EC%9A%95%EC%8B%A4%20%EC%A0%84%EC%B2%B4%2F%EB%B6%80%EB%B6%84%20%EA%B5%90%EC%B2%B4%2F%EA%B8%B0%ED%83%80)%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B8%B0%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%E2%80%BB%20%EC%9A%95%EC%8B%A4%20%EC%A0%84%EC%B2%B4%20%EC%82%AC%EC%A7%84%EA%B3%BC%20%EA%B0%80%EA%B9%8C%EC%9D%B4%20%EC%B0%8D%EC%9D%80%20%EA%B7%BC%EC%A0%91%20%EC%82%AC%EC%A7%84%EC%9D%84%20%ED%95%A8%EA%BB%98%20%EB%B3%B4%EB%82%B4%EC%A3%BC%EC%84%B8%EC%9A%94.",
      "txt": "문자 상담"
     },
     {
      "tag": "A",
-     "href": "sms:010-3980-7566?body=%5B%ED%94%84%EB%A0%8C%EB%93%9C%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4%20%EC%83%81%EB%8B%B4%5D%0A%EC%A7%80%EC%97%AD%2C%20%EC%95%84%ED%8C%8C%ED%8A%B8%EB%AA%85%3A%20%0A%EA%B3%B5%EC%82%AC%20%EC%A2%85%EB%A5%98(%EC%9A%95%EC%8B%A4%20%EC%A0%84%EC%B2%B4%2F%EB%B6%80%EB%B6%84%20%EA%B5%90%EC%B2%B4%2F%EA%B8%B0%ED%83%80)%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B8%B0%3A%20%0A%E2%80%BB%20%EC%9A%95%EC%8B%A4%20%EC%82%AC%EC%A7%84%EC%9D%84%20%ED%95%A8%EA%BB%98%20%EC%B2%A8%EB%B6%80%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.",
+     "href": "sms:010-3980-7566?body=%5B%ED%94%84%EB%A0%8C%EB%93%9C%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4%20%EC%83%81%EB%8B%B4%5D%0A%EC%A7%80%EC%97%AD(%EB%8F%99%EB%84%A4)%3A%20%0A%EA%B3%B5%EC%82%AC%20%EC%A2%85%EB%A5%98(%EC%9A%95%EC%8B%A4%20%EC%A0%84%EC%B2%B4%2F%EB%B6%80%EB%B6%84%20%EA%B5%90%EC%B2%B4%2F%EA%B8%B0%ED%83%80)%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B8%B0%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%E2%80%BB%20%EC%9A%95%EC%8B%A4%20%EC%A0%84%EC%B2%B4%20%EC%82%AC%EC%A7%84%EA%B3%BC%20%EA%B0%80%EA%B9%8C%EC%9D%B4%20%EC%B0%8D%EC%9D%80%20%EA%B7%BC%EC%A0%91%20%EC%82%AC%EC%A7%84%EC%9D%84%20%ED%95%A8%EA%BB%98%20%EB%B3%B4%EB%82%B4%EC%A3%BC%EC%84%B8%EC%9A%94.",
      "txt": "문자"
     }
    ]
@@ -266,7 +319,7 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-26T13:55:06.937Z",
+    "event_time": "2026-12-26T16:26:12.236Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
@@ -274,7 +327,7 @@
     "method": "tel",
     "section": "unknown",
     "page_path": "/Friend-interior/cases.html",
-    "gtm.uniqueEventId": 15
+    "gtm.uniqueEventId": 14
    }
   },
   {
@@ -411,6 +464,88 @@
     "sw": 390,
     "cw": 390
    }
+  },
+  {
+   "test": "T17c 조건 선택기 기본값: 상담 후 결정·철거 여부 확인 필요(고급형 강제 없음)",
+   "ok": true,
+   "detail": {
+    "type": {
+     "on": "undecided",
+     "labels": [
+      "상담 후 결정",
+      "포세린",
+      "대형 타일",
+      "복합",
+      "표준 습식"
+     ]
+    },
+    "demo": {
+     "on": "check",
+     "labels": [
+      "철거 여부 확인 필요",
+      "철거 필요",
+      "욕조 있음"
+     ]
+    },
+    "t": "상담 후 결정",
+    "ticket": "[프렌드인테리어 욕실 상담]\n- 욕실 수 : 1칸\n- 방식 : 상담 후 결정\n- 철거, 욕조 : 철거 여부 확인 필요\n- 추천 : 상담 후 결정\n지역(동네) : \n희망 시기 : \n※ 욕실 전체 사진과 가까이 찍은 근접 사진을 함께 보내주세요.\n※ 금액과 일정은 현장 실측 후 견적서로 확"
+   }
+  },
+  {
+   "test": "T17d 조건 선택기: 고급형 수동 선택·상담 후 결정 되돌림·철거 확인 필요 안내",
+   "ok": true,
+   "detail": {
+    "t_por": "600×1200 포세린 프리미엄",
+    "t_un": "상담 후 결정",
+    "tk_off": "[프렌드인테리어 욕실 상담]\n- 욕실 수 : 1칸\n- 방식 : 상담 후 결정\n- 철거, 욕조 : 철거 필요\n- 추천 : 상담 후 결정\n지역(동네) : \n희망 시기 : \n※ 욕실 전체 사진과 가까이 찍은 근접 사진을 ",
+    "d_chk": "시공 방식을 아직 정하지 않으셔도 됩니다. 욕실 1칸 기준 250만~800만 원(부가세 포함) 선에서 범위를 먼저 안내드리고, 사진이나 실측으로"
+   }
+  },
+  {
+   "test": "T17e 견적 문자 자동입력: 지역(동네)·희망 시기·전체/근접 사진",
+   "ok": true,
+   "detail": "[프렌드인테리어 욕실 상담]\n- 욕실 수 : 1칸\n- 방식 : 상담 후 결정\n- 철거, 욕조 : 철거 여부 확인 필요\n- 추천 : 상담 후 결정\n지역(동네) : \n희망 시기 : \n※ 욕실 전체 사진과 가까이 찍은 근접 사진을 함께 보내주세요.\n※ 금액과 일정은 현장 실측 후 견적서로 확"
+  },
+  {
+   "test": "T17f '잘 모르겠어요' 선택 시 고급형 대신 상담 후 결정",
+   "ok": true,
+   "detail": "상담 후 결정"
+  },
+  {
+   "test": "T18 사진 라이트박스 확대·다음·닫기(390x844)",
+   "ok": true,
+   "detail": {
+    "lb1": {
+     "open": true,
+     "src": "img/dy-b04-04.jpg",
+     "count": "02 / 15"
+    },
+    "lb2": "03 / 15",
+    "closed": true
+   }
+  },
+  {
+   "test": "T19 tel:·sms: 유효 + 문자 본문(지역(동네)·희망 시기·전체/근접 사진) + 문자 내용 복사 버튼",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "test": "T19a '문자 내용 복사' 버튼 동작(클립보드 또는 폴백)",
+   "ok": true,
+   "detail": "복사됨, 붙여넣어 보내주세요"
+  },
+  {
+   "test": "T19b 문자 안내 시트(smsSheet)에 복사 버튼 생성",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "btn": "문자 내용 복사"
+   }
+  },
+  {
+   "test": "T20 해시 앵커(#work·#price·현장 #work-img) 상단 가림 없음",
+   "ok": true,
+   "detail": []
   }
  ]
 }
