@@ -1,5 +1,5 @@
 {
- "base": "https://kknk1234-creator.github.io/Friend-interior/index.html",
+ "base": "http://127.0.0.1:8088/index.html",
  "passed": 41,
  "total": 41,
  "results": [
@@ -54,7 +54,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": "_ga=GA1.1.1365227687.1798269019; _ga_36G6ML7SM8=GS2.1.s1798269018$o1$g0$t1798269021$j57$l0$h0"
+    "cookies": "_ga=GA1.1.1787719393.1798279338; _ga_36G6ML7SM8=GS2.1.s1798279337$o1$g0$t1798279340$j57$l0$h0"
    }
   },
   {
@@ -187,7 +187,7 @@
    "test": "T7 정찰가 카드 = 제품 데이터",
    "ok": true,
    "detail": {
-    "cards": 19,
+    "cards": 34,
     "bad": []
    }
   },
@@ -266,14 +266,14 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-26T07:10:34.598Z",
+    "event_time": "2026-12-26T10:02:33.511Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
     },
     "method": "tel",
     "section": "unknown",
-    "page_path": "/Friend-interior/cases.html",
+    "page_path": "/cases.html",
     "gtm.uniqueEventId": 14
    }
   },
@@ -305,9 +305,9 @@
    "detail": []
   },
   {
-   "test": "T14a 정찰가 표 19종",
+   "test": "T14a 정찰가 표 34종",
    "ok": true,
-   "detail": 20
+   "detail": 35
   },
   {
    "test": "T14b index h1·서비스 안내 링크",

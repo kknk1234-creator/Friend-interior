@@ -286,7 +286,7 @@ def main():
                 m = int("".join(ch for ch in c["m"] if ch.isdigit()))
                 if v != d["v1"] or m != d["v2"]:
                     bad.append({"pid": c["pid"], "card": (v, m), "json": (d["v1"], d["v2"])})
-            check("T7 정찰가 카드 = 제품 데이터", len(cards) == 19 and not bad, {"cards": len(cards), "bad": bad})
+            check("T7 정찰가 카드 = 제품 데이터", len(cards) == 34 and not bad, {"cards": len(cards), "bad": bad})
         except Exception as e:
             check("T7 정찰가 카드 = 제품 데이터", False, repr(e))
 
@@ -404,7 +404,7 @@ def main():
 
             page.goto(root + "/price.html", wait_until="load")
             rows = page.eval_on_selector_all(".pg-table", "els => els[0].querySelectorAll('tr').length")
-            check("T14a 정찰가 표 19종", rows == 20, rows)
+            check("T14a 정찰가 표 34종", rows == 35, rows)
 
             page.goto(root + "/index.html", wait_until="load")
             page.wait_for_timeout(300)
