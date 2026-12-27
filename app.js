@@ -404,6 +404,7 @@
         '- 희망일 : ' + (o.day || '-'),
         '- 요청 : ' + (o.memo || '-')
       ];
+      if (opt === 1 && /세면기/.test(d.ty)) lines.splice(4, 0, '- 제외 : 새 수전 (별도 주문)');
       lines.push('※ 온라인 결제는 하지 않습니다. 현장 확인 후 계좌이체 또는 카드결제로 진행합니다.');
       return lines.join('\n');
     }
@@ -634,7 +635,7 @@
     };
     var LAB = { undecided: '상담 후 결정', wet: '표준 습식', por: '포세린 프리미엄', large: '대형 타일', mix: '건, 습식 복합', fix: '도기, 수전만', partial: '부분 보수', leak: '누수, 구조 변경', off: '철거 필요', tub: '욕조 있음', check: '철거 여부 확인 필요' };
     var SYM_LAB = { none: '', fix: '도기, 수전이 낡았음', tilecut: '타일 일부 깨짐', tileall: '타일 전체가 낡았음', leak: '누수, 구조 변경 필요' };
-    var SYM = { none: 'undecided', fix: 'fix', tilecut: 'partial', tileall: 'por', leak: 'leak' };
+    var SYM = { none: 'undecided', fix: 'fix', tilecut: 'partial', tileall: 'undecided', leak: 'leak' };
     var pkT = document.getElementById('pkT');
     var pkD = document.getElementById('pkD');
     var pkM = document.getElementById('pkM');
