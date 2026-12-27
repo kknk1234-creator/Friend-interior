@@ -168,12 +168,50 @@ def reorder_index():
     return [os.path.splitext(os.path.basename(re.search(r'data-full="([^"]*)"', blocks[k]).group(1)))[0] for k in order]
 
 
+def sync_jsonld():
+    """각 시공사례 페이지 JSON-LD CollectionPage ItemList 순서·position 을 새 DOM 순서에 맞춘다."""
+    import json
+    updated = []
+    for pg in PAGES:
+        path = os.path.join(ROOT, pg)
+        s = open(path, encoding="utf-8").read()
+        dom = re.findall(r'<article class="case" id="(work-img-[^"]+)"', s)
+
+        def fix(m):
+            raw = m.group(1)
+            try:
+                d = json.loads(raw)
+            except Exception:
+                return m.group(0)
+            if d.get("@type") != "CollectionPage":
+                return m.group(0)
+            me = d.get("mainEntity") or {}
+            items = me.get("itemListElement") or []
+            if len(items) != len(dom):
+                return m.group(0)
+            by_anchor = {it["item"]["url"].split("#")[-1]: it for it in items}
+            if set(by_anchor) != set(dom):
+                return m.group(0)
+            me["itemListElement"] = [dict(by_anchor[a], position=i + 1) for i, a in enumerate(dom)]
+            d["mainEntity"] = me
+            return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "</script>"
+
+        new = re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix, s, flags=re.S)
+        if new != s:
+            open(path, "w", encoding="utf-8").write(new)
+            updated.append(pg)
+    return updated
+
+
 if __name__ == "__main__":
     ch = reorder_cases()
     for pg, g, before, after in ch:
         print("[" + pg + "]")
         print("  before:", ", ".join(before))
         print("  after :", ", ".join(after))
+    jl = sync_jsonld()
+    if jl:
+        print("[json-ld synced]", ", ".join(jl))
     idx_order = reorder_index()
     print("[index.html] first 12:", ", ".join(idx_order[:12]))
     print("[index.html] last 5:", ", ".join(idx_order[-5:]))
