@@ -267,7 +267,7 @@ def main():
             page.wait_for_timeout(150)
             t = page.inner_text("#pkT")
             ticket = page.inner_text("#pkTicket")
-            ok = "포세린" in t and "욕실 수 : 1칸" in ticket and "지금 상태" in ticket
+            ok = "상담 후 결정" in t and "욕실 수 : 1칸" in ticket and "지금 상태" in ticket
             check("T1 간편견적 계산·문구 생성", ok, {"추천": t, "ticket": ticket[:80]})
 
             page.click('.pick-row[data-g="room"] .po[data-v="2"]')

@@ -1,5 +1,5 @@
 {
- "base": "https://kknk1234-creator.github.io/Friend-interior/index.html",
+ "base": "http://127.0.0.1:8088/index.html",
  "passed": 55,
  "total": 55,
  "results": [
@@ -60,14 +60,14 @@
    "test": "T1 간편견적 계산·문구 생성",
    "ok": true,
    "detail": {
-    "추천": "600×1200 포세린 프리미엄",
-    "ticket": "[프렌드인테리어 욕실 상담]\n- 지금 상태 : 타일 전체가 낡았음\n- 욕실 수 : 1칸\n- 방식 : 포세린 프리미엄\n- 철거, 욕조 : 철거 여"
+    "추천": "상담 후 결정",
+    "ticket": "[프렌드인테리어 욕실 상담]\n- 지금 상태 : 타일 전체가 낡았음\n- 욕실 수 : 1칸\n- 방식 : 상담 후 결정\n- 철거, 욕조 : 철거 여부"
    }
   },
   {
    "test": "T1b 간편견적 욕실 수 반영",
    "ok": true,
-   "detail": "[프렌드인테리어 욕실 상담]\n- 지금 상태 : 타일 전체가 낡았음\n- 욕실 수 : 2칸\n- 방식 : 포세린 프리미엄\n- 철거, 욕조 : 철거 여"
+   "detail": "[프렌드인테리어 욕실 상담]\n- 지금 상태 : 타일 전체가 낡았음\n- 욕실 수 : 2칸\n- 방식 : 상담 후 결정\n- 철거, 욕조 : 철거 여부"
   },
   {
    "test": "T1c 상담문구 복사 버튼 동작",
@@ -107,7 +107,7 @@
     "hash": "",
     "ls": "[]",
     "ss": "[]",
-    "cookies": "_ga=GA1.1.1106012984.1798302355; _ga_36G6ML7SM8=GS2.1.s1798302354$o1$g0$t1798302358$j56$l0$h0"
+    "cookies": "_ga=GA1.1.936092001.1798334075; _ga_36G6ML7SM8=GS2.1.s1798334075$o1$g0$t1798334078$j57$l0$h0"
    }
   },
   {
@@ -319,14 +319,14 @@
    "ok": true,
    "detail": {
     "event": "contact",
-    "event_time": "2026-12-26T16:26:12.236Z",
+    "event_time": "2026-12-27T01:14:50.634Z",
     "campaign": {
      "utm_source": "naver",
      "utm_medium": "cpc"
     },
     "method": "tel",
     "section": "unknown",
-    "page_path": "/Friend-interior/cases.html",
+    "page_path": "/cases.html",
     "gtm.uniqueEventId": 14
    }
   },
